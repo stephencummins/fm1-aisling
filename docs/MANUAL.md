@@ -934,6 +934,25 @@ piece's own sound is back. To keep a sound, save it into the pack and install th
 for as long as it is in the host's set, its window open or not; and the plugin, the editor and the Packs page share
 the one link, so use one at a time.
 
+### Without an FM-1: AISLING for VIBE FM
+
+AISLING also runs as a firmware for The Firmware Hub's VIBE FM: on the VIBE itself, in the VIBE FM plugin in a DAW,
+and in the hub's Playground in a browser. It is a separate build with its own releases, at
+[vibe-aisling](https://github.com/stephencummins/vibe-aisling/releases/latest), and its own
+[page](https://github.com/stephencummins/vibe-aisling/tree/main/vibe) for its controls.
+
+Since its 1.7 it runs on the same engine as this AISLING (1.6.1) and has the sound packs too:
+
+- **Pieces 9 to 16** are a pack's eight, as on the FM-1. Saints & Sinners is built in.
+- **K6** opens its Packs list, to take an `.aispack` file from the VIBE's card or a USB stick, the plugin's folder, or
+  a folder given to the browser. "Download the pack" on [the Packs page](https://aisling.stephen8n.com/packs/) gives
+  any pack as such a file, patches and all.
+- **Patch** has four pages of knobs there, one layer at a time; the FM-1 has no Patch pages, so on the FM-1 a patch
+  comes only in a pack.
+- **By MIDI channel** (since its 1.3): a DAW clip or [Strudel](https://aisling.stephen8n.com/strudel/) can play the
+  Lead on channels 1 and 2 and the two Sequences on 3 and 4 while the piece goes on. That is the VIBE build's own:
+  the FM-1's MIDI is as above.
+
 ## 12. Saving
 
 AISLING keeps all eight pieces in the FM-1's memory, each as you left it, with Tune, MIDI out, Lights, Screen and Evolve's
