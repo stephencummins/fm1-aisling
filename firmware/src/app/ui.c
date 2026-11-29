@@ -4178,6 +4178,12 @@ void ui_init(void)
 }
 
 #include "link.c"
+#ifndef EN_WEB
+#include "run4.c"                                /* (RUN4 CTL) the FM-1 as RUN4's controller: OCT- + OCT+ tapped */
+#else
+#define run4_frame_tick() 0                      /* (not in the emulator or the editor) */
+#define run4_input_tick() 0
+#endif
 
 /* (1.1) the sleep timer (SLEEP, above), each frame */
 static uint32_t later(uint32_t a, uint32_t b) { return (int32_t)(a - b) > 0 ? a : b; }
@@ -4287,6 +4293,8 @@ static void pal_sync(void)
 void ui_frame(void)
 {
     pal_sync();
+    if (run4_frame_tick())                       /* (RUN4 CTL) RUN4 has the panel and the screen */
+        return;
     if (sleep_tick()) {                          /* (1.1) asleep: only waking, saving, the reader and the link */
         sleep_input();
         autosave();
@@ -4336,6 +4344,8 @@ void ui_frame(void)
 
 void ui_input_only(void)
 {
+    if (run4_input_tick())
+        return;
     if (!sleep_input())
         input();
 }
