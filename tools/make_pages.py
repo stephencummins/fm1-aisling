@@ -541,6 +541,11 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 </div>
 <figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
 </div>
+<div id="run4-howto" style="margin-top:28px">
+<p class="mg-kick">Update · 30 November 2026</p>
+<p class="mg-small" style="margin:0 0 12px">A 42-second how-to: switching RUN4 mode on, the page, the knobs and keys, and getting back to AISLING.</p>
+<figure class="shot" style="margin:0"><video src="img/run4-howto.mp4" poster="img/run4-howto-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;max-width:960px;height:auto;margin:0 auto"></video><figcaption class="mg-small">The voice is generated (Gemini).</figcaption></figure>
+</div>
 </section>
 
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
