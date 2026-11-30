@@ -863,6 +863,36 @@ There's a [13-second video](img/run4.mp4) of the knobs turning RUN4's TAPE page.
 The FM-1 sends nothing to RUN4 until RUN4 mode has been chosen once since it was switched on. After that, while USB
 is connected, it says hello once a second until RUN4 answers.
 
+**A first loop.** RUN4 makes the sound on the iPad, and AISLING gives it something to loop. The names below are
+RUN4's, from [its manual](https://eugenschott.de/run4/manual/).
+
+1. **Route the FM-1 in.** The same USB cable carries the FM-1's sound. In RUN4, open **Settings › Audio › Input &
+   Output Routing** and, under **Hardware Tape Inputs**, give **T1** the FM-1's stereo pair (**Detect Input
+   Channels** if it isn't listed). If no FM-1 input appears, run a cable from its headphone socket to an audio input
+   on the iPad.
+2. **Keep time.** AISLING sends MIDI clock with start and stop. In RUN4's **Timing & Sync** (hold the tempo chip),
+   turn **MIDI Clock In** on, so RUN4's bars are AISLING's.
+3. **Set up the take.** Leave T1 in **Tape** mode, the only one that records an input. Hold **REC** for its setup:
+   **Source** Input, **Length** 4 bars, **Finish** Record & Play.
+4. **Record.** Let AISLING play, tap **OCT−** and **OCT+** together for RUN4 mode, and tap **REC** in RUN4. The loop
+   plays on by itself after four bars.
+5. **Shape it.** On the TAPE page, **KNOB 1–4** turn Gain, Speed, Pitch and XFade; the value shows large while you
+   turn it. RUN4's other pages (Grain, Tone, Color, Air) work the same way.
+6. **Layer it.** Tap back to AISLING, change something (a layer, PERFORM, another piece), route the FM-1 to **T2** as
+   well and record that. **DUB** records over a loop instead, and replaces it (Undo takes it back).
+7. **Balance it.** **MASTER** is AISLING's volume: turn it down under the loops, or right down to hear RUN4 alone.
+   What RUN4 records over USB comes before MASTER, at a fixed level.
+
+**Playing RUN4 from the keys.** Put a track in **Poly** mode and give it a sound (**Synth** has RUN4's own, **AUv3**
+an installed instrument); **Settings › MIDI › Keyboard Plays** set to **Selected Track** plays the track on screen.
+AISLING's own MIDI out (its layers on channels 1 to 4) reaches RUN4 down the same cable, so with Selected Track the
+piece plays that synth too. To stop it, turn AISLING's MIDI out off on GLO's Setup page (that stops its clock too;
+see [MIDI](#11-midi)). Or use it: with **Track Channels**, each Poly track listens on its own channel (set under
+**Poly Channels**), so AISLING's layers can each play a RUN4 track. The FM-1's keys send on channel 1, as the Drone does.
+
+RUN4's manual also gives the FM-1 a list (HOME tapped twice) and a Sets page (SEL + SEQ); with AISLING these
+haven't been tried. Routing AISLING into RUN4 over USB and syncing it by clock haven't been tried yet either.
+
 **Tried** on one FM-1 with RUN4 1.9 on an iPad: the mode, RUN4's page on the screen, the knobs, the keys and changing
 page all work. RUN4's lists and its lights haven't been tried on an FM-1. RUN4 mode isn't in the browser
 emulator or the plugin. It uses Eugen Schott's [RUN4 CTL SDK 0.2.1](https://github.com/ha1dcre/run4-ctl/releases/tag/sdk-v0.2.1) (MIT licence).
