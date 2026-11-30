@@ -886,8 +886,9 @@ RUN4's, from [its manual](https://eugenschott.de/run4/manual/).
 **Playing RUN4 from the keys.** Put a track in **Poly** mode and give it a sound (**Synth** has RUN4's own, **AUv3**
 an installed instrument); **Settings › MIDI › Keyboard Plays** set to **Selected Track** plays the track on screen.
 AISLING's own MIDI out (its layers on channels 1 to 4) reaches RUN4 down the same cable, so with Selected Track the
-piece plays that synth too: choose **Track Channels** under Keyboard Plays to keep them apart, or turn AISLING's MIDI
-out off on GLO's Setup page (that stops its clock too; see [MIDI](#11-midi)), or enjoy it.
+piece plays that synth too. To stop it, turn AISLING's MIDI out off on GLO's Setup page (that stops its clock too;
+see [MIDI](#11-midi)). Or use it: with **Track Channels**, each Poly track listens on its own channel (set under
+**Poly Channels**), so AISLING's layers can each play a RUN4 track. The FM-1's keys send on channel 1, as the Drone does.
 
 RUN4's manual also gives the FM-1 a list (HOME tapped twice) and a Sets page (SEL + SEQ); with AISLING these
 haven't been tried. Routing AISLING into RUN4 over USB and syncing it by clock haven't been tried yet either.
