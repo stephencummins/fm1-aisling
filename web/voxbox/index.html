@@ -98,6 +98,7 @@ a.btn.big { min-height: 48px; padding: 10px 20px; font: 600 19px/1 var(--brand-d
 .bigpix img { aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 40rem) { .bigpix { grid-template-columns: minmax(0, 1fr); } }
 .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.steps.five li:last-child { grid-column: span 2; }
 table.acts { width: 100%; border-collapse: collapse; margin: 0 0 6px; font-size: 13px; }
 table.acts th, table.acts td { padding: 8px 10px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--brand-rule); }
 table.acts th { font: 600 15px/1.2 var(--brand-display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid var(--brand-ink); }
@@ -170,6 +171,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 @media (max-width: 30rem) {
   .jump a { flex-direction: column; gap: 4px; padding: 10px 12px; }
   .kit, .steps, .films { grid-template-columns: minmax(0, 1fr); }
+  .steps.five li:last-child { grid-column: auto; }
   .jump a { font-size: 15px; }
   .tiers li { grid-template-columns: minmax(0, 1fr); }
 }
@@ -362,9 +364,9 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 </div>
 <h3 class="sub">Five steps</h3>
-<ol class="steps">
+<ol class="steps five">
 <li><b>Load test 28,</b> as in <a href="#big">the big screen's steps</a>, with <a href="aisling-screen-test28-hdmi.uf2" download>this file</a>. A monitor is not needed.</li>
-<li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. MIDI out must be on on the FM-1; it is unless you turned it off.</li>
+<li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. The FM-1's MIDI out must be on, as it is unless you turned it off.</li>
 <li><b>Play,</b> with the FM-1 started, so its clock runs and the file gets its tempo. Without a clock the file says 120 BPM; the notes are still where they were played.</li>
 <li><b>Tap STOP.</b> The line says SAVED and the file's number.</li>
 <li><b>Take the file off.</b> MENU, CARD, MOUNT ON MAC, and the files are in the card's <code>MIDI</code> folder: <code>REC0001.MID</code>, <code>REC0002.MID</code> and on. <b>Eject the card on the computer before you touch UNMOUNT</b>; otherwise a Mac keeps a dead copy of it and hangs. Drag a file into your DAW.</li>
