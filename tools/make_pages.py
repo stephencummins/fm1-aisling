@@ -543,7 +543,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band" id="loader" aria-labelledby="loaderh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
-<div><p class="mg-kick">Also new · VOXBOX test 22 · November 2026</p><h2 id="loaderh">Firmware from a card</h2></div></div>
+<div><p class="mg-kick">Also new · VOXBOX build 28 · November 2026</p><h2 id="loaderh">Firmware from a card</h2></div></div>
 <div class="mg-split">
 <div>
 <p class="mg-stand">The VOXBOX, the touch screen kit beside the FM-1, now <em>puts firmware on it from a microSD card</em>. Touch a package, INSTALL, SURE?. No computer.</p>
@@ -551,6 +551,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A shelf of firmware.</b> Copy <code>.fwsc</code> packages into a folder on the card, up to 20. Change to another and back the same way.</li>
 <li><b>Tried with five.</b> AISLING 1.5, AISLING FX-1 1.1, Choralroot 0.41, Handy-1 0.3.0 and FMini-1 2.6.0. Others are untried.</li>
 <li><b>A landscape that answers.</b> A touch drops paint, a drag leaves a swirl.</li>
+<li><b>New in build 28: it records.</b> Tap REC and what the FM-1 plays goes onto the card as a MIDI file, a track per layer, in the FM-1's tempo.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="voxbox/#card">How it works</a> <a class="btn" href="voxbox/#get">Get one</a></p>
 <p class="mg-small">The FM-1 needs firmware with Felucca's updater on it already, as AISLING has; a stock FM-1 gets its first AISLING from a computer. Tried on one box with two FM-1s.</p>
@@ -655,9 +656,9 @@ PART_CARDS = (
      "faders the mix.",
      (("download", SMK37_REPO + "/releases/tag/v__SMK37__", True), ("controls", "smk37/controls/", False),
       ("manual", "smk37/manual/", False))),
-    ("voxbox", "test 22 · a kit you put together", True,
+    ("voxbox", "build 28 · a kit you put together", True,
      "A touch screen beside the FM-1: the landscape it paints, its own screen bigger, its knobs and effects under your "
-     "finger, and firmware put on from a card.",
+     "finger, firmware put on from a card, and what it plays recorded to the card.",
      (("see it", "voxbox/", True), ("get one", "voxbox/#get", False), ("lego tray", "voxbox/tray/", False))),
 )
 
