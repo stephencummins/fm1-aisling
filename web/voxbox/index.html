@@ -98,6 +98,10 @@ a.btn.big { min-height: 48px; padding: 10px 20px; font: 600 19px/1 var(--brand-d
 .bigpix img { aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 40rem) { .bigpix { grid-template-columns: minmax(0, 1fr); } }
 .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+table.acts { width: 100%; border-collapse: collapse; margin: 0 0 6px; font-size: 13px; }
+table.acts th, table.acts td { padding: 8px 10px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--brand-rule); }
+table.acts th { font: 600 15px/1.2 var(--brand-display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid var(--brand-ink); }
+table.acts td:first-child { white-space: nowrap; color: var(--brand-green); }
 .steps.bricks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .steps.bricks li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: start; }
 .steps.bricks li:last-child { grid-column: span 2; }
@@ -179,7 +183,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <main class="bench">
 <div class="strip">
 <p class="lab"><b>voxbox</b> · the touch screen</p>
-<p class="lab">test 22, and test 25 for a big screen · made and tried on one box</p>
+<p class="lab">test 22, test 25 for a big screen, test 28 to record · made and tried on one box</p>
 </div>
 
 <div class="cover">
@@ -188,14 +192,14 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <h1>Vox<span>box</span></h1>
 <p class="gloss">For the FM-1. Most of it for AISLING.</p>
 </div>
-<p class="deck">A touch screen for the FM-1 that paints what it plays, and puts firmware on it from a card.</p>
+<p class="deck">A touch screen for the FM-1 that paints what it plays, records it to a card, and puts firmware on it from one.</p>
 </div>
 <video id="loop" src="img/loop.mp4" poster="img/loop-poster.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata"
   aria-label="The screen on a stand above the FM-1, painting the landscape as AISLING plays, then a close look at it"></video>
 </div>
 
 <nav class="jump" aria-label="On this page">
-<a href="#see"><i>01</i>See it</a><a href="#card"><i>02</i>Firmware from a card</a><a href="#others"><i>03</i>Other firmware</a><a href="#big"><i>04</i>Big screen</a><a href="#get"><i>05</i>Get one</a><a href="#tray"><i>06</i>Lego tray</a>
+<a href="#see"><i>01</i>See it</a><a href="#card"><i>02</i>Firmware from a card</a><a href="#others"><i>03</i>Other firmware</a><a href="#big"><i>04</i>Big screen</a><a href="#rec"><i>05</i>Record it</a><a href="#get"><i>06</i>Get one</a><a href="#tray"><i>07</i>Lego tray</a>
 </nav>
 
 <section class="feat" id="see" aria-labelledby="seeh">
@@ -327,8 +331,50 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <code>c5eaf2ebd1200461d294bdfb16a6e4fde00737abf9538716d9202e69df12e9f6</code>. A hobby build with no warranty, tried on one board, one monitor and one cable. The picture's shape (the whole 640 × 480, or a 16:9 band of it) and how hard the pins drive the cable are changed by keys over the board's USB serial port: <code>H</code> and <code>D</code>. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test24">the source's notes for test 24</a>.</p>
 </section>
 
-<section class="feat" id="get" aria-labelledby="geth">
+<section class="feat" id="rec" aria-labelledby="rech">
 <div class="feat-head"><div class="num d" aria-hidden="true">05</div>
+<div><p class="kick">New · test 28</p><h2 id="rech">Record it to the card</h2></div></div>
+<div class="buy">
+<div>
+<p class="stand">Tap <code>[ REC ]</code> and the box <em>writes what the FM-1 plays to its card</em>, as a MIDI file a DAW opens. No computer at the time: take the file off afterwards.</p>
+<ul class="tiers">
+<li><div class="big">The notes</div><div><h3>Not the sound</h3><p>It records the notes the FM-1 sends, so the file plays through whatever instrument you give it. Back on the FM-1, send it out again. For the sound itself, see <a href="../record/">recording into Ableton</a>.</p></div></li>
+<li><div class="big">A track each</div><div><h3>Every layer apart</h3><p>A track for each channel that played. AISLING's layers are channels, so the Drone, the Sequence and the Lead come in as separate clips.</p></div></li>
+<li><div class="big">In time</div><div><h3>The FM-1's tempo</h3><p>The file takes its tempo from the FM-1's MIDI clock, and starts at the first note, not at the tap. Live opened mine at the FM-1's 76 BPM, its notes on the grid.</p><span class="tried">tried: Ableton Live 12, AISLING 1.6.1</span></div></li>
+<li><div class="big">Safe</div><div><h3>A pulled plug loses seconds</h3><p>It writes to the card as it goes. Lose power mid-take and the file is made the next time the box gets the card, short at most its last 3 seconds. A file already there is never written over.</p></div></li>
+</ul>
+</div>
+<div>
+<div class="kit">
+<div><h3>The program</h3><p>Test 28's build. Everything test 25 does, big screen included, and REC. The touch screen's landscape runs a little faster than on test 25.</p>
+<p class="where"><a href="aisling-screen-test28-hdmi.uf2" download>aisling-screen-test28-hdmi.uf2</a></p></div>
+<div><h3>A card</h3><p>The one already in the box for <a href="#card">firmware from a card</a>. Nothing else to buy.</p></div>
+</div>
+<table class="acts" style="margin-top:14px">
+<thead><tr><th scope="col">The status line says</th><th scope="col">Which means</th></tr></thead>
+<tbody>
+<tr><td><code>STOP WAIT</code></td><td>Recording, waiting for the first note.</td></tr>
+<tr><td><code>STOP 1:23</code></td><td>Recording, counted from that note. Tap to stop.</td></tr>
+<tr><td><code>SAVED 0001</code></td><td>Done: <code>MIDI/REC0001.MID</code> is on the card.</td></tr>
+<tr><td><code>NO NOTES</code></td><td>Nothing came, so nothing was kept.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3 class="sub">Five steps</h3>
+<ol class="steps">
+<li><b>Load test 28,</b> as in <a href="#big">the big screen's steps</a>, with <a href="aisling-screen-test28-hdmi.uf2" download>this file</a>. A monitor is not needed.</li>
+<li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. MIDI out must be on on the FM-1; it is unless you turned it off.</li>
+<li><b>Play,</b> with the FM-1 started, so its clock runs and the file gets its tempo. Without a clock the file says 120 BPM; the notes are still where they were played.</li>
+<li><b>Tap STOP.</b> The line says SAVED and the file's number.</li>
+<li><b>Take the file off.</b> MENU, CARD, MOUNT ON MAC, and the files are in the card's <code>MIDI</code> folder: <code>REC0001.MID</code>, <code>REC0002.MID</code> and on. <b>Eject the card on the computer before you touch UNMOUNT</b>; otherwise a Mac keeps a dead copy of it and hangs. Drag a file into your DAW.</li>
+</ol>
+<p class="small" style="margin-top:12px">Recording stops by itself, and the file is made, before MOUNT ON MAC, the firmware page, or unplugging the FM-1. Tried on one box with one FM-1, two takes, in November 2026; only this HDMI build has been on the box. Clock, start and stop and SysEx aren't recorded; notes still held at STOP are let go there. The file is 438,272 bytes; its SHA-256 is
+<code>200c19d5e85b4c680fb492ca3de0491b384b899c0c329807dfa487dff447e341</code>. To go back, load test 25 or test 22 the same way. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test28">the source's notes for test 28</a>.</p>
+</section>
+
+<section class="feat" id="get" aria-labelledby="geth">
+<div class="feat-head"><div class="num d" aria-hidden="true">06</div>
 <div><p class="kick">Get one</p><h2 id="geth">How do I buy it?</h2></div></div>
 <div class="buy">
 <div>
@@ -370,7 +416,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </section>
 
 <section class="feat" id="tray" aria-labelledby="trayh">
-<div class="feat-head"><div class="num d" aria-hidden="true">06</div>
+<div class="feat-head"><div class="num d" aria-hidden="true">07</div>
 <div><p class="kick">A stand from bricks</p><h2 id="trayh">Build it a Lego tray</h2></div></div>
 <div class="buy">
 <div>
