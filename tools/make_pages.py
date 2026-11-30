@@ -409,7 +409,7 @@ CHOOSER = """<!doctype html>
 .band .mg-head { margin-bottom: 18px; }
 .posts { margin: 14px 0 0; font: 600 22px/1.2 var(--brand-display); letter-spacing: .02em; text-transform: uppercase; }
 .posts b { color: var(--brand-green); font-weight: 600; }
-#store .mg-num, #new .mg-num, #app .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
+#store .mg-num, #new .mg-num, #run4 .mg-num, #app .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
 #app .how { margin: 22px 0 10px; font: 600 22px/1.1 var(--brand-display); text-transform: uppercase; }
 #app .mg-split { align-items: center; }
 .band .shot { display: block; border: 1px solid var(--brand-rule); }
@@ -525,9 +525,27 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
+<section class="mg-feat band" id="run4" aria-labelledby="run4h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.7</div>
+<div><p class="mg-kick">What's new · AISLING 1.7 · November 2026</p><h2 id="run4h">The FM-1 plays RUN4</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">Tap OCT− and OCT+ together and the FM-1 becomes <em>a controller for RUN4 – Tape &amp; Texture Machine</em> on an iPad, down one USB cable. AISLING keeps playing underneath. Tap them again to come back.</p>
+<ul>
+<li><b>RUN4's page on the FM-1's screen.</b> Four values as tiles, a big view as you turn one, its lists and its messages.</li>
+<li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
+<li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.7</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its light colours are untried. Not in the browser emulator or the plugin.</p>
+</div>
+<figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="540" controls playsinline preload="none" style="width:100%;height:auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
+</div>
+</section>
+
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Rec</div>
-<div><p class="mg-kick">New · November 2026 · works with AISLING 1.6.1 as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
+<div><p class="mg-kick">New · November 2026 · works with AISLING as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
 <p class="mg-stand">AISLING sends every note it plays out of the FM-1's USB socket, <em>each layer on its own channel</em>. Catch them as MIDI, two ways, and edit the piece or play it on another instrument.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>Into Ableton Live.</b> The FM-1 plugged into the computer: a MIDI track for each layer, Monitor Off, record. The sound goes on an audio track beside them, in time with the set.</li>
@@ -540,7 +558,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band" id="new" aria-labelledby="newh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">New</div>
-<div><p class="mg-kick">What's new · AISLING 1.6 · November 2026</p><h2 id="newh">Sounds of your own</h2></div></div>
+<div><p class="mg-kick">Also new · AISLING 1.6 · November 2026</p><h2 id="newh">Sounds of your own</h2></div></div>
 <p class="mg-stand">A piece in a sound pack can now bring <em>a sound the FM-1 never had</em>: a Patch, for the drone, the harps or the flute. Shape one by ear with AISLING as a plugin in your DAW, and hear it on the FM-1 as you go.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>Patch voices.</b> Sixteen numbers make a sound: two oscillators, FM, a sub, noise, the filter, the attack.</li>
@@ -550,7 +568,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
 <li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.6.1</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.7</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
 <p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
 </section>
 
@@ -574,16 +592,16 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band" id="vibe" aria-labelledby="vibeh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Vibe</div>
-<div><p class="mg-kick">Also new · AISLING for VIBE FM 1.3 · November 2026</p><h2 id="vibeh">Play it from your DAW, or from Strudel</h2></div></div>
-<p class="mg-stand">AISLING also runs with no FM-1, as a firmware for The Firmware Hub's VIBE FM: in its plugin and in its Playground. From 1.3 a sequencer can <em>play its layers by MIDI channel</em> while the piece plays on.</p>
+<div><p class="mg-kick">Also new · AISLING for VIBE FM 1.7 · November 2026</p><h2 id="vibeh">Sound packs, Patch, and play it from your DAW</h2></div></div>
+<p class="mg-stand">AISLING also runs with no FM-1, as a firmware for The Firmware Hub's VIBE FM: in its plugin and in its Playground. 1.7 moves it onto the FM-1's engine and brings <em>sound packs and the Patch voice</em> with it.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
-<li><b>Four channels.</b> Channel 1 plays the flute, kept to the piece's scale. Channel 2 plays it with the exact notes. Channels 3 and 4 pluck the two harps.</li>
-<li><b>Program change chooses the piece.</b> Programs 0 to 7, AISLING's own eight.</li>
-<li><b>Own notes.</b> A new control takes the piece's own harps out, one or both, so only yours are heard.</li>
-<li><b>In Strudel.</b> <a href="https://github.com/alienmind/strdltn">strdltn Live[code]</a> plays it from Strudel in VS Code: <code>.s("vibefm1:aisling").midichan(3)</code>.</li>
+<li><b>Sixteen pieces.</b> AISLING's eight, then a sound pack's eight. Saints &amp; Sinners is built in.</li>
+<li><b>A pack of your own.</b> K6 opens the Packs list: the VIBE's card and USB sticks, the plugin's folder, or a folder given to the browser. Any pack on the <a href="packs/">Packs page</a> downloads as an <code>.aispack</code> file it takes.</li>
+<li><b>Patch.</b> The Drone, both Sequences and the Lead each have a voice of sixteen numbers, on four pages of their own.</li>
+<li><b>By MIDI channel</b> (since 1.3). Channels 1 and 2 play the flute, 3 and 4 pluck the two harps, and program changes 0 to 15 choose the piece. In Strudel: <a href="strudel/">strdltn Live[code]</a>.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="https://github.com/stephencummins/vibe-aisling/releases/latest">Get 1.3</a> <a class="btn" href="https://github.com/stephencummins/vibe-aisling/blob/main/vibe/README.md#from-a-sequencer-13">How to play it</a></p>
-<p class="mg-small">Tried in strdltn 0.4.1 and in the VIBE FM VST in Ableton Live. With nothing sent on the new channels, 1.3 sounds as 1.2 did.</p>
+<p class="mg-go"><a class="btn go big" href="https://github.com/stephencummins/vibe-aisling/releases/latest">Get 1.7</a> <a class="btn" href="https://github.com/stephencummins/vibe-aisling/blob/main/vibe/README.md#sound-packs-and-patch-17">How it works</a></p>
+<p class="mg-small">Tried in the VIBE FM VST and in the browser Playground, not yet on a VIBE. AISLING's own eight pieces sound as they did in 1.3.</p>
 </section>
 
 <section class="mg-feat band" id="zodiac" aria-labelledby="zodiach">
