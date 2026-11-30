@@ -863,6 +863,24 @@ There's a [13-second video](img/run4.mp4) of the knobs turning RUN4's TAPE page.
 The FM-1 sends nothing to RUN4 until RUN4 mode has been chosen once since it was switched on. After that, while USB
 is connected, it says hello once a second until RUN4 answers.
 
+**A first loop.** The FM-1 makes no sound of RUN4's: RUN4 plays on the iPad, and AISLING gives it something to loop.
+
+1. Let AISLING play a piece you like, and set up RUN4 mode as above. The same USB cable carries the FM-1's sound to
+   the iPad, so RUN4 can take AISLING as its input: choose the FM-1 there. If it isn't listed, run a cable from the
+   FM-1's headphone socket to an audio input on the iPad instead.
+2. Record a few bars of AISLING onto one of RUN4's four tape tracks.
+3. On the TAPE page, turn **KNOB 1–4** to shape the loop (gain, speed, pitch, crossfade on the page in the photo
+   above); the value shows large while you turn it.
+4. Change AISLING underneath (another layer, PERFORM, another piece) and record that onto a second track, so the
+   loops play against each other.
+5. To play RUN4 from the keys instead, give a track an instrument in RUN4 (it takes AUv3 instruments): the keys play
+   it from F3 (OCT− or OCT+ alone goes to RUN4).
+6. **MASTER** is AISLING's volume, so turn it down under the loops, or right down to hear RUN4 alone. What RUN4
+   records over USB comes before MASTER, at a fixed level.
+
+Tap OCT− and OCT+ together at any time to tweak AISLING, and again to come back to RUN4: the loops keep playing.
+Recording AISLING into RUN4 over USB hasn't been tried yet.
+
 **Tried** on one FM-1 with RUN4 1.9 on an iPad: the mode, RUN4's page on the screen, the knobs, the keys and changing
 page all work. RUN4's lists and its lights haven't been tried on an FM-1. RUN4 mode isn't in the browser
 emulator or the plugin. It uses Eugen Schott's [RUN4 CTL SDK 0.2.1](https://github.com/ha1dcre/run4-ctl/releases/tag/sdk-v0.2.1) (MIT licence).
