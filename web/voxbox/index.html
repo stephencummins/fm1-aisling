@@ -185,7 +185,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <main class="bench">
 <div class="strip">
 <p class="lab"><b>voxbox</b> · the touch screen</p>
-<p class="lab">test 22, test 25 for a big screen, test 28 to record · made and tried on one box</p>
+<p class="lab">build 28, with HDMI or without · made and tried on one box</p>
 </div>
 
 <div class="cover">
@@ -291,7 +291,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 
 <section class="feat" id="big" aria-labelledby="bigh">
 <div class="feat-head"><div class="num d" aria-hidden="true">04</div>
-<div><p class="kick">New · test 25</p><h2 id="bigh">The landscape on a big screen</h2></div></div>
+<div><p class="kick">HDMI build</p><h2 id="bigh">The landscape on a big screen</h2></div></div>
 <div class="bigpix">
 <figure><video src="img/hdmi-arzopa.mp4" poster="img/hdmi-arzopa-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none"
   aria-label="The landscape moving on the Arzopa monitor: close up first, then the whole screen, with orange clouds drifting over green and brown bands"></video><figcaption>Eight seconds of it on the Arzopa, filmed off the screen. No sound.</figcaption></figure>
@@ -316,26 +316,26 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <p class="where"><a rel="sponsored nofollow" href="https://www.amazon.co.uk/dp/B09J4HWVGD?tag=stephen8n-21"><span class="ad">ad</span>mini to mini, 30 cm</a></p></div>
 <div><h3>The box</h3><p>The same board and touch screen as below. Nothing is added to them, and the touch screen stays on.</p>
 <p class="where"><a href="#get">the kit</a> · <a href="https://store.stephen8n.com/#g-screen">in the store</a></p></div>
-<div><h3>The program</h3><p>Test 25's HDMI build, in place of test 22. Everything test 22 does, and the picture out of the socket.</p>
-<p class="where"><a href="aisling-screen-test25-hdmi.uf2" download>aisling-screen-test25-hdmi.uf2</a></p></div>
+<div><h3>The program</h3><p>Build 28's HDMI file, in place of the standard one. Everything the standard one does, and the picture out of the socket.</p>
+<p class="where"><a href="voxbox-28-hdmi.uf2" download>voxbox-28-hdmi.uf2</a></p></div>
 </div>
 <p class="small" style="margin-top:12px">The cable linked is one that fits by its listing; I haven't tried that very one. The Arzopa comes with a mini HDMI to full-size HDMI cable, which fits the monitor but not the board.</p>
 </div>
 </div>
 <h3 class="sub">Four steps</h3>
 <ol class="steps four">
-<li><b>Load the HDMI program.</b> On a new board, as in <a href="#get">the six steps</a>, with <a href="aisling-screen-test25-hdmi.uf2" download>this file</a> in place of test 22's. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
+<li><b>Load the HDMI program.</b> On a new board, as in <a href="#get">the six steps</a>, with <a href="voxbox-28-hdmi.uf2" download>this file</a> in place of the standard one. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
 <li><b>Plug the cable in,</b> from the board's mini HDMI socket to the monitor.</li>
 <li><b>Power the monitor,</b> from its own charger, and choose its HDMI input if it doesn't find it.</li>
 <li><b>Play.</b> The landscape is on both screens. Touch still paints it, on the small one.</li>
 </ol>
-<p class="small" style="margin-top:12px">To go back, load test 22 the same way. The file is 418,816 bytes; its SHA-256 is
-<code>c5eaf2ebd1200461d294bdfb16a6e4fde00737abf9538716d9202e69df12e9f6</code>. A hobby build with no warranty, tried on one board, one monitor and one cable. The picture's shape (the whole 640 × 480, or a 16:9 band of it) and how hard the pins drive the cable are changed by keys over the board's USB serial port: <code>H</code> and <code>D</code>. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test24">the source's notes for test 24</a>.</p>
+<p class="small" style="margin-top:12px">To go back, load <a href="voxbox-28.uf2" download>the standard file</a> the same way. The HDMI file runs the board's chip at 252 MHz, past its rated 150, with its core voltage raised: at your own risk. It is 438,272 bytes; its SHA-256 is
+<code>200c19d5e85b4c680fb492ca3de0491b384b899c0c329807dfa487dff447e341</code>. A hobby build with no warranty, tried on one board, one monitor and one cable. The picture's shape (the whole 640 × 480, or a 16:9 band of it) and how hard the pins drive the cable are changed by keys over the board's USB serial port: <code>H</code> and <code>D</code>. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test24">the source's notes for test 24</a>.</p>
 </section>
 
 <section class="feat" id="rec" aria-labelledby="rech">
 <div class="feat-head"><div class="num d" aria-hidden="true">05</div>
-<div><p class="kick">New · test 28</p><h2 id="rech">Record it to the card</h2></div></div>
+<div><p class="kick">New in build 28</p><h2 id="rech">Record it to the card</h2></div></div>
 <div class="buy">
 <div>
 <p class="stand">Tap <code>[ REC ]</code> and the box <em>writes what the FM-1 plays to its card</em>, as a MIDI file a DAW opens. No computer at the time: take the file off afterwards.</p>
@@ -348,8 +348,8 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 <div>
 <div class="kit">
-<div><h3>The program</h3><p>Test 28's build. Everything test 25 does, big screen included, and REC. The touch screen's landscape runs a little faster than on test 25.</p>
-<p class="where"><a href="aisling-screen-test28-hdmi.uf2" download>aisling-screen-test28-hdmi.uf2</a></p></div>
+<div><h3>The program</h3><p>Build 28, either file. <b>The standard one</b> is for the touch screen on its own. <b>The HDMI one</b> also sends the landscape to <a href="#big">a big screen</a>. Both record the same way.</p>
+<p class="where"><a href="voxbox-28.uf2" download>voxbox-28.uf2</a> (standard) · <a href="voxbox-28-hdmi.uf2" download>voxbox-28-hdmi.uf2</a> (HDMI)</p></div>
 <div><h3>A card</h3><p>The one already in the box for <a href="#card">firmware from a card</a>. Nothing else to buy.</p></div>
 </div>
 <table class="acts" style="margin-top:14px">
@@ -365,14 +365,13 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 <h3 class="sub">Five steps</h3>
 <ol class="steps five">
-<li><b>Load test 28,</b> as in <a href="#big">the big screen's steps</a>, with <a href="aisling-screen-test28-hdmi.uf2" download>this file</a>. A monitor is not needed.</li>
+<li><b>Load build 28:</b> <a href="voxbox-28.uf2" download>the standard file</a>, or <a href="voxbox-28-hdmi.uf2" download>the HDMI one</a> if you use a big screen. A new board gets it in <a href="#get">the six steps</a>. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
 <li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. The FM-1's MIDI out must be on, as it is unless you turned it off.</li>
 <li><b>Play,</b> with the FM-1 started, so its clock runs and the file gets its tempo. Without a clock the file says 120 BPM; the notes are still where they were played.</li>
 <li><b>Tap STOP.</b> The line says SAVED and the file's number.</li>
 <li><b>Take the file off.</b> MENU, CARD, MOUNT ON MAC, and the files are in the card's <code>MIDI</code> folder: <code>REC0001.MID</code>, <code>REC0002.MID</code> and on. <b>Eject the card on the computer before you touch UNMOUNT</b>; otherwise a Mac keeps a dead copy of it and hangs. Drag a file into your DAW.</li>
 </ol>
-<p class="small" style="margin-top:12px">Recording stops by itself, and the file is made, before MOUNT ON MAC, the firmware page, or unplugging the FM-1. Tried on one box with one FM-1, two takes, in November 2026; only this HDMI build has been on the box. Clock, start and stop and SysEx aren't recorded; notes still held at STOP are let go there. The file is 438,272 bytes; its SHA-256 is
-<code>200c19d5e85b4c680fb492ca3de0491b384b899c0c329807dfa487dff447e341</code>. To go back, load test 25 or test 22 the same way. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test28">the source's notes for test 28</a>.</p>
+<p class="small" style="margin-top:12px">Recording stops by itself, and the file is made, before MOUNT ON MAC, the firmware page, or unplugging the FM-1. Tried on one box with one FM-1 in November 2026: two takes on the HDMI build, one on the standard build. Clock, start and stop and SysEx aren't recorded; notes still held at STOP are let go there. Sizes and checksums are under The files, below. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test28">the source's notes for test 28</a>.</p>
 </section>
 
 <section class="feat" id="get" aria-labelledby="geth">
@@ -399,15 +398,15 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <p class="where">any small one</p></div>
 <div><h3>AISLING</h3><p>On the FM-1. Free. The box knows 1.4's pages; see Questions for later versions.</p>
 <p class="where"><a href="../install/">install</a></p></div>
-<div><h3>The program</h3><p>A ready-built file you drag onto the board. Test 22, for this board and this screen only.</p>
-<p class="where"><a href="aisling-screen-test22.uf2" download>aisling-screen-test22.uf2</a></p></div>
+<div><h3>The program</h3><p>A ready-built file you drag onto the board: build 28, for this board and this screen only. For a big screen as well, <a href="#big">the HDMI file</a>.</p>
+<p class="where"><a href="voxbox-28.uf2" download>voxbox-28.uf2</a></p></div>
 </div>
 <figure style="margin-top:12px"><img src="img/fitted.jpg" width="900" height="918" loading="lazy" alt="The board laid on the back of the screen, its pin labels lined up with the screen's socket" style="max-height:260px;object-fit:cover"><figcaption>The board lines up with the screen's socket at one corner: header pins 1 to 26.</figcaption></figure>
 </div>
 </div>
 <h3 class="sub">Six steps</h3>
 <ol class="steps">
-<li><b>Load the program first,</b> before the screen goes on. Hold the board's BOOT button while you plug its socket marked USB into a computer; drag <a href="aisling-screen-test22.uf2" download>the file</a> onto the RP2350 drive that appears. Unplug.</li>
+<li><b>Load the program first,</b> before the screen goes on. Hold the board's BOOT button while you plug its socket marked USB into a computer; drag <a href="voxbox-28.uf2" download>the file</a> onto the RP2350 drive that appears. Unplug.</li>
 <li><b>Push the screen on,</b> so its socket covers header pins 1 to 26 and the screen lies over the board. The picture's top is along the edge the cables leave from.</li>
 <li><b>Plug in the FM-1,</b> into the socket marked PIO-USB, with a data cable.</li>
 <li><b>Plug in power,</b> into the socket marked USB.</li>
@@ -486,8 +485,8 @@ only PERFORM shows them on its own screen. On AISLING 1.4 and later a CC from 64
 </ul>
 <p>It's all new code, on the Raspberry Pi Pico SDK with TinyUSB and Pico-PIO-USB, under the GPL like AISLING:
 <a href="https://github.com/stephencummins/aisling-viz-box">the source is on GitHub</a>. The screen's settings were
-written from the panel chip's datasheet and tuned by eye on a calibration screen. It was built up in 22 test
-builds, from "does the screen light up" to the firmware shelf. Most were tried on the board as they went; each build's notes say which.</p>
+written from the panel chip's datasheet and tuned by eye on a calibration screen. It was built up in 28 test
+builds, from "does the screen light up" to recording to the card. Most were tried on the board as they went; each build's notes say which.</p>
 </div></details>
 <details><summary>Questions <small>knobs, saving, colours, the code</small></summary><div class="in">
 <div class="faq">
@@ -531,9 +530,8 @@ listens to the FM-1's MIDI and asks what's on its screen, which changes nothing.
 <h3>Can I play notes from the screen?</h3>
 <p>No. It turns knobs and picks pieces; the FM-1 still does the playing.</p>
 <h3>Can I get the code?</h3>
-<p>Yes: <a href="https://github.com/stephencummins/aisling-viz-box">github.com/stephencummins/aisling-viz-box</a>, under the GPL-3.0 like AISLING. Each of the
-22 test builds has its own folder and notes. The <a href="aisling-screen-test22.uf2" download>ready-built file</a>
-is test 22's, and the licences of the libraries inside it are in the source's <code>NOTICES.md</code>.</p>
+<p>Yes: <a href="https://github.com/stephencummins/aisling-viz-box">github.com/stephencummins/aisling-viz-box</a>, under the GPL-3.0 like AISLING. Each test build has its own folder and notes. The <a href="voxbox-28.uf2" download>ready-built file</a>
+is build 28, <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-28">released there as voxbox-28</a>, and the licences of the libraries inside it are in the source's <code>NOTICES.md</code>.</p>
 </div>
 <div>
 <h3>Why are the colours paler than on a computer?</h3>
@@ -552,9 +550,11 @@ or Edge still paints the full landscape from an FM-1 plugged into the computer.<
 <details><summary>The files <small>sizes, checksums, older builds</small></summary><div class="in">
 <p>The screen covers the board's BOOT button, which is why the program goes on first. After that, a new build loads
 over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</p>
-<p class="small">The file is 408,064 bytes; its SHA-256 is
-<code>b0c474d081caf96386a0402fdf56f1fc6ff50646c2c857816726997074c0c305</code>. It's a hobby build with no warranty,
-tried on one board. Its picture is turned half a turn from test 8's, so the cables leave from the top edge.
+<p class="small"><a href="voxbox-28.uf2" download>The standard file</a> is 427,520 bytes, SHA-256
+<code>94263c9e566c9933ddcbbae82c1158bf59538a2e0ba8dd923acb37d083f0f64d</code>; <a href="voxbox-28-hdmi.uf2" download>the HDMI file</a> is 438,272 bytes, SHA-256
+<code>200c19d5e85b4c680fb492ca3de0491b384b899c0c329807dfa487dff447e341</code>. They're hobby builds with no warranty,
+tried on one board. The picture is turned half a turn from test 8's, so the cables leave from the top edge.
+The builds before 28 are still here: <a href="aisling-screen-test22.uf2" download>test 22</a> (no recording), <a href="aisling-screen-test25-hdmi.uf2" download>test 25</a> (HDMI, no recording),
 <a href="aisling-screen-test8.uf2" download>Test 8</a> (298,496 bytes, for AISLING 1.3, the picture the old way up) and
 <a href="aisling-screen-test15.uf2" download>test 15</a> are still here. Still on 1.2? Use
 <a href="aisling-screen-test7-for-1.2.uf2" download>the build made for 1.2</a> (233,984 bytes, SHA-256
