@@ -20,7 +20,7 @@ vision), and a pun on *AI Synth Link*; [Saying the names](#saying-the-names) has
 by FartyPants, a Berlin School firmware: it keeps NACHTFAHRT's whole machine and changes what it plays. NACHTFAHRT
 is a fork of DUB-1, itself a fork of AMB-1, Charles Vestal's generative ambient firmware for the FM-1.
 
-**This is 1.6.1:** 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
+**This is 1.7:** 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
 on the FM-1 (install it from the web installer) and in the browser emulator, from the same code.
 
 ![A drawing of the FM-1 running AISLING, each control labelled with what it does: the Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AISLING, each control labelled")
@@ -114,7 +114,7 @@ second.
 | SELECT | On a layer's pages (the Drone, the Sequence, the Lead, Sequence 2, the Atmosphere, and each one's further pages), the layer's level, 1 a click: a ring in the middle of the screen shows it, and the header says it ("SEQ 64"). On the Aisling page it turns **Energy**, PERFORM's (the same value, 1 a click: the screen shows twice), so you can play the keys and push Energy at once: the knobs' rule shows "ENERGY 24" with a bar while you turn, and the header says it. On GLO's Setup and Journey pages it sets the journey's stay (see [The journey](#3-controls)). Elsewhere it does nothing (the pages are on their buttons, the tempo on the Key page) |
 | PRESETS | The piece (eight) |
 | ALGORITHM | On a layer's page, its voice (on the Atmosphere's pages, its character). On the Chords page, the chord walk's character (Home, Wander, Free). On the Aisling page, Evolve's timing (see Nudges, below). On the Setup page, the sleep timer (see Sleep, below) |
-| OCT− / OCT+ | On the Sequence's, the Lead's and Sequence 2's pages, the layer's octave, a step a press (the Sequence −2 to 2, the Lead and Sequence 2 −2 to 1): the page's Octave knob shows it, the header says it ("SEQ OCTAVE −1"). OCT+ is lit while that octave is above where the piece was loaded, OCT− while it's below. On the other pages they do nothing. With HOME held, OCT− undoes and OCT+ redoes (see Undo, below). Both held 5 s: the update mode |
+| OCT− / OCT+ | On the Sequence's, the Lead's and Sequence 2's pages, the layer's octave, a step a press (the Sequence −2 to 2, the Lead and Sequence 2 −2 to 1): the page's Octave knob shows it, the header says it ("SEQ OCTAVE −1"). OCT+ is lit while that octave is above where the piece was loaded, OCT− while it's below. On the other pages they do nothing. With HOME held, OCT− undoes and OCT+ redoes (see Undo, below). Both tapped together (let go within a second and a half): [RUN4 mode](#run4) and back. Both held 5 s: the update mode |
 | KNOB 1–4 | The four values at the bottom of the page. The line above them says what the one turning does |
 | White keys | Play the Lead in the piece's scale: the first white key is the root, the next the scale's second step, and so on up. While the Lead sounds a note, that key is lit. Three notes or more and a pause become the Lead's theme (see [The layers](#5-the-layers)). On the Pattern page they write the steps instead; in PERFORM they mute, play moves, and the top one makes the Lead forget; with REC held they're the effects |
 | Black keys | Eleven effects, each while the key is held. They stay lit, so they stand apart from the Lead's white keys; a key goes dark while its effect is held: Ceo, Macalla, Fras, Repeat, Shimmer, Freeze, Octave, Return, Rise, Close, Transpose (see [The effects grid](#9-the-effects-grid)). In PERFORM, its own eleven; on the Pattern page, the accents |
@@ -830,6 +830,42 @@ its own device, and the FM-1's socket carries only the FM-1. Reading the sound a
 MIDI sync doesn't depend on it. On Android, leave **Use OpenSL** off: Koala's manual says MIDI sync doesn't work with
 it.
 
+### RUN4
+
+RUN4 – Tape & Texture Machine is Eugen Schott's app for the iPad. From its 1.9 it takes a controller over USB
+([RUN4 CTL](https://github.com/ha1dcre/run4-ctl)), and from 1.7 AISLING can be that controller: the FM-1's knobs, buttons, keys and
+screen work RUN4 while AISLING goes on playing underneath.
+
+![The FM-1 in RUN4 mode, its screen showing RUN4's TAPE page: Gain 0.0 dB, Speed 1.00x, Pitch 0.0 st, Xfade 0%](img/run4.png "The FM-1 in RUN4 mode, showing RUN4's TAPE page")
+
+There's a [13-second video](img/run4.mp4) of the knobs turning RUN4's TAPE page.
+
+1. Plug the FM-1 into the iPad with a USB data cable (through whatever adapter the iPad needs). RUN4 1.9 or later.
+2. In RUN4's MIDI settings, the FM-1 shows as **DUB-1 FM-1**. Choose it as RUN4's controller.
+3. On the FM-1, **tap OCT− and OCT+ together**: press both, then let go of both within a second and a half, with no
+   other button held. The screen says **RUN4 CTL** and **Waiting for RUN4** until RUN4 answers (a second or two), then
+   shows RUN4's page.
+4. To go back to AISLING, tap OCT− and OCT+ together again. You come back to the page you left.
+
+**In RUN4 mode:**
+
+- **The screen** shows what RUN4 sends: the page's name and its four values as tiles, a big view of a value while
+  you turn its knob, RUN4's lists and its short messages.
+- **KNOB 1–4** turn the page's four values. The other knobs and the buttons go to RUN4 too, which decides what they do.
+- **The keys** play RUN4, as notes on channel 1 (the first key is F3).
+- **The lights** show RUN4's colours.
+- **AISLING keeps playing**, and MASTER is still its volume. Nothing RUN4 does changes your piece or what's saved.
+- **OCT− or OCT+ alone** reaches RUN4 a quarter of a second late, so the pair can be told apart from a single press.
+- **Held for five seconds**, OCT− and OCT+ still start the update mode, as before.
+- **With the cable out**, the screen says **Connect USB** until the iPad is back, or until you tap back to AISLING.
+
+The FM-1 sends nothing to RUN4 until RUN4 mode has been chosen once since it was switched on. After that, while USB
+is connected, it says hello once a second until RUN4 answers.
+
+**Tried** on one FM-1 with RUN4 1.9 on an iPad: the mode, RUN4's page on the screen, the knobs, the keys and changing
+page all work. RUN4's lists and its light colours haven't been tried on an FM-1. RUN4 mode isn't in the browser
+emulator or the plugin. It uses Eugen Schott's [RUN4 CTL SDK 0.2.1](https://github.com/ha1dcre/run4-ctl/releases/tag/sdk-v0.2.1) (MIT licence).
+
 ### The visualiser
 
 [The visualiser](https://aisling.stephen8n.com/visualiser/) turns the MIDI out into a painting of the west of Ireland: the
@@ -989,7 +1025,7 @@ goes back with The Firmware Hub's Back to official V15; one that has had V16 nee
 doesn't use that (OCT− alone at switch-on does nothing, and with OCT+ it's calibration), so check the cable and the
 other apps as above instead.
 
-**Download mode (UBOOT):** hold OCT− and OCT+ together for five seconds. A countdown appears; let go before it ends
+**Download mode (UBOOT):** hold OCT− and OCT+ together for five seconds (a short tap of the two is [RUN4 mode](#run4) instead). A countdown appears; let go before it ends
 to cancel. At the end the screen goes dark but for **UBOOT**, and the FM-1 waits in the chip's own download mode.
 The Firmware Hub's Rescue button sends it to the same place, and the screen says **UBOOT (USB)**. It's only for
 M-Flasher and the rescue tools (see [A newer FM-1 on an earlier AISLING](#a-newer-fm-1-on-an-earlier-aisling)): the
@@ -1120,6 +1156,8 @@ must also share its source code.
 - The flash chip's ID in the FM-1's identity (bytes 24 to 26 of the reply) follows the layout Sven proposed in
   [Felucca's issue #320](https://github.com/hugelton/Felucca/issues/320), as
   [felucca-bsp](https://github.com/hugelton/felucca-bsp) answers it.
+- RUN4 mode talks to Eugen Schott's RUN4 through his [RUN4 CTL SDK](https://github.com/ha1dcre/run4-ctl) 0.2.1 (MIT licence),
+  included unchanged in `firmware/src/run4ctl/`.
 - The fonts are Barlow Semi Condensed and Terminus (SIL Open Font License).
 
 M-VAVE and FM-1 are trademarks of their owners. AISLING is not connected with M-VAVE, Hügelton Instruments or NACHTFAHRT's author.

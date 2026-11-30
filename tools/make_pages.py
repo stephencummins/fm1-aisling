@@ -409,7 +409,7 @@ CHOOSER = """<!doctype html>
 .band .mg-head { margin-bottom: 18px; }
 .posts { margin: 14px 0 0; font: 600 22px/1.2 var(--brand-display); letter-spacing: .02em; text-transform: uppercase; }
 .posts b { color: var(--brand-green); font-weight: 600; }
-#store .mg-num, #new .mg-num, #app .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
+#store .mg-num, #new .mg-num, #run4 .mg-num, #app .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
 #app .how { margin: 22px 0 10px; font: 600 22px/1.1 var(--brand-display); text-transform: uppercase; }
 #app .mg-split { align-items: center; }
 .band .shot { display: block; border: 1px solid var(--brand-rule); }
@@ -525,9 +525,27 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
+<section class="mg-feat band" id="run4" aria-labelledby="run4h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.7</div>
+<div><p class="mg-kick">What's new · AISLING 1.7 · November 2026</p><h2 id="run4h">The FM-1 plays RUN4</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">Tap OCT− and OCT+ together and the FM-1 becomes <em>a controller for RUN4 – Tape &amp; Texture Machine</em> on an iPad, down one USB cable. AISLING keeps playing underneath. Tap them again to come back.</p>
+<ul>
+<li><b>RUN4's page on the FM-1's screen.</b> Four values as tiles, a big view as you turn one, its lists and its messages.</li>
+<li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
+<li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.7</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its light colours are untried. Not in the browser emulator or the plugin.</p>
+</div>
+<figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="540" controls playsinline preload="none" style="width:100%;height:auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
+</div>
+</section>
+
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Rec</div>
-<div><p class="mg-kick">New · November 2026 · works with AISLING 1.6.1 as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
+<div><p class="mg-kick">New · November 2026 · works with AISLING as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
 <p class="mg-stand">AISLING sends every note it plays out of the FM-1's USB socket, <em>each layer on its own channel</em>. Catch them as MIDI, two ways, and edit the piece or play it on another instrument.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>Into Ableton Live.</b> The FM-1 plugged into the computer: a MIDI track for each layer, Monitor Off, record. The sound goes on an audio track beside them, in time with the set.</li>
@@ -540,7 +558,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band" id="new" aria-labelledby="newh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">New</div>
-<div><p class="mg-kick">What's new · AISLING 1.6 · November 2026</p><h2 id="newh">Sounds of your own</h2></div></div>
+<div><p class="mg-kick">Also new · AISLING 1.6 · November 2026</p><h2 id="newh">Sounds of your own</h2></div></div>
 <p class="mg-stand">A piece in a sound pack can now bring <em>a sound the FM-1 never had</em>: a Patch, for the drone, the harps or the flute. Shape one by ear with AISLING as a plugin in your DAW, and hear it on the FM-1 as you go.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>Patch voices.</b> Sixteen numbers make a sound: two oscillators, FM, a sub, noise, the filter, the attack.</li>
@@ -550,7 +568,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
 <li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.6.1</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.7</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
 <p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
 </section>
 

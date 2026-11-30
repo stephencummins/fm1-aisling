@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a green triskele on the launch screen and the main page.
 
-**Status: 1.6.1** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.7** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,12 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.7
+
+- **The FM-1 plays RUN4.** Tap OCT− and OCT+ together (let go of both within a second and a half) and the FM-1 becomes a controller for RUN4 – Tape & Texture Machine on an iPad (RUN4 1.9 or later, over USB). RUN4's page shows on the FM-1's screen, the four knobs turn its values, the keys play it, and AISLING keeps playing underneath. Tap the pair again to come back. Holding them for five seconds is still the update mode. See [RUN4](https://aisling.stephen8n.com/manual/#run4) in the manual, and the [13-second video](docs/img/run4.mp4).
+- Tried on one FM-1 with RUN4 1.9 on an iPad: the page, the knobs, the keys and changing pages work. RUN4's lists and its light colours are untried. Not in the browser emulator or the plugin. It uses Eugen Schott's [RUN4 CTL SDK](https://github.com/ha1dcre/run4-ctl) 0.2.1 (MIT licence).
+- Nothing else is changed: the sound, the pieces and what is saved are 1.6.1's.
 
 ## What's new in 1.6.1
 
