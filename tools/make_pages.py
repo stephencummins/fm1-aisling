@@ -539,7 +539,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-go"><a class="btn go big" href="install/">Install 1.7</a> <a class="btn" href="manual/#run4">How it works</a></p>
 <p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its light colours are untried. Not in the browser emulator or the plugin.</p>
 </div>
-<figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="540" controls playsinline preload="none" style="width:100%;height:auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
+<figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
 </div>
 </section>
 
