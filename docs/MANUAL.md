@@ -853,7 +853,8 @@ There's a [13-second video](img/run4.mp4) of the knobs turning RUN4's TAPE page.
   you turn its knob, RUN4's lists and its short messages.
 - **KNOB 1–4** turn the page's four values. The other knobs and the buttons go to RUN4 too, which decides what they do.
 - **The keys** play RUN4, as notes on channel 1 (the first key is F3).
-- **The lights** show RUN4's colours.
+- **The lights** follow RUN4's: a light RUN4 has on is lit, and one it flashes flashes. The FM-1's lights have one
+  colour each, so RUN4's colours don't show on them; if RUN4 dims any, the panel's glow comes on instead.
 - **AISLING keeps playing**, and MASTER is still its volume. Nothing RUN4 does changes your piece or what's saved.
 - **OCT− or OCT+ alone** reaches RUN4 a quarter of a second late, so the pair can be told apart from a single press.
 - **Held for five seconds**, OCT− and OCT+ still start the update mode, as before.
@@ -863,7 +864,7 @@ The FM-1 sends nothing to RUN4 until RUN4 mode has been chosen once since it was
 is connected, it says hello once a second until RUN4 answers.
 
 **Tried** on one FM-1 with RUN4 1.9 on an iPad: the mode, RUN4's page on the screen, the knobs, the keys and changing
-page all work. RUN4's lists and its light colours haven't been tried on an FM-1. RUN4 mode isn't in the browser
+page all work. RUN4's lists and its lights haven't been tried on an FM-1. RUN4 mode isn't in the browser
 emulator or the plugin. It uses Eugen Schott's [RUN4 CTL SDK 0.2.1](https://github.com/ha1dcre/run4-ctl/releases/tag/sdk-v0.2.1) (MIT licence).
 
 ### The visualiser
