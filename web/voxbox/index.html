@@ -348,8 +348,8 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 <div>
 <div class="kit">
-<div><h3>The program</h3><p>Test 28's build. Everything test 25 does, big screen included, and REC. The touch screen's landscape runs a little faster than on test 25.</p>
-<p class="where"><a href="aisling-screen-test28-hdmi.uf2" download>aisling-screen-test28-hdmi.uf2</a></p></div>
+<div><h3>The program</h3><p>Test 28, in two builds. <b>The standard one</b> is for the touch screen on its own: everything test 22 does, and REC. <b>The HDMI one</b> also sends the landscape to <a href="#big">a big screen</a>, as test 25 does. Pick one; both record the same way.</p>
+<p class="where"><a href="aisling-screen-test28.uf2" download>aisling-screen-test28.uf2</a> (standard) · <a href="aisling-screen-test28-hdmi.uf2" download>aisling-screen-test28-hdmi.uf2</a> (HDMI)</p></div>
 <div><h3>A card</h3><p>The one already in the box for <a href="#card">firmware from a card</a>. Nothing else to buy.</p></div>
 </div>
 <table class="acts" style="margin-top:14px">
@@ -365,13 +365,14 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 <h3 class="sub">Five steps</h3>
 <ol class="steps five">
-<li><b>Load test 28,</b> as in <a href="#big">the big screen's steps</a>, with <a href="aisling-screen-test28-hdmi.uf2" download>this file</a>. A monitor is not needed.</li>
+<li><b>Load test 28:</b> <a href="aisling-screen-test28.uf2" download>the standard file</a>, or <a href="aisling-screen-test28-hdmi.uf2" download>the HDMI one</a> if you use a big screen. On a new board, as in <a href="#get">the six steps</a>, in place of test 22's. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
 <li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. The FM-1's MIDI out must be on, as it is unless you turned it off.</li>
 <li><b>Play,</b> with the FM-1 started, so its clock runs and the file gets its tempo. Without a clock the file says 120 BPM; the notes are still where they were played.</li>
 <li><b>Tap STOP.</b> The line says SAVED and the file's number.</li>
 <li><b>Take the file off.</b> MENU, CARD, MOUNT ON MAC, and the files are in the card's <code>MIDI</code> folder: <code>REC0001.MID</code>, <code>REC0002.MID</code> and on. <b>Eject the card on the computer before you touch UNMOUNT</b>; otherwise a Mac keeps a dead copy of it and hangs. Drag a file into your DAW.</li>
 </ol>
-<p class="small" style="margin-top:12px">Recording stops by itself, and the file is made, before MOUNT ON MAC, the firmware page, or unplugging the FM-1. Tried on one box with one FM-1, two takes, in November 2026; only this HDMI build has been on the box. Clock, start and stop and SysEx aren't recorded; notes still held at STOP are let go there. The file is 438,272 bytes; its SHA-256 is
+<p class="small" style="margin-top:12px">Recording stops by itself, and the file is made, before MOUNT ON MAC, the firmware page, or unplugging the FM-1. Tried on one box with one FM-1, two takes, in November 2026, on the HDMI build; the standard build is the same program without the HDMI output. Clock, start and stop and SysEx aren't recorded; notes still held at STOP are let go there. The standard file is 427,520 bytes, SHA-256
+<code>94263c9e566c9933ddcbbae82c1158bf59538a2e0ba8dd923acb37d083f0f64d</code>; the HDMI file is 438,272 bytes, SHA-256
 <code>200c19d5e85b4c680fb492ca3de0491b384b899c0c329807dfa487dff447e341</code>. To go back, load test 25 or test 22 the same way. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test28">the source's notes for test 28</a>.</p>
 </section>
 
