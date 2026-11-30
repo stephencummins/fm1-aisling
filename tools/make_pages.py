@@ -508,9 +508,9 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band store" id="store" aria-labelledby="storeh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Store</div>
-<div><p class="mg-kick">The store · coming soon</p><h2 id="storeh">Skins for the FM-1</h2></div></div>
+<div><p class="mg-kick">The store · open now</p><h2 id="storeh">Skins for the FM-1</h2></div></div>
 <p class="mg-stand">Vinyl skins and decals, printed and die-cut, <em>for any case colour and any firmware</em>, with the gear that goes with it.</p>
-<p class="posts">Posted to <b>the UK</b>, <b>the US</b>, <b>France</b>, <b>Germany</b> and <b>Spain</b></p>
+<p class="posts">Posted to <b>the UK</b>, <b>the US</b> and <b>20 EU countries</b></p>
 <ul class="skins">
 <li><a href="https://store.stephen8n.com/#p-swatch"><img src="skins/swatch.webp" width="640" height="382" loading="lazy" alt="The Swatch skin on a cool grey FM-1"><span>Swatch</span></a></li>
 <li><a href="https://store.stephen8n.com/#p-flightdeck"><img src="skins/flightdeck.webp" width="640" height="382" loading="lazy" alt="The Flight Deck skin on a cool grey FM-1"><span>Flight Deck</span></a></li>
@@ -522,7 +522,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><a href="https://store.stephen8n.com/#p-brush"><img src="skins/brush.webp" width="640" height="382" loading="lazy" alt="The Brush skin on a black and green FM-1"><span>Brush</span></a></li>
 </ul>
 <p class="mg-go" style="margin:18px 0 8px"><a class="btn go big" href="https://store.stephen8n.com/">Look around the store</a></p>
-<p class="mg-small">The test prints come first; checkout isn't open yet.</p>
+<p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
