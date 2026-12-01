@@ -141,6 +141,9 @@ def inline(t):
     # a link up to another of the repo's documents (../EMULATOR.md) works on GitHub; from the site it goes to GitHub
     t = re.sub(r"\]\(\.\./([A-Z]+\.md)\)", r"](https://github.com/stephencummins/fm1-aisling/blob/main/\1)", t)
     t = re.sub(r"\]\(#(\d+)-[a-z0-9-]+\)", r"](#s\1)", t)    # (GitHub's section anchors, as slug() names them)
+    for doc, url in PARTS[PART].get("links", {}).items():   # a sibling document that is a page of the site: that page
+        t = re.sub(r"\]\(" + re.escape(doc) + r"#(\d+)-[a-z0-9-]+\)", lambda m: f"]({url}#s{m.group(1)})", t)
+        t = t.replace(f"]({doc}", f"]({url}")
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
     for name, col in PART_COLOURS.items():          # a part named at the start of a table cell gets its swatch
         t = re.sub(rf"^<strong>{name}</strong>", f'<span class="swatch" style="background:{col}"></span><strong>{name}</strong>', t)
@@ -170,7 +173,11 @@ PARTS = {"fm1": dict(name=NAME, what="Irish ambient for the M-VAVE FM-1", root="
          "fx1": dict(name=NAME + " FX-1", what="an FM-1 as a USB effects box", root="../../", button=("../controls/", "controls"),
                      desc="an M-VAVE FM-1 running AISLING's effects on a computer's sound, over USB",
                      cover="FX-1 <span>Manual</span>", deck="Setting it up, the controls and the effects, in __N__ sections.",
-                     shot=("img/fx1-screen.png", "AISLING FX-1's screen while the computer's sound plays"))}
+                     shot=("img/fx1-screen.png", "AISLING FX-1's screen while the computer's sound plays")),
+         # (not a part's manual: the FM-1's page for making sound packs, at packs/make/, under the bar's "sound packs")
+         "packs": dict(name=NAME, what="Irish ambient for the M-VAVE FM-1", root="../../", button=("../", "sound packs"),
+                       desc="eight pieces of your own, written as a file and put on an FM-1 beside AISLING's",
+                       product="fm1", current="packs", at="packs/make/", links={"MANUAL.md": "../../manual/"})}
 PART = "fm1"
 EMBED = False                                         # --fragment: images as data URIs
 
@@ -353,7 +360,10 @@ def main():
         page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head + "</style>\n" +
                 "<!--AISLING-HEAD-->\n</head>\n<body>\n" + rest + "</body>\n</html>\n")
-        page = stamp(page, PARTS[PART]["root"], "manual", PART)
+        part = PARTS[PART]
+        page = stamp(page, part["root"], part.get("current", "manual"), part.get("product", PART))
+        if "at" in part:                                 # (a page under its nav's page: its own address)
+            page = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{site_brand.SITE}{part["at"]}">', page, count=1)
     else:
         page = page.replace("<!--AISLING-BAR-->\n", "")
     dst.write_text(page)

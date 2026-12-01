@@ -981,7 +981,7 @@ every piece of a pack first, with no FM-1, on the same code the FM-1 runs.
 - A pack may need a newer AISLING than the FM-1 has: the page says so, and [the installer](#1-install) updates it.
 
 Packs are data, not code: a pack can only ask for voices and scales the firmware already has. To make one, see
-`packs/saints-sinners.json` and `tools/make_pack.py` in the source.
+[Make your own pack](https://aisling.stephen8n.com/packs/make/) (in the source, `docs/PACKS.md`).
 
 **Sounds of your own** (1.6). A pack's piece can carry a [Patch](#5-the-layers) for any of its Drone, Sequence, Lead
 and Sequence 2: sixteen numbers a layer, which travel in the pack with the piece. Such a pack needs AISLING 1.6; one
