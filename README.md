@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a green triskele on the launch screen and the main page.
 
-**Status: 1.7** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.8** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,18 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.8
+
+- **New screens.** The FM-1's screen in green, white and orange with dark blue, and Fraunces, a softer, older-looking face, for the big type (labels stay Barlow, names stay uncial).
+- **A dial while you turn.** Turning a knob shows its value large, as a dial, with its help line under it, until a second and a half after you stop.
+- **The Key and Chords pages on a keyboard.** Two octaves: the scale's notes lit, the root marked, the drone's notes under them. The Chords page shows the slot's chord large, its notes as voiced, and the eight slots below.
+- **The Sequence pages as step bars.** Each step a bar as high as its note, the playing step lit. The Repeats page shows each step's repeats outlined where they land, as tall as their level (Repeat A green, Repeat B blue).
+- **The REC grid** in the four colours, a row each, with the held notes named.
+- **A quilt.** Left alone for ten seconds, the Aisling page becomes a patchwork quilt, its own for each piece, a block pieced again every three seconds and at each chord, and stitched afresh at a new section. Touch anything and the page is back (and the touch still acts).
+- **AISLING's own eight are dark** under Auto (they were light in 1.6 and 1.7).
+- The large page name flashes only on the pages that don't show it already.
+- Nothing else is changed: the sound, the pieces and what is saved are 1.7's.
 
 ## What's new in 1.7
 
