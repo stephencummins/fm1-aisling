@@ -497,6 +497,7 @@ static void boot(void)
     project_apply();
     lcd_fill(0, 0, 240, 240, 0);
     ui_init();
+    quilt_ok = 0;                                 /* (1.8: a script asks for the quilt, `quilt 1`) */
 }
 
 static void run_ms(uint32_t ms)
@@ -639,6 +640,8 @@ static int expect(const char *what, const char *val)
         got = last_note[(atoi(what + 11) + 15) % 16];
     else if (!strncmp(what, "act", 3) && what[3] >= '0' && what[3] <= '4')   /* (BERLIN) actN: layer N's activity x100 */
         got = (int)(en_layer_act[what[3] - '0'] * 100.0f);
+    else if (!strcmp(what, "quilt"))              /* (1.8) the idle quilt on the screen */
+        got = quilt_on;
     else if (!strcmp(what, "pflash"))             /* (1.3) PERFORM's flash on the screen */
         got = pflash_showing();
     else if (!strcmp(what, "pfcontrast")) {       /* (1.3) the flash's colours whose black lettering reads under 4.5:1 */
@@ -1422,6 +1425,8 @@ int main(int argc, char **argv)
             mark_pool = proj.pool;
         } else if (!strcmp(cmd, "peakreset"))
             peak_out = 0.0f, memset(notes_ch, 0, sizeof notes_ch), seq_apart = 0;
+        else if (!strcmp(cmd, "quilt"))           /* (1.8) the idle quilt: 1 allowed (the tests keep it off) */
+            quilt_ok = (uint8_t)atoi(a);
         else if (!strcmp(cmd, "shot")) {
             snprintf(out, sizeof out, "%s/%s", dir, a);
             png_write(out);

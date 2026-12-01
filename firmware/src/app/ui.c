@@ -2857,6 +2857,77 @@ static void draw_lanes(void)
     }
 }
 
+#define AISLING_BY "CU_STE"                      /* (the user's name, as signed (2026-10-30): on the main screen and the launch screen) */
+/* (1.8) a Sequence page: its sixteen steps as bars, as tall as their notes (the lowest short, the highest tall), the
+ * steps past its Length dim, a rest a stub; the step playing full and underlined; under them the octave lane (a step
+ * that jumps an octave, lit); under that the note just played. l: 0 the Sequence, 1 Sequence 2 */
+static void draw_steps(int l)
+{
+    const uint16_t C = l ? K_PULSE : K_BELL;
+    const uint32_t gate = lane_steps(l), oct = lane_steps(2 + l), skip = l ? 0u : lane_steps(4);
+    const int len = proj.par[l ? P_SEQ2LEN : P_SEQLEN], pos = en_loop_pos[l], now = en_seq_now[l];
+    int i, lo = 127, hi = 0;
+    char t[24], pn[16];
+    for (i = 0; i < len && i < 16; i++)
+        if ((gate >> i & 1u) && !(skip >> i & 1u)) {
+            lo = en_seq_pitch[l][i] < lo ? en_seq_pitch[l][i] : lo;
+            hi = en_seq_pitch[l][i] > hi ? en_seq_pitch[l][i] : hi;
+        }
+    caps(pn, VIEW_NAME[ui.view], sizeof pn);
+    cv_text(232 - text_w(&FONT_US, pn), 10, &FONT_US, pn, K_ACC);
+    cv_text(232 - text_w(&FONT_XS, AISLING_BY), -2, &FONT_XS, AISLING_BY, K_DIM);
+    t[0] = 0;
+    {
+        const char *w = "LENGTH ";
+        int n = 0;
+        while (*w)
+            t[n++] = *w++;
+        if (len >= 10)
+            t[n++] = (char)('0' + len / 10);
+        t[n++] = (char)('0' + len % 10);
+        t[n] = 0;
+    }
+    cv_text(8, 2, &FONT_XS, t, K_DIM);
+    cv_text(8, 16, &FONT_XS, proj.par[P_SEQGRID] ? "SIXTEENTHS" : "EIGHTHS", K_DIM);
+    for (i = 0; i < 16; i++) {
+        const int32_t x = 8 + i * 14, base = 96;
+        const int in = i < len, on = in && (gate >> i & 1u) && !(skip >> i & 1u),
+                  here = en_playing && in && i == pos;
+        int32_t h = 3;
+        uint16_t c = in ? K_LINE : mix(K_BG, K_LINE, 6);
+        if (on) {
+            h = hi > lo ? 8 + (en_seq_pitch[l][i] - lo) * 50 / (hi - lo) : 30;
+            c = here ? C : mix(K_BG, C, 9);
+        } else if (here) {
+            c = K_DIM;
+        }
+        cv_rect(x, base - h, 11, h, c);
+        if (here)
+            cv_rect(x, base + 3, 11, 2, K_TEXT);
+        if (in)
+            cv_rect(x, 104, 11, 3, oct >> i & 1u ? (on ? C : mix(K_BG, C, 9)) : K_PANEL);
+    }
+    cv_text(8, 112, &FONT_XS, "OCTAVES", K_DIM);
+    if (!en_playing) {
+        t[0] = 0;
+    } else if (now >= 0) {
+        const char *nn = EN_NOTE_NAME[now % 12];
+        int n = 0;
+        while (*nn)
+            t[n++] = *nn++;
+        t[n++] = (char)('0' + (now / 12 - 1) % 10);
+        t[n] = 0;
+    } else {
+        const char *w = "REST";
+        int n = 0;
+        while (*w)
+            t[n++] = *w++;
+        t[n] = 0;
+    }
+    if (t[0])
+        cv_text(232 - text_w(&FONT_B, t), 110, &FONT_B, t, now >= 0 ? C : K_DIM);
+}
+
 /* the grid's cells, in its order (the host's gridfit checks each fits its 55 px) */
 static const char *const GRID_CELL[EN_NFX] = {"Repeat", "Time", "Stop", "Shimmer", "Low", "High", "Sweep", "Phaser",
                                               "Reverb", "Ceo", "Freeze", "Wash", "Octave", "Return", "Fras",
@@ -2872,11 +2943,38 @@ static const char *const GRID_CELL[EN_NFX] = {"Repeat", "Time", "Stop", "Shimmer
 static void grid_band(int32_t oy)                 /* the whole screen, in two bands of 240 x 120 */
 {
     static const char *const GROUP[4] = {"ECHO", "FILTER", "SPACE", "MOVES"};   /* (BERLIN's) */
-    const uint16_t GCOL[4] = {K_SEA, K_GORSE, K_HEATHER, K_EIRE_O};
+    const uint16_t GCOL[4] = {K_SEA, K_HEATHER, K_GORSE, K_BAININ};   /* (1.8) green, blue, orange, white */
     int r, c;
     cv_begin(240, 120, K_BG);
     text_c(120, 0 - oy, &FONT_US, "EFFECTS", K_ACC);
-    text_c(120, 22 - oy, &FONT_XS, "HOLD A WHITE KEY    TAP REC: HOLD", K_DIM);
+    if (ui.fx) {                                 /* (1.8) what's held, by name ("REPEAT + LOW") */
+        char t[96], u[12];
+        int e, n = 0, m = 0;
+        t[0] = 0;
+        for (e = 0; e < EN_NFX; e++)
+            if (ui.fx >> e & 1u) {
+                const char *w = n++ ? " + " : "";
+                caps(u, GRID_CELL[e], sizeof u);
+                while (*w && m < 80)
+                    t[m++] = *w++;
+                for (w = u; *w && m < 92; w++)
+                    t[m++] = *w;
+                t[m] = 0;
+            }
+        if (text_w(&FONT_XS, t) > 228) {
+            const char *w = " HELD";
+            m = 0;
+            if (n >= 10)
+                t[m++] = (char)('0' + n / 10);
+            t[m++] = (char)('0' + n % 10);
+            while (*w)
+                t[m++] = *w++;
+            t[m] = 0;
+        }
+        text_c(120, 22 - oy, &FONT_XS, t, K_TEXT);
+    } else {
+        text_c(120, 22 - oy, &FONT_XS, "HOLD A WHITE KEY    TAP REC: HOLD", K_DIM);
+    }
     for (r = 0; r < 4; r++) {
         int32_t yr = 38 + r * 50;
         int32_t gx = cv_text(6, yr - oy, &FONT_XS, GROUP[r], mix(K_BG, GCOL[r], 11));
@@ -3455,7 +3553,6 @@ static void draw_dial(int k)
     }
 }
 
-#define AISLING_BY "CU_STE"                      /* (the user's name, as signed (2026-10-30): on the main screen and the launch screen) */
 #define AISLING_AT "www.stephen8n.com"           /* (and the user's site, under it on the launch screen) */
 static void draw_main(void)
 {
@@ -3538,6 +3635,25 @@ static void draw_main(void)
             ui.sig[1] = h;
             cv_begin(240, MAIN_H, K_BG);
             draw_key();
+            draw_flash(now);
+            cv_blit(0, MAIN_Y);
+        }
+        return;
+    }
+    if (ui.view == V_TEXTURE || ui.view == V_DRUMS) {   /* (1.8) a Sequence page: its steps */
+        const int l = ui.view == V_DRUMS;
+        h = hash(hash(0x53544550u, (uint32_t)l | (uint32_t)en_loop_pos[l] << 4 | (uint32_t)(uint8_t)en_seq_now[l] << 12 |
+                                       (uint32_t)en_playing << 20 | (uint32_t)proj.light << 21 | (uint32_t)oct_ring_on(now) << 22),
+                 lane_steps(l) | lane_steps(2 + l) << 16);
+        h = hash(h, lane_steps(4) | (uint32_t)proj.par[l ? P_SEQ2LEN : P_SEQLEN] << 16 | (uint32_t)proj.par[P_SEQGRID] << 24);
+        for (i = 0; i < 16; i++)
+            h = hash(h, en_seq_pitch[l][i]);
+        if (h != ui.sig[1] || oct_ring_on(now) || card_on(now) || flash_on(now)) {
+            ui.sig[1] = h;
+            cv_begin(240, MAIN_H, K_BG);
+            draw_steps(l);
+            draw_oct(now);
+            draw_card(now);
             draw_flash(now);
             cv_blit(0, MAIN_Y);
         }
@@ -4513,6 +4629,139 @@ static void pal_sync(void)
         memset(ui.sig, 0, sizeof ui.sig);        /* every band drawn again */
     }
 }
+/* (1.8) the idle quilt: on the Aisling page, after 10 s with nothing touched, the whole screen turns into patchwork, 8 x 8
+ * blocks of six traditional pieces (half-square triangle, four-patch, pinwheel, bars, log cabin, flying geese), each a
+ * turn of four. Each piece starts from its own quilt (seeded by the piece: the same each time it comes up); a block is
+ * pieced again on each new chord and the whole quilt stitched again at a new section. The fabrics lean green while the
+ * Drone leads, orange while the Sequence does. Any knob, key or button brings the page straight back (and still does
+ * its job). A picture, so the same fabrics on the light screen. quilt_ok: the host's tests keep it off unless asked. */
+#define QUILT_IDLE 10000u
+static uint8_t quilt_ok = 1, quilt_on;
+static uint16_t quilt_b[64];                     /* a block: piece 3 bits, turn 2, fabrics a, b, c 3 bits each */
+static uint32_t quilt_rng, quilt_sig, quilt_chord;
+static uint8_t quilt_sec;
+static const uint16_t QUILT_FAB[8] = {RGB(63, 168, 100), RGB(31, 107, 60), RGB(124, 196, 143), RGB(27, 42, 107),
+                                      RGB(240, 138, 44), RGB(196, 96, 26), RGB(246, 178, 107), RGB(245, 241, 230)};
+static uint32_t quilt_rand(void)
+{
+    quilt_rng ^= quilt_rng << 13;
+    quilt_rng ^= quilt_rng >> 17;
+    quilt_rng ^= quilt_rng << 5;
+    return quilt_rng;
+}
+static uint32_t quilt_fabric(uint32_t lean)     /* lean: 0..100, how green */
+{
+    if (quilt_rand() % 100u < 8u)
+        return 7u;                               /* (a little bainin) */
+    return quilt_rand() % 100u < lean ? quilt_rand() % 4u : 4u + quilt_rand() % 3u;
+}
+static uint16_t quilt_block(uint32_t lean)
+{
+    const uint32_t a = quilt_fabric(lean);
+    uint32_t b = quilt_fabric(lean), c = quilt_fabric(lean), n = 0;
+    while (b == a && n++ < 6)
+        b = quilt_fabric(lean);
+    return (uint16_t)(quilt_rand() % 6u | (quilt_rand() & 3u) << 3 | a << 5 | b << 8 | c << 11);
+}
+static uint32_t quilt_lean(void)
+{
+    const float d = en_layer_act[0], q = en_layer_act[1];
+    return d + q > 0.02f ? 15u + (uint32_t)(70.0f * d / (d + q)) : 50u;
+}
+static void quilt_stitch(void)
+{
+    int i;
+    const uint32_t lean = quilt_lean();
+    for (i = 0; i < 64; i++)
+        quilt_b[i] = quilt_block(lean);
+}
+/* a pixel's fabric within its block: u, v 0..29, the block turned first */
+static uint32_t quilt_px(uint16_t k, int u, int v)
+{
+    const int m = k & 7, r = k >> 3 & 3;
+    int i, t, w = 0;
+    for (i = 0; i < r; i++)
+        t = u, u = 29 - v, v = t;
+    switch (m) {
+    case 0: w = u + v < 30; break;                                           /* half-square triangle */
+    case 1: w = (u < 15) == (v < 15); break;                                 /* four-patch */
+    case 2:                                                                  /* pinwheel: a quarter's triangle, turned */
+        for (i = 0; i < 4 && !(u < 15 && v < 15); i++)
+            t = u, u = 29 - v, v = t;
+        w = v < u;
+        break;
+    case 3: w = v >= 10 && v < 20; break;                                    /* bars */
+    case 4: w = u >= 4 && u < 26 && v >= 4 && v < 26 ? (u >= 9 && u < 21 && v >= 9 && v < 21 ? 2 : 1) : 0; break;   /* log cabin */
+    default:                                                                 /* flying geese */
+        t = u < 15 ? 15 - u : u - 14;
+        w = v >= 10 + t * 4 / 3 ? 1 : v < 10 && v >= t * 2 / 3 ? 2 : 0;
+        break;
+    }
+    return w == 0 ? (uint32_t)(k >> 5 & 7) : w == 1 ? (uint32_t)(k >> 8 & 7) : (uint32_t)(k >> 11 & 7);
+}
+static void quilt_band(int32_t oy)
+{
+    int32_t x, y;
+    cv_begin(240, 120, C_BLACK);
+    for (y = 0; y < 120; y++)
+        for (x = 0; x < 240; x++) {
+            const int32_t gy = y + oy, bu = x % 30, bv = gy % 30;
+            uint16_t c = QUILT_FAB[quilt_px(quilt_b[(gy / 30) * 8 + x / 30], bu, bv)];
+            if (bu == 29 || bv == 29)            /* (the seams) */
+                c = mix(c, C_BLACK, 9);
+            cv_pset(x, y, c);
+        }
+    cv_blit(0, (uint32_t)oy);
+}
+static uint32_t quilt_chord_now(void)
+{
+    uint32_t h = 2166136261u, i;
+    for (i = 0; i < EN_NPAD; i++)
+        h = hash(h, en_chord[i]);
+    return h;
+}
+/* each frame: 1 while the quilt has the screen (drawn here, a third of the frames) */
+static int quilt_tick(void)
+{
+    const uint32_t now = plat_ms();
+    const int up = quilt_ok && ui.view == V_DUB && !ui.perf && !ui.btn && !ui.keys && !grid_up() && !pflash_up() &&
+                   !card_on(now) && now - later(ui.act_t, ui.turn_t) >= QUILT_IDLE;
+    if (!up) {
+        if (quilt_on) {                          /* gone: everything drawn again */
+            quilt_on = 0;
+            memset(ui.sig, 0, sizeof ui.sig);
+        }
+        return 0;
+    }
+    if (!quilt_on) {                             /* up: this piece's own quilt */
+        quilt_on = 1;
+        quilt_rng = hash(0x51554C54u, (uint32_t)proj.piece | (uint32_t)proj.bank << 8) | 1u;
+        quilt_stitch();
+        quilt_sec = en_section;
+        quilt_chord = quilt_chord_now();
+        quilt_sig = 0;
+    } else if (en_section != quilt_sec) {        /* a new section: stitched again */
+        quilt_sec = en_section;
+        quilt_stitch();
+    } else if (quilt_chord_now() != quilt_chord) {   /* a new chord: a block pieced again */
+        quilt_chord = quilt_chord_now();
+        quilt_b[quilt_rand() % 64u] = quilt_block(quilt_lean());
+    }
+    echo_take(now);                              /* (what draw_main takes each frame, kept up) */
+    orbits_take();
+    if (!(ui.frame % 3u)) {
+        uint32_t h = hash(0x51554C54u, (uint32_t)proj.light), i;
+        for (i = 0; i < 64; i++)
+            h = hash(h, quilt_b[i]);
+        if (h != quilt_sig) {
+            quilt_sig = h;
+            quilt_band(0);
+            quilt_band(120);
+        }
+    }
+    return 1;
+}
+
 void ui_frame(void)
 {
     pal_sync();
@@ -4537,7 +4786,8 @@ void ui_frame(void)
     mac_take();
     autosave();
     undo_tick();
-    if (grid_up()) {                             /* REC held: the effects, the whole screen */
+    if (quilt_tick()) {                          /* (1.8) the idle quilt: the whole screen */
+    } else if (grid_up()) {                             /* REC held: the effects, the whole screen */
         if (!(ui.frame % 3u))
             draw_grid();
         draw_main();                             /* (it says the grid to a screen reader) */

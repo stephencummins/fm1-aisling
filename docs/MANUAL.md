@@ -540,7 +540,13 @@ Rate and Intro (see [The arc and the filter motion](#6-the-arc-and-the-filter-mo
 **HOME: Aisling:** Filter (on everything, Off in the middle: turned down it shuts, a low-pass; turned up it
 opens, a resonant high-pass), Evolve (how often the sequences change
 a step), Motion (how much they change, and how quickly the sections move; 0: Flow for ever), Drift (bars
-per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)).
+per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)). Leave the page untouched
+for 10 seconds and the screen turns into a quilt (since 1.8): patchwork of six traditional pieces, each piece of
+music its own quilt, a block pieced again at each chord and the whole stitched again at a new section, greener
+while the Drone leads and more orange while the Sequence does. Any knob, key or button brings the page back and
+still does its job.
+
+![The idle quilt: the Aisling page after 10 seconds untouched](img/screen-quilt.png)
 
 **HOME again: Key:** Tempo (60–160), Root, Mode (Minor, Major, Dorian, Mixolydian, Pentatonic minor and
 major, Phrygian, Lydian: the most common first), Transpose: how the sequences follow the chord. **Parallel**
@@ -553,6 +559,10 @@ Root or Mode and the keyboard shows the new scale at once.
 **ENV: Drone:** Pedal (the root an octave under), Reso (on Choir: how sharp its formants are, too), Phaser,
 Attack. **Its sound:** Colour (darker or brighter, and the voices' detune; on Choir its vowel), Release, Reverb,
 Echo. **Its Move page:** Width, Time, Rate, Intro (on Choir they move its vowel).
+
+**ARP** and **SEQ** show their sequence's sixteen steps (since 1.8): each a bar as tall as its note, the step
+playing lit and underlined, the steps past Length dim, a rest a stub; under them the octave lane (the steps that
+jump an octave) and the note just played.
 
 **ARP: Sequence:** Density, Octave, Length (3–16), Grid (8ths or 16ths). **Its sound:** Cutoff, Decay,
 Reverb, Echo. **Repeats:** Repeat A, A time, Repeat B, B time (1/8, dotted 1/8, 1/4, dotted 1/4, 1/2, a bar).
@@ -594,7 +604,8 @@ the walk's chords in green letters and yours in white (since 1.8).
 
 ![The effects grid, REC held: four rows of four, a colour a group, Octave held](img/screen-grid.png)
 
-Hold REC: the grid fills the screen, four rows of four, one effect on each white key, a colour for each group (since 1.3.1). An effect lasts while
+Hold REC: the grid fills the screen, four rows of four, one effect on each white key, a colour for each group (since 1.8: Echo green, Filter blue, Space orange, Moves
+white). What's held is named over the grid ("REPEAT + LOW"). An effect lasts while
 its key is held; several can be held together. Let go of REC and the keys still held keep theirs until
 they're let go.
 
