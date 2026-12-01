@@ -542,7 +542,7 @@ opens, a resonant high-pass), Evolve (how often the sequences change
 a step), Motion (how much they change, and how quickly the sections move; 0: Flow for ever), Drift (bars
 per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)). Leave the page untouched
 for 10 seconds and the screen turns into a quilt (since 1.8): patchwork of six traditional pieces, each piece of
-music its own quilt, a block pieced again at each chord and the whole stitched again at a new section, greener
+music its own quilt, a block pieced again at each bar and each chord and the whole stitched again at a new section, greener
 while the Drone leads and more orange while the Sequence does. Any knob, key or button brings the page back and
 still does its job.
 
