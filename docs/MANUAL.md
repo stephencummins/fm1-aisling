@@ -95,7 +95,7 @@ AISLING starts playing as soon as it's on. A few minutes with it:
    keys, each one there while its key is held.
 6. **Perform.** Tap SEL: every key is an effect while you hold it, several together. Hold some and tap REC and
    they stay on; REC alone lets them go.
-7. **Watch the filters.** On a layer's sound page, a small cyan dot on the brightness knob's ring shows where
+7. **Watch the filters.** On a layer's sound page, a small orange dot on the brightness knob's ring shows where
    the filter is now, and the screen says how far it has moved ("MOVING DARKER, -1.5 OCT"). Turn the knob:
    the movement goes on around its new setting.
 8. **Rest.** Press PLAY: the music stops and the echo and reverb ring away. PLAY again and the piece opens
@@ -176,7 +176,7 @@ out), and the journey passes over the ones that are out. The journey changes not
 nothing; the stay and the list aren't saved either, so it's off, with all eight in, every time the FM-1 starts.
 
 **The screen, dark or light.** KNOB 3 on the Journey page, **Screen**, sets the whole screen: Auto, as it comes
-(1.6), as the piece is: AISLING's own eight are light, and a [sound pack](#sound-packs)'s pieces say which they are (Saints & Sinners:
+(1.6), as the piece is: AISLING's own eight are dark (they were light in 1.6 and 1.7), and a [sound pack](#sound-packs)'s pieces say which they are (Saints & Sinners:
 a Saint white, a Sinner black); Light, the colours deep on white, for a bright room or daylight; or Dark, the
 colours on black. An FM-1 that already has saved pieces keeps the screen it had (Dark, before 1.6, unless it was
 turned). Installing a pack turns Dark to Auto. It changes nothing in the sound. It's saved with the pieces, as Lights is, and a CC never turns it. The turn itself redraws the whole
@@ -211,15 +211,15 @@ The screen is black, with a few dim stars drifting slowly left while the music p
   while they're on, and under it the eight bars of the phrase.
 - **Top right:** "CU_STE", small, and under it the page's name in an uncial hand (with SOLO beside it while a solo
   is on); on the Aisling page, a small green triskele before it.
-- **Left:** five **meters**, one for each layer in its own colour, with its letter under it: the Drone (violet,
-  D), the Sequence (pink, 1), the Lead (gold, L), Sequence 2 (cyan, 2), the Atmosphere (grey, A). Each rises with what its layer is playing. Across each
+- **Left:** five **meters**, one for each layer in its own colour, with its letter under it: the Drone (green,
+  D), the Sequence (orange, 1), the Lead (white, L), Sequence 2 (blue, 2), the Atmosphere (grey, A). Each rises with what its layer is playing. Across each
   one, a white **tick** shows where that layer's filter has moved to: above the middle, brighter; below,
   darker; six pixels for each octave.
 - **Middle:** the chord the Drone plays, its name in white with nothing behind it. Each note of the
-  Sequence sends a pink dot round it on the inner orbit, each note of Sequence 2 a cyan one on the outer
+  Sequence sends an orange dot round it on the inner orbit, each note of Sequence 2 a blue one on the outer
   orbit, fading over a few seconds; the echo's repeats are smaller, dimmer dots with a short trail. **Hold**
-  turns the chord and the dots red and says "hold". A new chord comes in big and cyan for a moment.
-- **The chord's ring:** round the orbits, a ring of violet dots shows how far the chord has gone: it grows
+  turns the chord and the dots red and says "hold". A new chord comes in big and orange for a moment.
+- **The chord's ring:** round the orbits, a ring of green dots shows how far the chord has gone: it grows
   clockwise from 12 o'clock, bar by bar, and is full when the chord changes, then starts again from 12. In the
   chord's last bar it is brighter, so you can play a phrase into the change. While held (REC) it stays as it
   is, in red; with Drift at Hold (the chord never changes) there is no ring.
@@ -228,20 +228,20 @@ The screen is black, with a few dim stars drifting slowly left while the music p
   on lit. When a button brings a new page, its name shows large over the chord for a moment, in the same uncial hand, with the same dots.
 - **A ring in the middle:** while you turn SELECT on a layer's page, its level as a big knob in its colour, the
   number inside and the layer's name under it (grey and MUTED if it's muted); it fades a moment after.
-- **Below:** two **lanes**, the Sequence (pink, 1) and Sequence 2 (cyan, 2), each as long as its sequence: a big dot
+- **Below:** two **lanes**, the Sequence (orange, 1) and Sequence 2 (blue, 2), each as long as its sequence: a big dot
   for each step that plays, a speck for a rest, and a white cursor on the step playing now. Two sequences of
   different lengths drift apart and meet again, and you can see them do it. On a layer's page, the other
   lane is greyed.
 - **Bottom:** the page's four knobs and their values, under a rule drawn as a plait. While a knob turns, the rule says what it does;
   while SELECT turns Energy on the Aisling page, it shows "ENERGY", its value and a bar from the middle.
 
-**The filter motion, shown.** On a layer's *sound* page (the one with its brightness knob), a small cyan
+**The filter motion, shown.** On a layer's *sound* page (the one with its brightness knob), a small orange
 dot sits on that knob's ring where the filter really is now: the knob's own pointer stays where you set it.
 Under the lanes the screen says how far it has moved: "MOVING DARKER, -1.5 OCT" or "MOVING BRIGHTER, +0.8 OCT"
 (not shown while it is within a tenth of an octave of the knob). The screen reader says it too ("Cutoff
 moving darker, about -1 octave").
 
-![The Sequence's sound page: Cutoff, Decay, Reverb and Echo, with MOVING DARKER, -0.6 OCT under the lanes](img/screen-seqsound.png "A sound page: the cyan dot on Cutoff's ring, and the words under the lanes")
+![The Sequence's sound page: Cutoff, Decay, Reverb and Echo, with MOVING DARKER, -0.6 OCT under the lanes](img/screen-seqsound.png "A sound page: the orange dot on Cutoff's ring, and the words under the lanes")
 
 **The launch screen.** Every time the FM-1 starts, a green triskele (the triple spiral, as carved at Newgrange)
 draws itself on black among a few stars, AISLING comes up large under it, then "by CU_STE" in orange and

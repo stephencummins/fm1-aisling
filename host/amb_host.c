@@ -645,7 +645,8 @@ static int expect(const char *what, const char *val)
         int k, c;
         got = 0;
         for (k = 0; k < PERF_N; k++) {
-            uint16_t q[2] = {pflash_col(k), proj.light ? K_BG : K_PANEL};   /* (1.4.1) light: its lettering is K_BG, white */
+            uint16_t q[2] = {pflash_col(k), screen_light() ? K_BG : K_PANEL};   /* (1.4.1) light: its lettering is K_BG, white;
+                                                             * (1.8) light as shown, not the setting: Auto is 2 */
             double l[2];
             for (c = 0; c < 2; c++) {
                 double ch[3] = {(q[c] >> 11) / 31.0, ((q[c] >> 5) & 63) / 63.0, (q[c] & 31) / 31.0};
@@ -654,7 +655,7 @@ static int expect(const char *what, const char *val)
                     ch[i] = ch[i] <= 0.03928 ? ch[i] / 12.92 : pow((ch[i] + 0.055) / 1.055, 2.4);
                 l[c] = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
             }
-            got += (proj.light ? (l[1] + 0.05) / (l[0] + 0.05) : (l[0] + 0.05) / (l[1] + 0.05)) < 4.5;
+            got += (screen_light() ? (l[1] + 0.05) / (l[0] + 0.05) : (l[0] + 0.05) / (l[1] + 0.05)) < 4.5;
         }
     } else if (!strcmp(what, "pffit")) {          /* (1.3) the names and lines wider than the flash allows */
         int k;
