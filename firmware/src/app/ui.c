@@ -3115,30 +3115,159 @@ static void draw_pattern(void)
 
 /* the Chords page: the eight slots, the one edited outlined, the one playing lit; an empty slot inside the
  * progression shows that the chord before it goes on */
+/* (1.8) a keyboard, two octaves from C3 (MIDI 48) to B4, 14 white keys of 16 px from x 8: lit (bit n - 48 of lit) in
+ * a mid green, the root's notes in the Drone's green; a bar on each of marks' (the drone's notes, as it plays them) */
+#define KB_LO 48
+static void draw_keys(int32_t y, int32_t h, uint32_t lit, int root, uint32_t marks)
+{
+    static const uint8_t WH[7] = {0, 2, 4, 5, 7, 9, 11}, BL[5][2] = {{1, 0}, {3, 1}, {6, 3}, {8, 4}, {10, 5}};
+    const int light = screen_light();
+    const uint16_t kw = light ? RGB(255, 255, 255) : K_TEXT, kb = RGB(10, 10, 11), ink = RGB(10, 10, 11),
+                   kl = mix(K_PAD_T, K_PAD, 8);   /* (a lit key: between the tint and the green, so a lit black key reads) */
+    const int32_t bh = h * 58 / 100;
+    int o, i;
+    cv_rect(7, y - 1, 226, h + 2, light ? K_LINE : K_BG);
+    for (o = 0; o < 2; o++)
+        for (i = 0; i < 7; i++) {
+            const int m = o * 12 + WH[i], on = lit >> m & 1u, r = on && WH[i] == root;
+            const int32_t kx = 8 + (o * 7 + i) * 16;
+            const uint16_t c = r ? K_PAD : on ? kl : kw;
+            cv_rect(kx + 1, y, 14, h, c);
+            if (marks >> m & 1u)
+                cv_rect(kx + 4, y + h - 21, 8, 3, r ? K_BG : on ? K_TEXT : ink);
+            if (!WH[i]) {
+                char t[3];
+                t[0] = 'C', t[1] = (char)('3' + o), t[2] = 0;
+                text_c(kx + 8, y + h - 16, &FONT_XS, t, r ? K_BG : on ? K_TEXT : RGB(90, 106, 96));
+            }
+        }
+    for (o = 0; o < 2; o++)
+        for (i = 0; i < 5; i++) {
+            const int n = BL[i][0], m = o * 12 + n, on = lit >> m & 1u, r = on && n == root;
+            const int32_t kx = 8 + (o * 7 + BL[i][1] + 1) * 16 - 5;
+            cv_rect(kx - 1, y, 12, bh + 1, light ? K_LINE : K_BG);   /* (a rim, so a lit key reads on a lit one) */
+            cv_rect(kx, y, 10, bh, r ? K_PAD : on ? kl : kb);
+            if (marks >> m & 1u)
+                cv_rect(kx + 2, y + bh - 6, 6, 3, r ? K_BG : on ? K_TEXT : RGB(245, 241, 230));
+        }
+}
+static int kb_fold(int m)                        /* a note into the keyboard's two octaves */
+{
+    while (m < KB_LO)
+        m += 12;
+    while (m >= KB_LO + 24)
+        m -= 12;
+    return m;
+}
+/* (1.8) the Key page: the key in the big face, its notes, and the scale on the keyboard, the drone's notes marked */
+static void draw_key(void)
+{
+    const int root = proj.par[P_ROOT] % 12;
+    const uint32_t pa = pool_abs();
+    uint32_t lit = 0, marks = 0;
+    char t[24], u[48], *q = u;
+    int i, k;
+    for (i = 0; i < 12; i++)
+        if (pa >> i & 1u)
+            lit |= 1u << i | 1u << (i + 12);
+    for (i = 0; i < EN_NPAD; i++)
+        if (en_chord[i])
+            marks |= 1u << (kb_fold(en_chord[i]) - KB_LO);
+    {
+        const char *a = EN_NOTE_NAME[root], *b = mode_name();
+        char *p = t;
+        while (*a) *p++ = *a++;
+        *p++ = ' ';
+        while (*b && p < t + sizeof t - 1) *p++ = *b++;
+        *p = 0;
+        caps(u, t, sizeof u);
+        memcpy(t, u, sizeof t);
+        t[sizeof t - 1] = 0;
+    }
+    text_c(120, 2, text_w(&FONT_L, t) <= 228 ? &FONT_L : &FONT_C, t, K_TEXT);
+    for (k = 0; k < 12; k++) {                   /* the scale's notes, from the root */
+        const int pc = (root + k) % 12;
+        const char *a = EN_NOTE_NAME[pc];
+        if (!(pa >> pc & 1u))
+            continue;
+        if (q > u)
+            *q++ = ' ', *q++ = ' ';
+        while (*a) *q++ = *a++;
+    }
+    *q = 0;
+    text_c(120, 36, &FONT_S, u, K_DIM);
+    draw_keys(58, 58, lit, root, marks);
+    cv_rect(84, 128, 10, 3, K_TEXT);
+    cv_text(98, 122, &FONT_XS, "THE DRONE'S NOTES", K_DIM);
+}
+/* (1.8) a slot's chord as it sounds: its root (a pitch class) and four intervals above it; 0: a gap */
+static int slot_iv(int i, int *r, int *iv)
+{
+    if (slot_is_walk(i)) {
+        int t[4], d = (proj.par[P_CR0 + i] - 1) % scale_steps();
+        en_chord_tones(proj.pool, proj.par[P_ROOT], d, t);
+        en_voicing(proj.pool, d, proj.par[P_CX0 + i] & 1, iv);
+        *r = t[0];
+        return 1;
+    }
+    if (slot_is_gap(i))
+        return 0;
+    *r = proj.par[P_CR0 + i] % 12;
+    en_chord_iv(proj.par[P_CQ0 + i], proj.par[P_CX0 + i], iv);
+    return 1;
+}
+/* the Chords page: the slot's chord, big, its notes spelled out and on the keyboard; under them the eight slots, two
+ * rows of four: the one playing in the Drone's green, the one the knobs are on ringed; the walk's in green letters */
 static void draw_slots(void)
 {
     static const char *const HEAD[4] = {"HOME: THE WALK WRITES SLOT 8", "WANDER: THE WALK WRITES SLOT 8",
                                         "FREE: THE WALK WRITES SLOT 8", "LOOP: THE SLOTS IN TURN"};
-    int i, loop = (proj.par[P_PMODE] & EN_PLOOP) != 0, n = loop ? prog_count() : EN_NPROG;
+    int i, loop = (proj.par[P_PMODE] & EN_PLOOP) != 0, n = loop ? prog_count() : EN_NPROG, r, iv[4];
     char nm[16];
     text_c(120, -1, &FONT_XS, HEAD[loop ? 3 : (proj.par[P_PMODE] & 3) % EN_NWALK], K_ACC);
-    for (i = 0; i < EN_NPROG; i++) {
-        int32_t x = 12 + (i & 3) * 55, y = 30 + (i >> 2) * 46;   /* (the two rows in the middle) */
-        int filled = !slot_is_gap(i), now = en_playing && i == en_prog_pos && n, sel = i == ui.slot;
-        if (sel)
-            cv_round(x - 2, y - 2, 54, 38, 5, K_ACC);
-        cv_round(x, y, 50, 34, 4, now ? K_PAD : filled ? K_PANEL : mix(K_BG, K_PANEL, 6));
-        {
-            char d[2];
-            d[0] = (char)('1' + i), d[1] = 0;
-            cv_text(x + 3, y + 1, &FONT_XS, d, now ? K_BG : K_DIM);
+    if (slot_iv(ui.slot, &r, iv)) {
+        uint32_t lit = 0;
+        char u[40], *q = u;
+        const char *t = slot_label(ui.slot, nm);
+        text_c(120, 13, text_w(&FONT_L, t) <= 228 ? &FONT_L : &FONT_C, t, K_TEXT);
+        for (i = 0; i < 4; i++) {
+            int m = KB_LO + r + iv[i], d;
+            const char *a;
+            while (m >= KB_LO + 24)
+                m -= 12;
+            if (lit >> (m - KB_LO) & 1u)
+                continue;                        /* (a note the voicing doubles, once) */
+            lit |= 1u << (m - KB_LO);
+            if (q > u)
+                *q++ = ' ', *q++ = ' ';
+            for (a = EN_NOTE_NAME[m % 12]; *a; )
+                *q++ = *a++;
+            d = m / 12 - 1;
+            *q++ = (char)('0' + d);
         }
-        if (filled) {                            /* (yours in white; the walk's in the scale's teal) */
+        *q = 0;
+        text_c(120, 45, &FONT_S, u, K_DIM);
+        draw_keys(64, 40, lit, r, 0);
+    } else {
+        text_c(120, 26, &FONT_B, "A GAP", K_DIM);
+        text_c(120, 46, &FONT_XS, "THE CHORD BEFORE IT HOLDS", K_DIM);
+        draw_keys(64, 40, 0, -1, 0);
+    }
+    for (i = 0; i < EN_NPROG; i++) {
+        int32_t x = 8 + (i & 3) * 57, y = 108 + (i >> 2) * 18;
+        int filled = !slot_is_gap(i), now = en_playing && i == en_prog_pos && n, sel = i == ui.slot;
+        char d[2];
+        if (sel)
+            cv_round(x - 1, y - 1, 55, 18, 4, K_ACC);
+        cv_round(x, y, 53, 16, 3, now ? K_PAD : filled ? K_PANEL : mix(K_BG, K_PANEL, 6));
+        d[0] = (char)('1' + i), d[1] = 0;
+        cv_text(x + 3, y, &FONT_XS, d, now ? K_BG : K_DIM);
+        if (filled) {                            /* (yours in white; the walk's in the Drone's green) */
             const char *t = slot_label(i, nm);
-            text_c(x + 25, y + 11, text_w(&FONT_B, t) <= 46 ? &FONT_B : &FONT_XS, t,
-                   now ? K_BG : slot_is_walk(i) ? K_PAD : K_TEXT);
+            if (text_w(&FONT_XS, t) <= 40)
+                text_c(x + 30, y, &FONT_XS, t, now ? K_BG : slot_is_walk(i) ? K_PAD : K_TEXT);
         } else if (i < n) {
-            text_c(x + 25, y + 13, &FONT_XS, "(HOLDS)", now ? K_BG : K_DIM);
+            text_c(x + 30, y, &FONT_XS, "HOLDS", now ? K_BG : K_DIM);
         }
     }
 }
@@ -3271,6 +3400,8 @@ static int dial_knob(void)
     int k, lo, hi;
     if (plat_ms() >= ui.touch_until || ui.touched < 0 || ui.touched > 3)
         return -1;
+    if (ui.view == V_KEY || ui.view == V_CHORDS)   /* (their keyboards show the turn) */
+        return -1;
     k = VIEW_KNOB[ui.view][ui.touched];
     if (k == K_NONE || k == K_SAVE || k == K_CPU)
         return -1;
@@ -3388,11 +3519,25 @@ static void draw_main(void)
         h = hash(hash(0x43484F52u, ui.slot | (uint32_t)proj.par[P_PMODE] << 4), (uint32_t)en_prog_pos + 1u);
         for (i = 0; i < EN_NPROG; i++)
             h = hash(h, (uint32_t)proj.par[P_CR0 + i] | (uint32_t)proj.par[P_CQ0 + i] << 4 | (uint32_t)proj.par[P_CX0 + i] << 8);
-        h = hash(h, (uint32_t)flash_on(now));
+        h = hash(h, (uint32_t)flash_on(now) | (uint32_t)proj.light << 1 | (uint32_t)proj.par[P_ROOT] << 4 | proj.pool << 8);
         if (h != ui.sig[1] || flash_on(now)) {
             ui.sig[1] = h;
             cv_begin(240, MAIN_H, K_BG);
             draw_slots();
+            draw_flash(now);
+            cv_blit(0, MAIN_Y);
+        }
+        return;
+    }
+    if (ui.view == V_KEY) {                      /* (1.8) the Key page: the scale on a keyboard */
+        h = hash(hash(0x4B455953u, (uint32_t)proj.par[P_ROOT] | (uint32_t)proj.par[P_MODE] << 4 | proj.pool << 8),
+                 (uint32_t)flash_on(now) | (uint32_t)proj.light << 1);
+        for (i = 0; i < EN_NPAD; i++)
+            h = hash(h, en_chord[i]);
+        if (h != ui.sig[1] || flash_on(now)) {
+            ui.sig[1] = h;
+            cv_begin(240, MAIN_H, K_BG);
+            draw_key();
             draw_flash(now);
             cv_blit(0, MAIN_Y);
         }

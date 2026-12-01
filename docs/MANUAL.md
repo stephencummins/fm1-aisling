@@ -546,7 +546,9 @@ per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-control
 major, Phrygian, Lydian: the most common first), Transpose: how the sequences follow the chord. **Parallel**
 moves the whole shape by the chord's interval, as an analog sequencer transposed by a keyboard (it may leave
 the scale), **Diatonic** moves it by scale steps (it stays in the scale) and **Bed** doesn't move it (the
-chord changes under it).
+chord changes under it). The screen shows the key large, its notes, and the scale on a keyboard of two octaves from C3: the notes
+in the scale lit green, the root's in the Drone's green, a bar on each note the Drone is playing (since 1.8). Turn
+Root or Mode and the keyboard shows the new scale at once.
 
 **ENV: Drone:** Pedal (the root an octave under), Reso (on Choir: how sharp its formants are, too), Phaser,
 Attack. **Its sound:** Colour (darker or brighter, and the voices' detune; on Choir its vowel), Release, Reverb,
@@ -581,7 +583,10 @@ In set, Screen (Auto, Dark or Light) and Day; SELECT the stay (see [The journey]
 
 **EDIT: Chords:** eight slots. In **Endless** the walk writes them and slot 1 plays; on each change they move
 up a slot. A key writes a slot's root, KNOB 2 its kind, KNOB 3 its type, KNOB 4 Play: Endless or **Loop**
-(the slots in turn, nothing new). ALGORITHM sets the walk's character: Home, Wander, Free.
+(the slots in turn, nothing new). ALGORITHM sets the walk's character: Home, Wander, Free. The screen shows the slot the
+knobs are on: its chord large, its notes as the Drone voices them ("D3 A3 C4 F4"), and those notes on the keyboard;
+under it the eight slots, two rows of four, the one playing in green, the one the knobs are on ringed in orange,
+the walk's chords in green letters and yours in white (since 1.8).
 
 ---
 
