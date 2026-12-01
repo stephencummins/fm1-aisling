@@ -72,6 +72,9 @@ Installing another firmware may lose what AISLING saved. AISLING uses no samples
 
 ## What's new in 1.8
 
+New screens, and a second sound pack.
+
+- **Still Air, a sound pack.** Eight ambient pieces to sit beside AISLING's own eight. Day: First Light (choir, swelling pad, glassy notes, wind), Two Loops (16- and 11-step loops, dulcimer and harp, soft flute), Pond Rings (pentatonic pings into long echoes), Slow Decay (one string phrase on a worn tape loop). Night: Under the Ice (string drone, a waterphone-like bowed lead), Rain Window (pipes, harp, rain, a low humming voice), Polar Night (a wide chord of pure tones, a sub, space), Harbour Lights (slow synth arpeggio, harmonium, surf). It needs 1.6 or later (its pieces use Patch voices); install it from the Packs page. [Make your own pack](docs/PACKS.md) says how a pack is made.
 - **New screens.** The FM-1's screen in green, white and orange with dark blue, and Fraunces, a softer, older-looking face, for the big type (labels stay Barlow, names stay uncial).
 - **A dial while you turn.** Turning a knob shows its value large, as a dial, with its help line under it, until a second and a half after you stop.
 - **The Key and Chords pages on a keyboard.** Two octaves: the scale's notes lit, the root marked, the drone's notes under them. The Chords page shows the slot's chord large, its notes as voiced, and the eight slots below.
@@ -80,7 +83,7 @@ Installing another firmware may lose what AISLING saved. AISLING uses no samples
 - **A quilt.** Left alone for ten seconds, the Aisling page becomes a patchwork quilt, its own for each piece, a block pieced again every three seconds and at each chord, and stitched afresh at a new section. Touch anything and the page is back (and the touch still acts).
 - **AISLING's own eight are dark** under Auto (they were light in 1.6 and 1.7).
 - The large page name flashes only on the pages that don't show it already.
-- Nothing else is changed: the sound, the pieces and what is saved are 1.7's.
+- The firmware's sound, its own eight pieces and what is saved are 1.7's.
 
 ## What's new in 1.7
 
