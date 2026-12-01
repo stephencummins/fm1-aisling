@@ -20,7 +20,7 @@ vision), and a pun on *AI Synth Link*; [Saying the names](#saying-the-names) has
 by FartyPants, a Berlin School firmware: it keeps NACHTFAHRT's whole machine and changes what it plays. NACHTFAHRT
 is a fork of DUB-1, itself a fork of AMB-1, Charles Vestal's generative ambient firmware for the FM-1.
 
-**This is 1.7:** 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
+**This is 1.8:** 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone. The sound, the pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
 on the FM-1 (install it from the web installer) and in the browser emulator, from the same code.
 
 ![A drawing of the FM-1 running AISLING, each control labelled with what it does: the Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AISLING, each control labelled")
@@ -95,7 +95,7 @@ AISLING starts playing as soon as it's on. A few minutes with it:
    keys, each one there while its key is held.
 6. **Perform.** Tap SEL: every key is an effect while you hold it, several together. Hold some and tap REC and
    they stay on; REC alone lets them go.
-7. **Watch the filters.** On a layer's sound page, a small cyan dot on the brightness knob's ring shows where
+7. **Watch the filters.** On a layer's sound page, a small orange dot on the brightness knob's ring shows where
    the filter is now, and the screen says how far it has moved ("MOVING DARKER, -1.5 OCT"). Turn the knob:
    the movement goes on around its new setting.
 8. **Rest.** Press PLAY: the music stops and the echo and reverb ring away. PLAY again and the piece opens
@@ -176,7 +176,7 @@ out), and the journey passes over the ones that are out. The journey changes not
 nothing; the stay and the list aren't saved either, so it's off, with all eight in, every time the FM-1 starts.
 
 **The screen, dark or light.** KNOB 3 on the Journey page, **Screen**, sets the whole screen: Auto, as it comes
-(1.6), as the piece is: AISLING's own eight are light, and a [sound pack](#sound-packs)'s pieces say which they are (Saints & Sinners:
+(1.6), as the piece is: AISLING's own eight are dark (they were light in 1.6 and 1.7), and a [sound pack](#sound-packs)'s pieces say which they are (Saints & Sinners:
 a Saint white, a Sinner black); Light, the colours deep on white, for a bright room or daylight; or Dark, the
 colours on black. An FM-1 that already has saved pieces keeps the screen it had (Dark, before 1.6, unless it was
 turned). Installing a pack turns Dark to Auto. It changes nothing in the sound. It's saved with the pieces, as Lights is, and a CC never turns it. The turn itself redraws the whole
@@ -211,15 +211,15 @@ The screen is black, with a few dim stars drifting slowly left while the music p
   while they're on, and under it the eight bars of the phrase.
 - **Top right:** "CU_STE", small, and under it the page's name in an uncial hand (with SOLO beside it while a solo
   is on); on the Aisling page, a small green triskele before it.
-- **Left:** five **meters**, one for each layer in its own colour, with its letter under it: the Drone (violet,
-  D), the Sequence (pink, 1), the Lead (gold, L), Sequence 2 (cyan, 2), the Atmosphere (grey, A). Each rises with what its layer is playing. Across each
+- **Left:** five **meters**, one for each layer in its own colour, with its letter under it: the Drone (green,
+  D), the Sequence (orange, 1), the Lead (white, L), Sequence 2 (blue, 2), the Atmosphere (grey, A). Each rises with what its layer is playing. Across each
   one, a white **tick** shows where that layer's filter has moved to: above the middle, brighter; below,
   darker; six pixels for each octave.
 - **Middle:** the chord the Drone plays, its name in white with nothing behind it. Each note of the
-  Sequence sends a pink dot round it on the inner orbit, each note of Sequence 2 a cyan one on the outer
+  Sequence sends an orange dot round it on the inner orbit, each note of Sequence 2 a blue one on the outer
   orbit, fading over a few seconds; the echo's repeats are smaller, dimmer dots with a short trail. **Hold**
-  turns the chord and the dots red and says "hold". A new chord comes in big and cyan for a moment.
-- **The chord's ring:** round the orbits, a ring of violet dots shows how far the chord has gone: it grows
+  turns the chord and the dots red and says "hold". A new chord comes in big and orange for a moment.
+- **The chord's ring:** round the orbits, a ring of green dots shows how far the chord has gone: it grows
   clockwise from 12 o'clock, bar by bar, and is full when the chord changes, then starts again from 12. In the
   chord's last bar it is brighter, so you can play a phrase into the change. While held (REC) it stays as it
   is, in red; with Drift at Hold (the chord never changes) there is no ring.
@@ -228,20 +228,20 @@ The screen is black, with a few dim stars drifting slowly left while the music p
   on lit. When a button brings a new page, its name shows large over the chord for a moment, in the same uncial hand, with the same dots.
 - **A ring in the middle:** while you turn SELECT on a layer's page, its level as a big knob in its colour, the
   number inside and the layer's name under it (grey and MUTED if it's muted); it fades a moment after.
-- **Below:** two **lanes**, the Sequence (pink, 1) and Sequence 2 (cyan, 2), each as long as its sequence: a big dot
+- **Below:** two **lanes**, the Sequence (orange, 1) and Sequence 2 (blue, 2), each as long as its sequence: a big dot
   for each step that plays, a speck for a rest, and a white cursor on the step playing now. Two sequences of
   different lengths drift apart and meet again, and you can see them do it. On a layer's page, the other
   lane is greyed.
 - **Bottom:** the page's four knobs and their values, under a rule drawn as a plait. While a knob turns, the rule says what it does;
   while SELECT turns Energy on the Aisling page, it shows "ENERGY", its value and a bar from the middle.
 
-**The filter motion, shown.** On a layer's *sound* page (the one with its brightness knob), a small cyan
+**The filter motion, shown.** On a layer's *sound* page (the one with its brightness knob), a small orange
 dot sits on that knob's ring where the filter really is now: the knob's own pointer stays where you set it.
 Under the lanes the screen says how far it has moved: "MOVING DARKER, -1.5 OCT" or "MOVING BRIGHTER, +0.8 OCT"
 (not shown while it is within a tenth of an octave of the knob). The screen reader says it too ("Cutoff
 moving darker, about -1 octave").
 
-![The Sequence's sound page: Cutoff, Decay, Reverb and Echo, with MOVING DARKER, -0.6 OCT under the lanes](img/screen-seqsound.png "A sound page: the cyan dot on Cutoff's ring, and the words under the lanes")
+![The Sequence's sound page: Cutoff, Decay, Reverb and Echo, with MOVING DARKER, -0.6 OCT under the lanes](img/screen-seqsound.png "A sound page: the orange dot on Cutoff's ring, and the words under the lanes")
 
 **The launch screen.** Every time the FM-1 starts, a green triskele (the triple spiral, as carved at Newgrange)
 draws itself on black among a few stars, AISLING comes up large under it, then "by CU_STE" in orange and
@@ -540,17 +540,30 @@ Rate and Intro (see [The arc and the filter motion](#6-the-arc-and-the-filter-mo
 **HOME: Aisling:** Filter (on everything, Off in the middle: turned down it shuts, a low-pass; turned up it
 opens, a resonant high-pass), Evolve (how often the sequences change
 a step), Motion (how much they change, and how quickly the sections move; 0: Flow for ever), Drift (bars
-per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)).
+per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)). Leave the page untouched
+for 10 seconds and the screen turns into a quilt (since 1.8): patchwork of six traditional pieces, each piece of
+music its own quilt, a block pieced again every 3 seconds and at each chord and the whole stitched again at a new section, greener
+while the Drone leads and more orange while the Sequence does. Any knob, key or button brings the page back and
+still does its job.
+
+![The idle quilt: the Aisling page after 10 seconds untouched](img/screen-quilt.png)
 
 **HOME again: Key:** Tempo (60–160), Root, Mode (Minor, Major, Dorian, Mixolydian, Pentatonic minor and
 major, Phrygian, Lydian: the most common first), Transpose: how the sequences follow the chord. **Parallel**
 moves the whole shape by the chord's interval, as an analog sequencer transposed by a keyboard (it may leave
 the scale), **Diatonic** moves it by scale steps (it stays in the scale) and **Bed** doesn't move it (the
-chord changes under it).
+chord changes under it). The screen shows the key large, its notes, and the scale on a keyboard of two octaves from C3: the notes
+in the scale lit green, the root's in the Drone's green, a bar on each note the Drone is playing (since 1.8). Turn
+Root or Mode and the keyboard shows the new scale at once.
 
 **ENV: Drone:** Pedal (the root an octave under), Reso (on Choir: how sharp its formants are, too), Phaser,
 Attack. **Its sound:** Colour (darker or brighter, and the voices' detune; on Choir its vowel), Release, Reverb,
 Echo. **Its Move page:** Width, Time, Rate, Intro (on Choir they move its vowel).
+
+**ARP** and **SEQ** show their sequence's sixteen steps (since 1.8): each a bar as tall as its note, the step
+playing lit and underlined, the steps past Length dim, a rest a stub; under them the octave lane (the steps that
+jump an octave) and the note just played. The Sequence's Repeats page shows the same bars with each step's repeats
+outlined where they land, as tall as their level: Repeat A green, Repeat B blue (B only into a rest).
 
 **ARP: Sequence:** Density, Octave, Length (3–16), Grid (8ths or 16ths). **Its sound:** Cutoff, Decay,
 Reverb, Echo. **Repeats:** Repeat A, A time, Repeat B, B time (1/8, dotted 1/8, 1/4, dotted 1/4, 1/2, a bar).
@@ -581,7 +594,10 @@ In set, Screen (Auto, Dark or Light) and Day; SELECT the stay (see [The journey]
 
 **EDIT: Chords:** eight slots. In **Endless** the walk writes them and slot 1 plays; on each change they move
 up a slot. A key writes a slot's root, KNOB 2 its kind, KNOB 3 its type, KNOB 4 Play: Endless or **Loop**
-(the slots in turn, nothing new). ALGORITHM sets the walk's character: Home, Wander, Free.
+(the slots in turn, nothing new). ALGORITHM sets the walk's character: Home, Wander, Free. The screen shows the slot the
+knobs are on: its chord large, its notes as the Drone voices them ("D3 A3 C4 F4"), and those notes on the keyboard;
+under it the eight slots, two rows of four, the one playing in green, the one the knobs are on ringed in orange,
+the walk's chords in green letters and yours in white (since 1.8).
 
 ---
 
@@ -589,7 +605,8 @@ up a slot. A key writes a slot's root, KNOB 2 its kind, KNOB 3 its type, KNOB 4 
 
 ![The effects grid, REC held: four rows of four, a colour a group, Octave held](img/screen-grid.png)
 
-Hold REC: the grid fills the screen, four rows of four, one effect on each white key, a colour for each group (since 1.3.1). An effect lasts while
+Hold REC: the grid fills the screen, four rows of four, one effect on each white key, a colour for each group (since 1.8: Echo green, Filter blue, Space orange, Moves
+white). What's held is named over the grid ("REPEAT + LOW"). An effect lasts while
 its key is held; several can be held together. Let go of REC and the keys still held keep theirs until
 they're let go.
 
