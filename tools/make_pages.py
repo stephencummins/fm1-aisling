@@ -31,6 +31,7 @@ files go to GitHub Pages too (https://stephencummins.github.io/fm1-aisling/), wh
                               words and voice in emu/reader/ (fm1-reader, at the commit web/emu/reader.pin names)
   editor/                     the editor (web/editor/index.html; its code from build/editor, web/editor/build.sh)
   packs/                      the sound packs' page (web/packs) and index.json: every packs/*.json, made by tools/make_pack.py
+  packs/make/index.html       how to make a pack (tools/manual_html.py --part packs, from docs/PACKS.md and the keys)
   words/                      the screen reader's words files (web/words, from firmware/words.tsv)
   install/index.html          the web installer (web/amb_installer.html, with fm1pkg.js, fm1ota.js and
                               the package's metadata inlined; Chrome or Edge, Web MIDI)
@@ -1450,6 +1451,13 @@ def main(pkg, version, out, smk37=None, fx1=None):
         subprocess.check_call([sys.executable, str(SRC / "tools" / "make_pack.py"), str(src), "-o", str(SRC / "build" / "packs")])
         listed.append(json.loads((SRC / "build" / "packs" / src.name).read_text(encoding="utf-8")))
     (out / "packs" / "index.json").write_text(json.dumps(listed), encoding="utf-8")
+    # how to make one (docs/PACKS.md, with every recipe key from the engine itself: tools/make_pack.py --keys)
+    keys = subprocess.check_output([sys.executable, str(SRC / "tools" / "make_pack.py"), "--keys"], text=True)
+    made = SRC / "build" / "PACKS.md"
+    made.write_text((SRC / "docs" / "PACKS.md").read_text(encoding="utf-8").replace("<!--KEYS-->\n", keys), encoding="utf-8")
+    (out / "packs" / "make").mkdir()
+    subprocess.run([sys.executable, str(SRC / "tools" / "manual_html.py"), str(made), str(out / "packs" / "make" / "index.html"),
+                    "--part", "packs"] + away, check=True, capture_output=True)
     # the harp, the bar's style and the fonts, at the root, for every page; Cloudflare's two files with them
     shutil.copytree(SRC / "web" / "brand", out, dirs_exist_ok=True)
     # the visualiser, as it is, but for its switch's SMK-37 if those pages aren't here

@@ -27,6 +27,7 @@
 
 - [Editor](https://aisling.stephen8n.com/editor/): every setting of a piece on one panel, on the emulator or an FM-1 over USB
 - [Sound packs](https://aisling.stephen8n.com/packs/): hear a pack in the page, then put it on an FM-1
+- [Make your own pack](https://aisling.stephen8n.com/packs/make/): a pack's JSON, building it with tools/make_pack.py, hearing it, and every setting a piece can have
 - [Plug-in](https://aisling.stephen8n.com/plugin/): AISLING's engine as a VST3, Audio Unit and app, for making pack sounds; built from source, no download yet
 - [Record into Ableton Live](https://aisling.stephen8n.com/record/): sound, notes, tempo and effects over one USB cable; the page says which steps have been tried
 - [Strudel](https://aisling.stephen8n.com/strudel/): play AISLING for VIBE FM from VS Code with strdltn, no FM-1 needed

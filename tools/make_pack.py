@@ -4,6 +4,7 @@
 and build/packs/NAME.json (what the Packs page shows and sends: the source's words, the pack as base64).
 
     tools/make_pack.py packs/saints-sinners.json [-o build/packs]
+    tools/make_pack.py --keys        every recipe key, as a Markdown table (the site's packs/make/ page has it)
 
 A piece may have an "icon" for the page: an SVG path (its d) on a 24 by 24 grid, drawn as a line. A recipe's keys are the engine's parameters as amb.h names them, less the P_ (TEMPO, LVOICE); a value a number, a
 hex string ("0x49": a pattern's steps), or the name the screen shows for it ("Dorian", "Bodhran"). The ranges and
@@ -164,8 +165,28 @@ def build(src):
     return blob, shown, need
 
 
+def keys_table():
+    """Every key a recipe may name: its name on the screen, what it takes, and what a piece has if the recipe is silent"""
+    table, names, _, _ = engine_table()
+    rows = ["| Key | On the screen | Takes | Unless set |", "|---|---|---|---|"]
+    for key, (lo, hi, dflt, shown, texts) in zip(names, table):
+        if key == "AIR":
+            continue
+        if texts and len(texts) == hi - lo + 1 and len(set(texts)) == len(texts):
+            takes, unless = ", ".join(texts), texts[dflt - lo]
+        elif lo == -32768:
+            takes, unless = "a pattern, as hex (\"0x49\")", str(dflt)
+        else:
+            takes, unless = "%d to %d" % (lo, hi), str(dflt)
+        rows.append("| `%s` | %s | %s | %s |" % (key, shown, takes, unless))
+    return "\n".join(rows) + "\n"
+
+
 def main():
     args = sys.argv[1:]
+    if args == ["--keys"]:
+        sys.stdout.write(keys_table())
+        return
     out = os.path.join(ROOT, "build", "packs")
     if "-o" in args:
         out = args[args.index("-o") + 1]
