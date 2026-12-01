@@ -215,16 +215,18 @@ static const char *const KNOB_HELP[NVIEWS][4] = {   /* (BERLIN's, a row a view, 
     {"Which piece: the journey's list", "The journey plays it, or passes", "Dark, on black; or light, on white", "Dawn to night: light and weather"},
 };
 
-/* (BERLIN) the screen's colours: Cosmic, on black (spec 15): lavender text, a cyan accent; the layers in their own
- * colours, the Drone violet, the Sequence pink, the Lead gold, Sequence 2 cyan, the Atmosphere dim lavender; each with a
- * dark tint for the shapes at rest. (The names stay DUB-1's: K_PAD the Drone, K_BELL the Sequence, K_BASS the Lead,
- * K_PULSE Sequence 2, K_NOISE the Atmosphere.) */
-/* (1.4.1) the colours by night (as they were, on black) and by day (on bainin white: the same hues, darker, so
- * each reads on it; a tint is pale, not dark). the Journey page's Screen sets which; proj.light keeps it. */
+/* (AISLING 1.8) the screen's colours: green, white and orange, with dark blue for the panels and rules. Off-white text,
+ * an orange accent; the layers in their own colours, the Drone green, the Sequence orange, the Lead white, Sequence 2
+ * blue, the Atmosphere a warm grey; each with a dark tint for the shapes at rest. (Was Cosmic: lavender, cyan, pink.)
+ * (The names stay DUB-1's: K_PAD the Drone, K_BELL the Sequence, K_BASS the Lead, K_PULSE Sequence 2, K_NOISE the
+ * Atmosphere.) */
+/* (1.4.1) the colours by night (on black) and by day (on bainin white: the same hues, darker, so each reads on it; a
+ * tint is pale, not dark; the Lead's white turns a warm dark grey). The Journey page's Screen sets which; proj.light
+ * keeps it. */
 enum { KC_BG, KC_PANEL, KC_LINE, KC_DIM, KC_TEXT, KC_ACC, KC_BELL, KC_BELL_T, KC_PAD, KC_PAD_T, KC_PULSE, KC_PULSE_T, KC_BASS, KC_BASS_T, KC_FROST, KC_FROST_T, KC_RIM, KC_RIM_T, KC_CLAP, KC_CLAP_T, KC_EIRE, KC_EIRE_O, KC_NOISE, KC_SEA, KC_HEATHER, KC_GORSE, KC_BAININ, KC_N };
 static const uint16_t KPAL[2][KC_N] = {
-    {RGB(0, 0, 0), RGB(26, 23, 38), RGB(46, 41, 66), RGB(141, 127, 184), RGB(239, 231, 255), RGB(127, 216, 255), RGB(255, 106, 213), RGB(96, 36, 82), RGB(180, 140, 255), RGB(58, 44, 96), RGB(127, 216, 255), RGB(36, 66, 84), RGB(255, 210, 127), RGB(98, 80, 44), RGB(232, 92, 84), RGB(128, 56, 52), RGB(214, 124, 176), RGB(108, 58, 86), RGB(232, 206, 98), RGB(108, 98, 48), RGB(52, 196, 116), RGB(255, 146, 72), RGB(186, 174, 156), RGB(72, 188, 176), RGB(198, 150, 210), RGB(244, 200, 56), RGB(246, 238, 214)},
-    {RGB(250, 247, 240), RGB(232, 226, 240), RGB(206, 198, 224), RGB(108, 94, 150), RGB(24, 18, 40), RGB(0, 118, 170), RGB(204, 40, 150), RGB(242, 204, 230), RGB(120, 80, 210), RGB(222, 210, 246), RGB(0, 128, 180), RGB(198, 228, 240), RGB(176, 118, 0), RGB(240, 224, 190), RGB(200, 50, 44), RGB(246, 208, 204), RGB(170, 70, 130), RGB(240, 208, 226), RGB(150, 124, 0), RGB(238, 230, 190), RGB(20, 140, 80), RGB(200, 90, 10), RGB(120, 110, 96), RGB(0, 128, 118), RGB(140, 80, 160), RGB(166, 118, 0), RGB(40, 34, 30)},
+    {RGB(0, 0, 0), RGB(18, 26, 58), RGB(36, 48, 74), RGB(154, 168, 156), RGB(245, 241, 230), RGB(243, 154, 61), RGB(240, 138, 44), RGB(74, 42, 16), RGB(63, 168, 100), RGB(18, 61, 36), RGB(74, 100, 192), RGB(22, 32, 79), RGB(233, 228, 214), RGB(58, 56, 48), RGB(232, 92, 84), RGB(128, 56, 52), RGB(150, 170, 220), RGB(40, 50, 90), RGB(232, 206, 98), RGB(108, 98, 48), RGB(63, 168, 100), RGB(243, 154, 61), RGB(165, 159, 144), RGB(63, 168, 100), RGB(74, 100, 192), RGB(240, 138, 44), RGB(245, 241, 230)},
+    {RGB(250, 247, 240), RGB(222, 228, 242), RGB(196, 204, 222), RGB(96, 110, 100), RGB(20, 26, 48), RGB(200, 100, 10), RGB(200, 96, 10), RGB(246, 222, 198), RGB(20, 130, 70), RGB(204, 232, 212), RGB(40, 64, 160), RGB(210, 218, 242), RGB(90, 84, 70), RGB(228, 224, 212), RGB(200, 50, 44), RGB(246, 208, 204), RGB(70, 90, 160), RGB(214, 220, 240), RGB(150, 124, 0), RGB(238, 230, 190), RGB(20, 140, 80), RGB(200, 90, 10), RGB(120, 110, 96), RGB(20, 130, 70), RGB(40, 64, 160), RGB(200, 96, 10), RGB(40, 34, 30)},
 };
 static const uint16_t *kpal = KPAL[0];
 static void pal_sync(void);                      /* kpal as proj.light says, and all drawn again when it changed */
@@ -2231,7 +2233,7 @@ static void input(void)
                 continue;                        /* (the grid on the screen: the knobs rest) */
             turn(EN_K1 + (int)i, VIEW_KNOB[ui.view][i], e);
             ui.touched = (int8_t)i;
-            ui.touch_until = plat_ms() + 1200u;
+            ui.touch_until = plat_ms() + 1500u;   /* (1.8: the dial's time, too) */
             ui.act_t = ui.turn_t = plat_ms();
         }
 }
@@ -3260,6 +3262,68 @@ static void draw_flash(uint32_t now)
         cv_round(CX - (n * 10 - 4) / 2 + j * 10, y + 38, 6, 6, 3, j == at ? on : mix(K_BG, K_DIM, f / 2));
 }
 
+/* (AISLING 1.8) the dial: a knob turning takes the main area until its row's help goes (ui.touch_until, 1.5 s after
+ * the last turn): a big ring on the left, its needle on a dark blue hub; on the right the knob's name, its value
+ * large, its range and which knob. A switch (its pips), Save and the CPU meter leave the page as it is: their row
+ * says enough. Then the page comes back as it was (its hash, ui.sig[1], is the dial's meanwhile). */
+static int dial_knob(void)
+{
+    int k, lo, hi;
+    if (plat_ms() >= ui.touch_until || ui.touched < 0 || ui.touched > 3)
+        return -1;
+    k = VIEW_KNOB[ui.view][ui.touched];
+    if (k == K_NONE || k == K_SAVE || k == K_CPU)
+        return -1;
+    knob_range(k, &lo, &hi);
+    return hi - lo < 10 ? -1 : k;
+}
+
+static void draw_dial(int k)
+{
+    const int32_t cx = 62, cy = 72, r = 54, rx = 177, rw = 106;
+    int lo, hi;
+    float f, a, d;
+    char t[16], v[16], w[40], *q = w;
+    const char *s;
+    knob_range(k, &lo, &hi);
+    f = fm_clampf((float)(knob_get(k) - lo) / (float)(hi - lo), 0.0f, 1.0f);
+    arc_th(cx, cy, r, 10.0f, f, K_LINE, K_ACC, K_BG, lo < 0);
+    cv_disc(cx, cy, r - 17, K_PANEL);
+    a = (0.375f + 0.75f * f) * FM_TWO_PI;
+    for (d = 7.0f; d <= (float)(r - 24); d += 1.0f)    /* the needle, from the hub towards the value */
+        disc((float)cx + 0.5f + fm_cosf(a) * d, (float)cy + 0.5f + fm_sinf(a) * d, 1.6f, K_TEXT);
+    cv_disc(cx, cy, 4, K_TEXT);
+    caps(t, KNOB_LABEL[ui.view][ui.touched], sizeof t);
+    text_c(rx, 24, text_w(&FONT_B, t) <= rw ? &FONT_B : &FONT_XS, t, K_TEXT);
+    knob_text(k, v);
+    s = v + (v[0] == '+');                       /* (no plus: "1", as the row) */
+    if (text_w(&FONT_L, s) <= rw)
+        text_c(rx, 46, &FONT_L, s, K_ACC);
+    else if (text_w(&FONT_M, s) <= rw)
+        text_c(rx, 50, &FONT_M, s, K_ACC);
+    else
+        text_c(rx, 54, &FONT_B, s, K_ACC);
+    if (k < P_NPARAMS) {                         /* its range, as the knob says its ends */
+        char e[16];
+        const char *m = "  TO  ";
+        en_param_text(k, lo, e);
+        caps(q, e, 16);
+        while (*q)
+            q++;
+        while (*m)
+            *q++ = *m++;
+        en_param_text(k, hi, e);
+        caps(q, e, 16);
+        if (text_w(&FONT_XS, w) <= rw)
+            text_c(rx, 86, &FONT_XS, w, K_DIM);
+    }
+    {
+        char kn[8] = "KNOB 1";
+        kn[5] = (char)('1' + ui.touched);
+        text_c(rx, 104, &FONT_XS, kn, K_DIM);
+    }
+}
+
 #define AISLING_BY "CU_STE"                      /* (the user's name, as signed (2026-10-30): on the main screen and the launch screen) */
 #define AISLING_AT "www.stephen8n.com"           /* (and the user's site, under it on the launch screen) */
 static void draw_main(void)
@@ -3290,6 +3354,20 @@ static void draw_main(void)
     if (ui.perf && ui.view == V_PERF) {          /* (1.3) PERFORM at rest: its keys' effects */
         draw_pmap();
         return;
+    }
+    {   /* (1.8) a knob turning: the dial */
+        const int k = ui.perf ? -1 : dial_knob();
+        if (k >= 0) {
+            h = hash(hash(0x4449414Cu, (uint32_t)k | (uint32_t)ui.view << 12 | (uint32_t)ui.touched << 20),
+                     (uint32_t)(knob_get(k) + 1000) ^ (uint32_t)proj.light << 24);
+            if (h != ui.sig[1]) {
+                ui.sig[1] = h;
+                cv_begin(240, MAIN_H, K_BG);
+                draw_dial(k);
+                cv_blit(0, MAIN_Y);
+            }
+            return;
+        }
     }
     if (ui.view == V_PAT) {                      /* the Pattern page: the steps */
         h = hash(hash(0x50415454u, ui.lane | (uint32_t)proj.par[P_SMODE] << 4 | (uint32_t)en_drum_pos[0] << 8), en_playing);
