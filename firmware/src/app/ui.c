@@ -2079,8 +2079,11 @@ static void input(void)
             button((int)i);
         }
     }
-    if (ui.view != view_was)                     /* (0.5) a button brought a new page: its name, large, for a moment */
-        ui.flash_until = plat_ms() + FLASH_SHOW;
+    if (ui.view != view_was && (ui.view == V_PAT || ui.view == V_CHORDS || ui.view == V_KEY || ui.view == V_SET ||
+                                ui.view == V_PERF))
+        ui.flash_until = plat_ms() + FLASH_SHOW; /* (0.5) a button brought a new page: its name, large, for a moment (1.8:
+                                                  * only where the page doesn't say it already, top right; the user:
+                                                  * "the same word twice") */
     for (i = 0; i < NHAND; i++) {                /* a layer's button held: a nudge; held on: a shake (its release
                                                   * then does nothing) */
         static uint8_t shaken;
@@ -4695,7 +4698,8 @@ static void pal_sync(void)
 #define QUILT_IDLE 10000u
 static uint8_t quilt_ok = 1, quilt_on;
 static uint16_t quilt_b[64];                     /* a block: piece 3 bits, turn 2, fabrics a, b, c 3 bits each */
-static uint32_t quilt_rng, quilt_sig, quilt_chord, quilt_bar;
+static uint32_t quilt_rng, quilt_sig, quilt_chord, quilt_t;
+#define QUILT_EVERY 3000u                        /* (the user: a block every 3 seconds, and at each chord) */
 static uint8_t quilt_sec;
 static const uint16_t QUILT_FAB[8] = {RGB(63, 168, 100), RGB(31, 107, 60), RGB(124, 196, 143), RGB(27, 42, 107),
                                       RGB(240, 138, 44), RGB(196, 96, 26), RGB(246, 178, 107), RGB(245, 241, 230)};
@@ -4796,15 +4800,15 @@ static int quilt_tick(void)
         quilt_stitch();
         quilt_sec = en_section;
         quilt_chord = quilt_chord_now();
-        quilt_bar = en_bar_no;
+        quilt_t = now;
         quilt_sig = 0;
     } else if (en_section != quilt_sec) {        /* a new section: stitched again */
         quilt_sec = en_section;
         quilt_stitch();
-    } else if (quilt_chord_now() != quilt_chord || en_bar_no != quilt_bar) {   /* a new chord or a new bar: a block
-                                                                              * pieced again (the user: every bar) */
+    } else if (quilt_chord_now() != quilt_chord || now - quilt_t >= QUILT_EVERY) {   /* a new chord, or 3 s: a block
+                                                                                    * pieced again */
         quilt_chord = quilt_chord_now();
-        quilt_bar = en_bar_no;
+        quilt_t = now;
         quilt_b[quilt_rand() % 64u] = quilt_block(quilt_lean());
     }
     echo_take(now);                              /* (what draw_main takes each frame, kept up) */
