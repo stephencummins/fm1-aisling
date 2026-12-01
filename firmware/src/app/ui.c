@@ -2860,8 +2860,12 @@ static void draw_lanes(void)
 #define AISLING_BY "CU_STE"                      /* (the user's name, as signed (2026-10-30): on the main screen and the launch screen) */
 /* (1.8) a Sequence page: its sixteen steps as bars, as tall as their notes (the lowest short, the highest tall), the
  * steps past its Length dim, a rest a stub; the step playing full and underlined; under them the octave lane (a step
- * that jumps an octave, lit); under that the note just played. l: 0 the Sequence, 1 Sequence 2 */
-static void draw_steps(int l)
+ * that jumps an octave, lit); under that the note just played. l: 0 the Sequence, 1 Sequence 2. rp: the Repeats page
+ * (the Sequence's third): the same bars, and where each step's repeats land, outlined, as tall as their level (A green,
+ * B blue, B only into a rest, as the engine plays them); no octave lane */
+static const char *const TAP_TIME[6] = {"1/8", "1/8.", "1/4", "1/4.", "1/2", "1 BAR"};
+static const uint8_t TAP_DT[6] = {2, 3, 4, 6, 8, 16};   /* (the engine's DT: sixteenths) */
+static void draw_steps(int l, int rp)
 {
     const uint16_t C = l ? K_PULSE : K_BELL;
     const uint32_t gate = lane_steps(l), oct = lane_steps(2 + l), skip = l ? 0u : lane_steps(4);
@@ -2887,8 +2891,28 @@ static void draw_steps(int l)
         t[n++] = (char)('0' + len % 10);
         t[n] = 0;
     }
-    cv_text(8, 2, &FONT_XS, t, K_DIM);
-    cv_text(8, 16, &FONT_XS, proj.par[P_SEQGRID] ? "SIXTEENTHS" : "EIGHTHS", K_DIM);
+    if (rp) {                                    /* the repeats, by colour: "A 1/8.  100" */
+        int r;
+        for (r = 0; r < 2; r++) {
+            const int amt = proj.par[r ? P_TAPB : P_TAPA];
+            const char *w = TAP_TIME[proj.par[r ? P_TAPBT : P_TAPAT] % 6];
+            int n = 0;
+            t[n++] = (char)('A' + r), t[n++] = ' ';
+            while (*w)
+                t[n++] = *w++;
+            t[n++] = ' ', t[n++] = ' ';
+            if (amt >= 100)
+                t[n++] = '1';
+            if (amt >= 10)
+                t[n++] = (char)('0' + amt / 10 % 10);
+            t[n++] = (char)('0' + amt % 10);
+            t[n] = 0;
+            cv_text(8, 2 + r * 14, &FONT_XS, t, amt ? kpal[r ? KC_HEATHER : KC_SEA] : K_DIM);
+        }
+    } else {
+        cv_text(8, 2, &FONT_XS, t, K_DIM);
+        cv_text(8, 16, &FONT_XS, proj.par[P_SEQGRID] ? "SIXTEENTHS" : "EIGHTHS", K_DIM);
+    }
     for (i = 0; i < 16; i++) {
         const int32_t x = 8 + i * 14, base = 96;
         const int in = i < len, on = in && (gate >> i & 1u) && !(skip >> i & 1u),
@@ -2904,10 +2928,40 @@ static void draw_steps(int l)
         cv_rect(x, base - h, 11, h, c);
         if (here)
             cv_rect(x, base + 3, 11, 2, K_TEXT);
-        if (in)
+        if (in && !rp)
             cv_rect(x, 104, 11, 3, oct >> i & 1u ? (on ? C : mix(K_BG, C, 9)) : K_PANEL);
     }
-    cv_text(8, 112, &FONT_XS, "OCTAVES", K_DIM);
+    if (rp && len > 0) {                         /* each step's repeats: where they land, as loud as they are */
+        int r;
+        for (r = 1; r >= 0; r--) {
+            const int amt = proj.par[r ? P_TAPB : P_TAPA];
+            const int32_t span = (int32_t)len * 14,
+                          dx = (int32_t)TAP_DT[proj.par[r ? P_TAPBT : P_TAPAT] % 6] * 14 / (proj.par[P_SEQGRID] ? 1 : 2);
+            const uint16_t rc = kpal[r ? KC_HEATHER : KC_SEA];
+            if (!amt)
+                continue;
+            for (i = 0; i < len && i < 16; i++) {
+                int32_t x, h, j;
+                if (!(gate >> i & 1u) || (skip >> i & 1u))
+                    continue;
+                x = (i * 14 + dx) % span;
+                j = (x + 7) / 14 % len;
+                if (r && (gate >> j & 1u) && !(skip >> j & 1u) && !(x % 14))
+                    continue;                    /* (B: only into a rest) */
+                h = hi > lo ? 8 + (en_seq_pitch[l][i] - lo) * 50 / (hi - lo) : 30;
+                h = h * amt / 100;
+                if (h < 4)
+                    h = 4;
+                x += 8;
+                cv_rect(x, 96 - h, 11, 1, rc);   /* (an outline: the bar under it still shows) */
+                cv_rect(x, 96 - h, 1, h, rc);
+                cv_rect(x + 10, 96 - h, 1, h, rc);
+            }
+        }
+        cv_text(8, 112, &FONT_XS, "REPEATS", K_DIM);
+    } else {
+        cv_text(8, 112, &FONT_XS, "OCTAVES", K_DIM);
+    }
     if (!en_playing) {
         t[0] = 0;
     } else if (now >= 0) {
@@ -3640,18 +3694,21 @@ static void draw_main(void)
         }
         return;
     }
-    if (ui.view == V_TEXTURE || ui.view == V_DRUMS) {   /* (1.8) a Sequence page: its steps */
-        const int l = ui.view == V_DRUMS;
+    if (ui.view == V_TEXTURE || ui.view == V_DRUMS || ui.view == V_PFM) {   /* (1.8) a Sequence page: its steps (and
+                                                                              * the Repeats page: theirs) */
+        const int l = ui.view == V_DRUMS, rp = ui.view == V_PFM;
         h = hash(hash(0x53544550u, (uint32_t)l | (uint32_t)en_loop_pos[l] << 4 | (uint32_t)(uint8_t)en_seq_now[l] << 12 |
                                        (uint32_t)en_playing << 20 | (uint32_t)proj.light << 21 | (uint32_t)oct_ring_on(now) << 22),
                  lane_steps(l) | lane_steps(2 + l) << 16);
         h = hash(h, lane_steps(4) | (uint32_t)proj.par[l ? P_SEQ2LEN : P_SEQLEN] << 16 | (uint32_t)proj.par[P_SEQGRID] << 24);
         for (i = 0; i < 16; i++)
             h = hash(h, en_seq_pitch[l][i]);
+        h = hash(h, (uint32_t)rp | (uint32_t)proj.par[P_TAPA] << 1 | (uint32_t)proj.par[P_TAPAT] << 9 |
+                        (uint32_t)proj.par[P_TAPB] << 13 | (uint32_t)proj.par[P_TAPBT] << 21);
         if (h != ui.sig[1] || oct_ring_on(now) || card_on(now) || flash_on(now)) {
             ui.sig[1] = h;
             cv_begin(240, MAIN_H, K_BG);
-            draw_steps(l);
+            draw_steps(l, rp);
             draw_oct(now);
             draw_card(now);
             draw_flash(now);

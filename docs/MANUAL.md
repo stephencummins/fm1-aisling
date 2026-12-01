@@ -562,7 +562,8 @@ Echo. **Its Move page:** Width, Time, Rate, Intro (on Choir they move its vowel)
 
 **ARP** and **SEQ** show their sequence's sixteen steps (since 1.8): each a bar as tall as its note, the step
 playing lit and underlined, the steps past Length dim, a rest a stub; under them the octave lane (the steps that
-jump an octave) and the note just played.
+jump an octave) and the note just played. The Sequence's Repeats page shows the same bars with each step's repeats
+outlined where they land, as tall as their level: Repeat A green, Repeat B blue (B only into a rest).
 
 **ARP: Sequence:** Density, Octave, Length (3–16), Grid (8ths or 16ths). **Its sound:** Cutoff, Decay,
 Reverb, Echo. **Repeats:** Repeat A, A time, Repeat B, B time (1/8, dotted 1/8, 1/4, dotted 1/4, 1/2, a bar).
