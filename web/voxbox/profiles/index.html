@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOXBOX · profiles</title>
-<meta name="description" content="Profiles teach the VOXBOX another firmware's controls: one short text file on its card, and the box gets four faders, a pad and its own colours for that firmware. Written so far for h1, SLOOP, JIANT FM, Zodiac, Baud Girl and FMini-1.">
+<meta name="description" content="Profiles teach the VOXBOX another firmware's controls: one short text file on its card, and the box gets four faders, a pad and its own colours for that firmware. Written so far for thirteen: h1, SLOOP, JIANT FM, Zodiac, Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, the B3 Organ and fm1-dock.">
 <meta property="og:title" content="VOXBOX · profiles">
 <meta property="og:description" content="One text file on the card, and the VOXBOX plays another firmware: four faders, a pad, its colours.">
 <meta property="og:url" content="https://aisling.stephen8n.com/voxbox/profiles/">
@@ -90,7 +90,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <p class="lab"><a href="../">back to the VOXBOX</a></p>
 </div>
 <nav class="jump" aria-label="On this page">
-<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Six so far</a><a href="#write"><i>03</i>Write your own</a>
+<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Thirteen so far</a><a href="#write"><i>03</i>Write your own</a>
 </nav>
 
 <section class="feat" id="what" aria-labelledby="whath">
@@ -115,7 +115,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="feat" id="tried" aria-labelledby="triedh">
 <div class="feat-head"><div class="num d" aria-hidden="true">02</div>
-<div><p class="kick">On the card now</p><h2 id="triedh">Six firmwares so far</h2></div></div>
+<div><p class="kick">On the card now</p><h2 id="triedh">Thirteen firmwares so far</h2></div></div>
 <div class="fwgrid">
 <div>
 <ul class="tiers">
@@ -125,9 +125,16 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <li><div class="big">Zodiac</div><div><h3>Zodiac 1.0</h3><p>The twelve signs on the strip; a tap plays one. Zodiac has no knobs to send, so there are no faders. It proved the idea, but there isn't much to it.</p><span class="tried">tried: Zodiac 1.0.0</span></div></li>
 <li><div class="big">Baud Girl</div><div><h3>Baud Girl FM-1+VA 102</h3><p>CUTOFF, RES, ATTACK and RELEASE from her own CC list, and her first eight presets on the strip. She can send her knobs out (GLO &gt; MIDI &gt; Send CC, which starts Off), so these faders should follow. Written from her manual, as she isn't open source; on the board the box didn't connect to her over USB yet, cause not found.</p><span class="tried not">not tried yet</span></div></li>
 <li><div class="big">FMini-1</div><div><h3>FMini-1 2.6.0</h3><p>CUTOFF, EMPHASIS, CONTOUR and MOD MIX side by side, which its own screen keeps on separate pages, and five Minimoog switches: MOD OSC, MOD FLT, GLIDE, LFO SQR and HIGH PASS. It sends no knob values, so the faders don't follow.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">Choral</div><div><h3>ChoralRoot 0.46</h3><p>CUTOFF, RES, LFO DEPTH and REVERB, and its sounds on the strip. With Options &gt; MIDI CC set to In + Out, ChoralRoot sends its knobs back, so the faders follow. Its chords and bass come out on their own channels and paint their own layers.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">Coral</div><div><h3>CoralFlower 0.7.1</h3><p>CoralFlower has no CCs for its sound, so the faders are its playing controls: MOD WHEEL, EXPRESSION, BREATH and GLIDE TIME, with SUSTAIN and GLIDE switches. What they change depends on each sound.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">Felucca</div><div><h3>Felucca 1.8.4</h3><p>CUTOFF, RES, DELAY and REVERB on track 1, the pad across for pan and up for decay, and the track's presets on the strip. CUTOFF and RES suit track 1's ANALOG engine; some other engines take only one, or neither.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">X0X</div><div><h3>X0X 1.3.1</h3><p>The 303 on channel 2: CUTOFF, RESO, ENV MOD and DECAY, the pad for accent and drive, and a switch from saw to square. With GLO &gt; CC OUT set to KNOBS, its knobs move the faders.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">Dinghy</div><div><h3>Dinghy 0.6.1</h3><p>The smallest: VOLUME and VIBRATO, and SUSTAIN. With VIBE LINK on, its volume knob moves the VOLUME fader.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">B3</div><div><h3>B3 Organ 0.7.3</h3><p>The setBfree organ. Not the drawbars, which run backwards over MIDI, but what you play with: SWELL, LESLIE (slow, stopped, fast), DRIVE and REVERB, its first eight programs on the strip, and six switches for vibrato, percussion and overdrive.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">Dock</div><div><h3>fm1-dock 1.0.1</h3><p>CUTOFF, RES, ATTACK and RELEASE, the four CCs all three of its standard modules share, so they work whichever is playing. With OPTIONS &gt; KNOBS CC on, the dock's knobs send exactly these, so the faders follow. The box can't change the module.</p><span class="tried not">not tried yet</span></div></li>
 </ul>
-<p class="caveat"><b>Firmware that doesn't answer.</b> h1 and Zodiac tell the box their names. SLOOP, JIANT, Baud Girl and FMini-1 don't, so the box can't tell them apart. Tap the firmware's name at the top of its page to step through them; the box remembers which.</p>
-<p class="small" style="margin-top:12px">SLOOP, JIANT FM and FMini-1 are open source under the GPL, so their profiles were written from their code: only which messages they take, nothing copied. The colours are chosen for the box, not taken from the firmware.</p>
+<p class="caveat"><b>Firmware that doesn't answer.</b> h1 and Zodiac tell the box their names. The other eleven don't, so the box can't tell them apart. Tap the firmware's name at the top of its page to step through their profiles until you reach yours; the box remembers which. Keep only the ones you use on the card and there's less to step through.</p>
+<p class="small" style="margin-top:12px">SLOOP, JIANT FM, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, the B3 Organ and fm1-dock are open source under the GPL, so their profiles were written from their code: only which messages they take, nothing copied. The colours are chosen for the box, not taken from the firmware.</p>
 </div>
 <figure><img src="../img/profiles/sloop.webp" width="1200" height="900" loading="lazy" alt="The VOXBOX showing four faders named FILTER, RES, REVERB and DELAY beside the FM-1, which is running SLOOP's track page"><figcaption>SLOOP: the faders set the selected track's filter, resonance, reverb and delay.</figcaption></figure>
 </div>
@@ -157,7 +164,7 @@ theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
 <li>Save it in a folder called <code>PROFILES</code> on the box's card, with any name ending <code>.TXT</code>.</li>
 <li>Plug in the FM-1 running that firmware. The box's log says which profile it picked, and the first line it couldn't use, if any.</li>
 </ol>
-<p class="vids"><a class="btn go big" href="files/TEMPLATE.TXT" download>The template</a><a class="btn big" href="files/H1.TXT" download>h1</a><a class="btn big" href="files/SLOOP.TXT" download>SLOOP</a><a class="btn big" href="files/JIANT.TXT" download>JIANT</a><a class="btn big" href="files/ZODIAC.TXT" download>Zodiac</a><a class="btn big" href="files/BAUDGIRL.TXT" download>Baud Girl</a><a class="btn big" href="files/FMINI.TXT" download>FMini-1</a></p>
+<p class="vids"><a class="btn go big" href="files/TEMPLATE.TXT" download>The template</a><a class="btn big" href="files/H1.TXT" download>h1</a><a class="btn big" href="files/SLOOP.TXT" download>SLOOP</a><a class="btn big" href="files/JIANT.TXT" download>JIANT</a><a class="btn big" href="files/ZODIAC.TXT" download>Zodiac</a><a class="btn big" href="files/BAUDGIRL.TXT" download>Baud Girl</a><a class="btn big" href="files/FMINI.TXT" download>FMini-1</a><a class="btn big" href="files/CHORALRT.TXT" download>ChoralRoot</a><a class="btn big" href="files/CORALFLW.TXT" download>CoralFlower</a><a class="btn big" href="files/FELUCCA.TXT" download>Felucca</a><a class="btn big" href="files/X0X.TXT" download>X0X</a><a class="btn big" href="files/DINGHY.TXT" download>Dinghy</a><a class="btn big" href="files/B3ORGAN.TXT" download>B3 Organ</a><a class="btn big" href="files/DOCK.TXT" download>fm1-dock</a></p>
 </div>
 <div>
 <h3 class="sub">The lines</h3>
@@ -179,7 +186,7 @@ theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
 
 <section class="fold" aria-label="The small print">
 <details id="follow"><summary>Why some faders don't follow the knobs <small>it's up to the firmware</small></summary><div class="in">
-<p>The box can only move a fader when the firmware tells it a knob has turned, by sending that knob's CC out over USB. h1 does. SLOOP and JIANT FM send notes and clock but no knob values, so no profile can make their faders follow. Their faders start grey, meaning the box doesn't know the value yet, and light up once you drag them.</p>
+<p>The box can only move a fader when the firmware tells it a knob has turned, by sending that knob's CC out over USB. h1 does. SLOOP, JIANT FM, FMini-1, Felucca, CoralFlower and the B3 Organ send no knob values, so no profile can make their faders follow. ChoralRoot, X0X, Dinghy, Baud Girl and fm1-dock can, once the setting that sends them is switched on. Their faders start grey, meaning the box doesn't know the value yet, and light up once you drag them.</p>
 <p>When an h1 instrument changes, h1 changes its knobs without sending them, so the faders go grey again until a knob is turned on either side.</p>
 </div></details>
 <details id="limits"><summary>What the box reads <small>3 KB, and what happens to a bad line</small></summary><div class="in">
@@ -187,8 +194,8 @@ theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
 <p>A <code>#</code> starts a note, except that a <code>#</code> followed by six hex digits is a colour. A line that starts with <code>#</code> is always a note. A wrong theme line keeps none of its colours.</p>
 <p>The choice between silent profiles is kept in SETTINGS.TXT on the card, so it survives a restart. In the box's log, <code>P</code> reads the card's profiles again after you edit one over USB, and <code>N</code> moves to the next silent profile.</p>
 </div></details>
-<details id="next"><summary>Firmware still to do <small>Felucca, ChoralRoot, X0X and more</small></summary><div class="in">
-<p>Felucca, ChoralRoot, Dinghy, X0X, CoralFlower, setBfree and fm1-dock have no profile yet. Skiff waits for a release with something to control over MIDI.</p>
+<details id="next"><summary>Firmware still to do <small>Skiff</small></summary><div class="in">
+<p>Every firmware on the hub has a profile except Skiff, which waits for a release with something to control over MIDI.</p>
 </div></details>
 </section>
 </main>
