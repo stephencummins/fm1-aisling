@@ -1350,7 +1350,7 @@ def check_visualiser_bar():
     page = (SRC / "web" / "visualiser" / "index.html").read_text(encoding="utf-8")
     for cls, items in (("sitebar-kit", PRODUCTS), ("sitebar-nav", NAV)):
         nav = re.search(rf'<nav class="{cls}".*?</nav>', page, re.S)
-        found = re.findall(r'href="([^"]+)"[^>]*>([^<]+)</a>', nav.group(0)) if nav else []
+        found = re.findall(r'href="([^"]+)"[^>]*>([^<]+)(?:<small>[^<]*</small>)?</a>', nav.group(0)) if nav else []
         want = [(href if href.startswith("https:") else SITE + href, label) for _, label, href, _ in items]
         if found != want:
             raise SystemExit(f"web/visualiser/index.html: its {cls} differs from tools/site_brand.py's:\n  {found}\n  {want}")

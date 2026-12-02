@@ -66,15 +66,30 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
                                   border-bottom-width: 0; vertical-align: middle; opacity: .6; }
 .sitebar-group > summary:hover, .sitebar-group[open] > summary, .sitebar-group.has-now > summary { color: var(--brand-green); }
 .sitebar-group[open] > summary::after { transform: rotate(180deg); }
-.sitebar-menu { position: absolute; top: 100%; left: -13px; z-index: 30; display: flex; flex-direction: column; min-width: 9.5rem; padding: 4px 12px 6px;
+.sitebar-menu { position: absolute; top: 100%; left: -13px; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr); width: 19rem; padding: 6px;
                 background: var(--brand-ground); border: 1px solid var(--brand-rule); box-shadow: 3px 3px 0 var(--brand-rule); }
+.sitebar-menu.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 34rem; }
+/* a two-column menu is too wide to hang from its word: it hangs from the bar's right end */
+.sitebar-nav { position: relative; }
+.sitebar-group:has(> .wide) { position: static; }
+.sitebar-group > .sitebar-menu.wide { left: auto; right: -13px; }
+.sitebar-group[open] > .sitebar-menu { animation: sitebar-open .14s ease-out; }
+@keyframes sitebar-open { from { opacity: 0; transform: translateY(-4px); } }
 .sitebar-group:nth-last-child(-n+2) > .sitebar-menu { left: auto; right: -13px; }
-.sitebar-nav .sitebar-menu a { display: block; padding: 7px 0; }
+/* each page in a menu: its name, then what it is, under it */
+.sitebar-nav .sitebar-menu a { display: block; padding: 8px 10px 9px; white-space: normal; text-decoration: none;
+                               font: 600 .95rem/1.1 var(--brand-display); letter-spacing: .04em; }
+.sitebar-nav .sitebar-menu a small { display: block; margin-top: 4px; font: 400 .72rem/1.45 var(--brand-mono); letter-spacing: 0; color: var(--brand-muted); }
+.sitebar-nav .sitebar-menu a:hover, .sitebar-nav .sitebar-menu a:focus-visible { background: var(--brand-strip); color: var(--brand-green); }
+.sitebar-nav .sitebar-menu a[aria-current] { color: var(--brand-green); box-shadow: inset 3px 0 0 var(--brand-green); }
+@media (prefers-reduced-motion: reduce) { .sitebar-group[open] > .sitebar-menu { animation: none; } }
 @media (max-width: 47.99rem) {
   .sitebar-nav { margin-left: 0; width: 100%; position: relative; }
-  /* a menu hangs from the row's left end, whichever word opened it: no menu runs off a phone's side */
+  /* a menu hangs from the row's left end, whichever word opened it, one column as wide as the row: no menu runs off a
+     phone's side */
   .sitebar-group { position: static; }
-  .sitebar-menu, .sitebar-group:nth-last-child(-n+2) > .sitebar-menu { left: 0; right: auto; }
+  .sitebar-menu, .sitebar-group:nth-last-child(-n+2) > .sitebar-menu, .sitebar-group > .sitebar-menu.wide { left: 0; right: 0; }
+  .sitebar-menu, .sitebar-menu.wide { grid-template-columns: minmax(0, 1fr); width: auto; }
 }
 /* it stays at the top from here up, and a jump to a heading stops clear of it. Its height, --brand-bar, is one row for
    most parts and two for the FM-1's, which has the most pages (three on a narrow screen): wall.js keeps it exact, and

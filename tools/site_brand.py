@@ -117,16 +117,27 @@ def grouped(product):
 
 
 def nav_html(product, current, link):
-    """The part's nav, inside its <nav>. `link(page, now)` writes one <a>. The menu holding the page you're on is marked."""
+    """The part's nav, inside its <nav>. `link(page, now, said)` writes one <a>: on the bar itself `said` is False and
+    what the page is goes in its title; in a menu it is True and the <a> says it under the label, in a <small>. A menu
+    of more than four opens in two columns (.wide). The menu holding the page you're on is marked."""
     out = []
     for g in grouped(product):
         if isinstance(g[1], list):
-            here = ' class="sitebar-group has-now"' if any(n[0] == current for n in g[1]) else ' class="sitebar-group"'
-            out.append(f'<details{here} name="sitebar"><summary>{g[0]}</summary><div class="sitebar-menu">'
-                       + "".join(link(n, n[0] == current) for n in g[1]) + '</div></details>')
+            cls = "sitebar-group" + (" has-now" if any(n[0] == current for n in g[1]) else "")
+            wide = " wide" if len(g[1]) > 4 else ""
+            out.append(f'<details class="{cls}" name="sitebar"><summary>{g[0]}</summary><div class="sitebar-menu{wide}">'
+                       + "".join(link(n, n[0] == current, True) for n in g[1]) + '</div></details>')
         else:
-            out.append(link(g, g[0] == current))
+            out.append(link(g, g[0] == current, False))
     return "".join(out)
+
+
+def nav_link(n, now, said, h, extra=""):
+    """One <a> of the nav (see nav_html), to `h`; `extra` goes in its tag (the visualiser's target)."""
+    cur = ' aria-current="page"' if now else ""
+    if said:
+        return f'<a{extra} href="{h}"{cur}>{n[1]}<small>{n[3]}</small></a>'
+    return f'<a{extra} href="{h}" title="{n[3]}"{cur}>{n[1]}</a>'
 
 
 def away(key, url):
@@ -173,8 +184,7 @@ def bar(root, current=None, product="fm1"):
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
         kit.append(f'<a href="{href(root, h)}" title="{what}"{now}>{label}</a>')
-    links = nav_html(product, current, lambda n, now: f'<a href="{href(root, n[2])}" title="{n[3]}"'
-                     + (' aria-current="page"' if now else "") + f'>{n[1]}</a>')
+    links = nav_html(product, current, lambda n, now, said: nav_link(n, now, said, href(root, n[2])))
     home = root or "./"
     now = ' aria-current="page"' if product is None else ""
     # the wall's seed: the FM-1's pages keep theirs from before there were parts
