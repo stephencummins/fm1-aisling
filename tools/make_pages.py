@@ -1490,12 +1490,14 @@ def main(pkg, version, out, smk37=None, fx1=None):
     if not smk37:
         v = out / "visualiser" / "index.html"
         v.write_text(v.read_text(encoding="utf-8").replace(f'href="{SITE}smk37/"', f'href="{SMK37_AWAY}"'), encoding="utf-8")
-    # VOXBOX, the touch screen: its page, its pictures and builds, and its Lego tray's page
+    # VOXBOX, the touch screen: its page, its pictures and builds, its Lego tray's page and its profiles page
     shutil.copytree(SRC / "web" / "voxbox", out / "voxbox")
     (out / "voxbox" / "index.html").write_text(stamp((SRC / "web" / "voxbox" / "index.html").read_text(encoding="utf-8"), "../", None, "voxbox"),
                                                encoding="utf-8")
     (out / "voxbox" / "tray" / "index.html").write_text(
         stamp((SRC / "web" / "voxbox" / "tray" / "index.html").read_text(encoding="utf-8"), "../../", "tray", "voxbox"), encoding="utf-8")
+    (out / "voxbox" / "profiles" / "index.html").write_text(
+        stamp((SRC / "web" / "voxbox" / "profiles" / "index.html").read_text(encoding="utf-8"), "../../", "profiles", "voxbox"), encoding="utf-8")
     # it was at screen/: Cloudflare sends that on (web/brand/_redirects); GitHub Pages ignores that file, so a page does
     (out / "screen").mkdir()
     (out / "screen" / "index.html").write_text(
