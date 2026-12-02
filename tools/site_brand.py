@@ -68,6 +68,7 @@ SMK37_NAV = [["controls", "controls", "smk37/controls/", "Every key, pad, knob, 
              STEPHEN8N]
 VOXBOX_NAV = (STORE,
               ("tray", "lego tray", "voxbox/tray/", "A Lego tray for the box: the build drawn step by step, the parts to buy, the model"),
+              ("profiles", "profiles", "voxbox/profiles/", "Profiles: one text file teaches the box another firmware's controls"),
               ("visualiser", "visualiser", "visualiser/", "The same landscape in a browser, painted from an FM-1's MIDI"),
               SUPPORT,
               GEAR,
@@ -95,7 +96,7 @@ GROUPS = {None: ("store", "app", "support", KIT, MORE),
                   "visualiser", KIT, MORE),
           "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE),
           "smk37": ("controls", "manual", MORE),
-          "voxbox": ("store", "tray", "visualiser", "support", KIT, MORE)}
+          "voxbox": ("store", "tray", "profiles", "visualiser", "support", KIT, MORE)}
 
 
 def grouped(product):

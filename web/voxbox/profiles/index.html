@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOXBOX · profiles</title>
+<meta name="description" content="Profiles teach the VOXBOX another firmware's controls: one short text file on its card, and the box gets four faders, a pad and its own colours for that firmware. Written so far for h1, SLOOP, JIANT FM, Zodiac, Baud Girl and FMini-1.">
+<meta property="og:title" content="VOXBOX · profiles">
+<meta property="og:description" content="One text file on the card, and the VOXBOX plays another firmware: four faders, a pad, its colours.">
+<meta property="og:url" content="https://aisling.stephen8n.com/voxbox/profiles/">
+<meta property="og:image" content="https://aisling.stephen8n.com/voxbox/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Laid out like the tray page: numbered features, then the small print folded away. The rest is the site's (web/brand/site.css) */
+.d { font-family: var(--brand-display); font-weight: 600; text-transform: uppercase; }
+.jump { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.jump a { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px 11px; text-decoration: none;
+          font: 600 clamp(17px, 2vw, 22px)/1.1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.jump a + a { border-left: 1px solid var(--brand-rule); }
+.jump a i { font: 400 12px/1 var(--brand-mono); font-style: normal; color: var(--brand-rust); }
+.jump a:hover { background: var(--brand-strip); }
+.feat { padding: 26px 22px 28px; }
+.feat-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 22px; margin: 0 0 22px; }
+.num { font: 600 clamp(84px, 13vw, 168px)/.74 var(--brand-display); letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 2px var(--brand-rust); }
+@supports not (-webkit-text-stroke: 2px red) { .num { color: var(--brand-rust); } }
+.kick { margin: 0 0 6px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-rust); }
+.feat h2 { margin: 0; font: 600 clamp(30px, 5vw, 58px)/.98 var(--brand-display); letter-spacing: .005em; text-transform: uppercase; max-width: 18ch; }
+.stand { margin: 0 0 20px; font: 600 clamp(18px, 2vw, 23px)/1.3 var(--brand-display); letter-spacing: .01em; max-width: 46ch; }
+.stand em { font-style: normal; color: var(--brand-green); }
+figure { margin: 0; min-width: 0; }
+figure img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid var(--brand-rule); }
+figcaption { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--brand-muted); }
+.fwgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 26px; align-items: start; }
+.tiers { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brand-ink); }
+.tiers li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: start; column-gap: 14px; padding: 14px 0 13px; border-bottom: 1px solid var(--brand-rule); }
+.tiers .big { font: 600 clamp(24px, 2.5vw, 32px)/1 var(--brand-display); color: var(--brand-green); text-transform: uppercase; }
+.tiers h3 { margin: 0 0 3px; font: 600 19px/1.2 var(--brand-display); letter-spacing: .03em; text-transform: uppercase; }
+.tiers p { margin: 0; font-size: 13px; }
+.tiers .tried { display: inline-block; margin-top: 6px; padding: 1px 6px; font-size: 11px; letter-spacing: .04em; border: 1px solid var(--brand-green); color: var(--brand-green); }
+.tiers .tried.not { color: inherit; border-color: currentColor; opacity: .6; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.caveat { margin: 16px 0 0; padding: 10px 12px; border-left: 3px solid var(--brand-rust); background: var(--brand-strip); font-size: 12.5px; }
+.vids { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+a.btn.big { min-height: 48px; padding: 10px 20px; font: 600 19px/1 var(--brand-display); letter-spacing: .06em; text-transform: uppercase; }
+.sub { margin: 0 0 12px; font: 600 22px/1.1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.made { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 26px; align-items: start; }
+.made p { margin: 0 0 10px; font-size: 13px; }
+pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--brand-rule); background: var(--brand-strip); font: 400 12.5px/1.6 var(--brand-mono); }
+.checks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--brand-rule); border: 1px solid var(--brand-rule); }
+.checks li { padding: 10px 12px 11px; background: var(--brand-ground); font-size: 12.5px; }
+.checks li b { display: block; margin: 0 0 3px; font: 600 16px/1.2 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; color: var(--brand-ink); }
+.checks li code { font-size: 12px; }
+ol.plain { margin: 0 0 12px; padding-left: 1.4em; font-size: 13px; }
+ol.plain li { margin: 0 0 4px; }
+p.small { color: var(--brand-muted); font-size: 12.5px; }
+.fold { padding: 0; }
+.fold details { border-top: 1px solid var(--brand-rule); }
+.fold details:first-child { border-top: 0; }
+.fold summary { display: flex; align-items: baseline; gap: 12px; padding: 14px 22px 13px; cursor: pointer; list-style: none;
+                font: 600 clamp(19px, 2.2vw, 24px)/1.1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::before { content: "+"; flex: none; width: .7em; color: var(--brand-rust); }
+.fold details[open] > summary::before { content: "\2212"; }
+.fold summary:hover { background: var(--brand-strip); }
+.fold summary small { font: 400 12px/1.3 var(--brand-mono); letter-spacing: .02em; text-transform: none; color: var(--brand-muted); }
+.fold .in { padding: 2px 22px 20px; font-size: 13.5px; }
+@media (max-width: 59.99rem) { .fwgrid, .made { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 47.99rem) {
+  .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+  .jump a:nth-child(odd) { border-left: 0; }
+  .jump a:nth-child(n+3) { border-top: 1px solid var(--brand-rule); }
+  .feat { padding: 20px 16px 22px; } .fold summary { padding-left: 16px; padding-right: 16px; } .fold .in { padding: 2px 16px 18px; }
+  .feat-head { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .checks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .jump a { flex-direction: column; gap: 4px; padding: 10px 12px; font-size: 15px; }
+  .tiers li, .pair { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<!--AISLING-HEAD-->
+</head>
+<body>
+<!--AISLING-BAR-->
+<main class="bench">
+<div class="strip">
+<p class="lab"><b>voxbox</b> · profiles</p>
+<p class="lab"><a href="../">back to the VOXBOX</a></p>
+</div>
+<nav class="jump" aria-label="On this page">
+<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Six so far</a><a href="#write"><i>03</i>Write your own</a>
+</nav>
+
+<section class="feat" id="what" aria-labelledby="whath">
+<div class="feat-head"><div class="num d" aria-hidden="true">01</div>
+<div><p class="kick">Profiles</p><h2 id="whath">Teach the box another firmware</h2></div></div>
+<div class="fwgrid">
+<div>
+<p class="stand">A profile is <em>one short text file</em> on the VOXBOX's card. It tells the box which MIDI messages another firmware listens to, so the box can play that firmware as well as it plays AISLING.</p>
+<p>Without one, the box only paints another firmware's notes and shows what its screen reader says. Its knobs, effects and pad send AISLING's messages, and on other firmware those land on the wrong controls, or on nothing.</p>
+<p>With a profile, the box gets:</p>
+<ul class="tiers">
+<li><div class="big">4 faders</div><div><h3>A page of its own</h3><p>Four tall faders, like a mixer, with the firmware's own names. Drag one and it sends that firmware's CC. If the firmware sends its knobs out, turning a knob on the FM-1 moves the fader too.</p></div></li>
+<li><div class="big">The pad</div><div><h3>Two controls at once</h3><p>Drag across the landscape and it plays two of the firmware's controls, one across and one up.</p></div></li>
+<li><div class="big">Switches</div><div><h3>Effects and pieces</h3><p>Up to ten on/off switches under the faders, and eight cells along the strip that pick its pieces or patterns.</p></div></li>
+<li><div class="big">Colours</div><div><h3>Its own look</h3><p>A profile can paint the page in four colours of its own, and say which channel paints which layer of the landscape.</p></div></li>
+</ul>
+<p class="caveat"><b>A test build, not released.</b> Profiles are in VOXBOX test 29, and the faders in test 30. Both run on the box and were tried with the firmware below on 2 December 2026. They are not in the voxbox-28 download yet.</p>
+</div>
+<figure><img src="../img/profiles/jiant.webp" width="900" height="1200" loading="lazy" alt="The VOXBOX in its Lego tray behind the FM-1, showing four tall faders; the FM-1 is running JIANT FM with its ANALOG CELLO engine on screen"><figcaption>JIANT FM on the FM-1, and the box with JIANT's profile: CUTOFF, RES, DRIVE and SUSTAIN, drawn in the profile's green.</figcaption></figure>
+</div>
+</section>
+
+<section class="feat" id="tried" aria-labelledby="triedh">
+<div class="feat-head"><div class="num d" aria-hidden="true">02</div>
+<div><p class="kick">On the card now</p><h2 id="triedh">Six firmwares so far</h2></div></div>
+<div class="fwgrid">
+<div>
+<ul class="tiers">
+<li><div class="big">h1</div><div><h3>Handy-1</h3><p>The best fit. h1 sends its four knobs out and takes them back, so the faders follow the knobs both ways and show h1's own 0-100. Each instrument names its knobs, and the faders take the names from h1's screen reader: Ink's are FOLD, HEAT, LEAN and SUB.</p><span class="tried">tried: h1 0.4.0</span></div></li>
+<li><div class="big">SLOOP</div><div><h3>SLOOP 2.8.5</h3><p>FILTER, RES, REVERB and DELAY, on whichever track is selected. SLOOP sends no knob values, so the faders move only when you drag them. The pad sweeps the filter across and the reverb up.</p><span class="tried">tried: SLOOP 2.8.5</span></div></li>
+<li><div class="big">JIANT</div><div><h3>JIANT FM V10.8.78</h3><p>The faders add to JIANT rather than copy it: CUTOFF, RES, DRIVE and SUSTAIN, the filter and drive after every engine, on track 2. The pad plays the engine's own first two values.</p><span class="tried">tried: JIANT V10.8.78</span></div></li>
+<li><div class="big">Zodiac</div><div><h3>Zodiac 1.0</h3><p>The twelve signs on the strip; a tap plays one. Zodiac has no knobs to send, so there are no faders. It proved the idea, but there isn't much to it.</p><span class="tried">tried: Zodiac 1.0.0</span></div></li>
+<li><div class="big">Baud Girl</div><div><h3>Baud Girl FM-1+VA 102</h3><p>CUTOFF, RES, ATTACK and RELEASE from her own CC list, and her first eight presets on the strip. She can send her knobs out (GLO &gt; MIDI &gt; Send CC, which starts Off), so these faders should follow. Written from her manual, as she isn't open source; on the board the box didn't connect to her over USB yet, cause not found.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">FMini-1</div><div><h3>FMini-1 2.6.0</h3><p>CUTOFF, EMPHASIS, CONTOUR and MOD MIX side by side, which its own screen keeps on separate pages, and five Minimoog switches: MOD OSC, MOD FLT, GLIDE, LFO SQR and HIGH PASS. It sends no knob values, so the faders don't follow.</p><span class="tried not">not tried yet</span></div></li>
+</ul>
+<p class="caveat"><b>Firmware that doesn't answer.</b> h1 and Zodiac tell the box their names. SLOOP, JIANT, Baud Girl and FMini-1 don't, so the box can't tell them apart. Tap the firmware's name at the top of its page to step through them; the box remembers which.</p>
+<p class="small" style="margin-top:12px">SLOOP, JIANT FM and FMini-1 are open source under the GPL, so their profiles were written from their code: only which messages they take, nothing copied. The colours are chosen for the box, not taken from the firmware.</p>
+</div>
+<figure><img src="../img/profiles/sloop.webp" width="1200" height="900" loading="lazy" alt="The VOXBOX showing four faders named FILTER, RES, REVERB and DELAY beside the FM-1, which is running SLOOP's track page"><figcaption>SLOOP: the faders set the selected track's filter, resonance, reverb and delay.</figcaption></figure>
+</div>
+</section>
+
+<section class="feat" id="write" aria-labelledby="writeh">
+<div class="feat-head"><div class="num d" aria-hidden="true">03</div>
+<div><p class="kick">For any firmware</p><h2 id="writeh">Write your own</h2></div></div>
+<p class="stand">If a firmware has a MIDI chart, it can have a profile. <em>You need a text editor</em>, not a compiler.</p>
+<div class="made">
+<div>
+<h3 class="sub">h1's profile, all of it</h3>
+<pre class="line">match = h1
+name = HANDY-1
+channel = 1
+names from reader = HOME
+knob 1 = KNOB 1, cc 20, follow, show 100
+knob 2 = KNOB 2, cc 21, follow, show 100
+knob 3 = KNOB 3, cc 22, follow, show 100
+knob 4 = KNOB 4, cc 23, follow, show 100
+pad across = KNOB 1, cc 20
+pad up = KNOB 2, cc 21
+theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
+<ol class="plain">
+<li>Start from TEMPLATE.TXT. It lists every kind of line, switched off with a <code>#</code>.</li>
+<li>Fill in the firmware's channel and CCs from its manual or its code. Channels and items count from 1; CCs and program changes from 0, as manuals write them.</li>
+<li>Save it in a folder called <code>PROFILES</code> on the box's card, with any name ending <code>.TXT</code>.</li>
+<li>Plug in the FM-1 running that firmware. The box's log says which profile it picked, and the first line it couldn't use, if any.</li>
+</ol>
+<p class="vids"><a class="btn go big" href="files/TEMPLATE.TXT" download>The template</a><a class="btn big" href="files/H1.TXT" download>h1</a><a class="btn big" href="files/SLOOP.TXT" download>SLOOP</a><a class="btn big" href="files/JIANT.TXT" download>JIANT</a><a class="btn big" href="files/ZODIAC.TXT" download>Zodiac</a><a class="btn big" href="files/BAUDGIRL.TXT" download>Baud Girl</a><a class="btn big" href="files/FMINI.TXT" download>FMini-1</a></p>
+</div>
+<div>
+<h3 class="sub">The lines</h3>
+<ul class="checks">
+<li><b>match</b>The start of the name the firmware gives itself, or <code>silent</code> for one that doesn't answer.</li>
+<li><b>channel</b>The MIDI channel the box sends on, 1-16.</li>
+<li><b>knob 1-4</b>A fader: its name, its CC, where it starts. <code>follow</code> lets the firmware's knob move it; <code>show 100</code> shows 0-100.</li>
+<li><b>effect 1-10</b>A switch: its name, its CC, and its on and off values.</li>
+<li><b>piece 1-8</b>A cell on the strip: a program change, or a CC and its value.</li>
+<li><b>pad across, pad up</b>The two controls the landscape plays.</li>
+<li><b>layer 1-16</b>Which layer of the landscape a channel's notes paint.</li>
+<li><b>names from reader</b>Take the faders' names from the firmware's screen reader.</li>
+<li><b>theme</b>Background, text, accent and fader colours.</li>
+<li><b>name</b>What the box calls the firmware.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="fold" aria-label="The small print">
+<details id="follow"><summary>Why some faders don't follow the knobs <small>it's up to the firmware</small></summary><div class="in">
+<p>The box can only move a fader when the firmware tells it a knob has turned, by sending that knob's CC out over USB. h1 does. SLOOP and JIANT FM send notes and clock but no knob values, so no profile can make their faders follow. Their faders start grey, meaning the box doesn't know the value yet, and light up once you drag them.</p>
+<p>When an h1 instrument changes, h1 changes its knobs without sending them, so the faders go grey again until a knob is turned on either side.</p>
+</div></details>
+<details id="limits"><summary>What the box reads <small>3 KB, and what happens to a bad line</small></summary><div class="in">
+<p>The box reads the first 3 KB of each file. A line it can't use is counted and the first one is logged, for example <code>2 lines not used; the first, line 18: channel: want 1-16</code>; the rest of the file still counts. A file with no <code>match</code> line isn't used.</p>
+<p>A <code>#</code> starts a note, except that a <code>#</code> followed by six hex digits is a colour. A line that starts with <code>#</code> is always a note. A wrong theme line keeps none of its colours.</p>
+<p>The choice between silent profiles is kept in SETTINGS.TXT on the card, so it survives a restart. In the box's log, <code>P</code> reads the card's profiles again after you edit one over USB, and <code>N</code> moves to the next silent profile.</p>
+</div></details>
+<details id="next"><summary>Firmware still to do <small>Felucca, ChoralRoot, X0X and more</small></summary><div class="in">
+<p>Felucca, ChoralRoot, Dinghy, X0X, CoralFlower, setBfree and fm1-dock have no profile yet. Skiff waits for a release with something to control over MIDI.</p>
+</div></details>
+</section>
+</main>
+</body>
+</html>
