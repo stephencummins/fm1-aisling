@@ -57,6 +57,7 @@ FX1_NAV = (STORE,
            ("controls", "controls", "fx1/controls/", "Every knob, button and key of the FM-1 running FX-1 and what it does, drawn"),
            ("manual", "manual", "fx1/manual/", "Setting it up with a computer, the effects, the screen, and going back"),
            SUPPORT,
+           GEAR,
            DIY,
            SEER,
            ("source", "source", "https://github.com/stephencummins/fx1-aisling", "FX-1's code, on GitHub"),
@@ -70,6 +71,7 @@ VOXBOX_NAV = (STORE,
               ("visualiser", "visualiser", "visualiser/", "The same landscape in a browser, painted from an FM-1's MIDI"),
               SUPPORT,
               GEAR,
+              DIY,
               ("source", "source", "https://github.com/stephencummins/aisling-viz-box", "The box's code, on GitHub"),
               STEPHEN8N)
 COMMON = (STORE,
@@ -84,13 +86,16 @@ COMMON = (STORE,
 NAVS = {None: COMMON, "fm1": NAV, "fx1": FX1_NAV, "smk37": SMK37_NAV, "voxbox": VOXBOX_NAV}
 # The store leads every nav that has it, on the bar itself: site.css draws it as a button (.sitebar-nav > a[href^=store]).
 # How the bar shows a nav: a page's key is a link on the bar itself; (label, keys) is a menu that opens under its label.
-# A nav's pages keep their order, so a group is a run of neighbours; a part with no entry here shows every page.
+# A nav's pages keep their order, so a group is a run of neighbours. Every part has the same shape: the store, the part's
+# own pages, then kit and more (the SMK-37 has no store or kit: the skins and the gear are the FM-1's).
 MORE = ("more", ("seer", "video", "source", "stephen8n"))
 KIT = ("kit", ("gear", "diy"))
 GROUPS = {None: ("store", "app", "support", KIT, MORE),
           "fm1": ("store", ("play", ("emu", "app", "editor")), "install", "packs", ("docs", ("manual", "controls", "cheat", "record", "strudel", "plugin", "support")),
                   "visualiser", KIT, MORE),
-          "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE)}
+          "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE),
+          "smk37": ("controls", "manual", MORE),
+          "voxbox": ("store", "tray", "visualiser", "support", KIT, MORE)}
 
 
 def grouped(product):
