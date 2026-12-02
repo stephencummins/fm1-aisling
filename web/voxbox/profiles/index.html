@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOXBOX · profiles</title>
-<meta name="description" content="Profiles teach the VOXBOX another firmware's controls: one short text file on its card, and the box gets four faders, a pad and its own colours for that firmware. Written so far for h1, SLOOP, JIANT FM and Zodiac.">
+<meta name="description" content="Profiles teach the VOXBOX another firmware's controls: one short text file on its card, and the box gets four faders, a pad and its own colours for that firmware. Written so far for h1, SLOOP, JIANT FM, Zodiac, Baud Girl and FMini-1.">
 <meta property="og:title" content="VOXBOX · profiles">
 <meta property="og:description" content="One text file on the card, and the VOXBOX plays another firmware: four faders, a pad, its colours.">
 <meta property="og:url" content="https://aisling.stephen8n.com/voxbox/profiles/">
@@ -39,6 +39,7 @@ figcaption { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--b
 .tiers h3 { margin: 0 0 3px; font: 600 19px/1.2 var(--brand-display); letter-spacing: .03em; text-transform: uppercase; }
 .tiers p { margin: 0; font-size: 13px; }
 .tiers .tried { display: inline-block; margin-top: 6px; padding: 1px 6px; font-size: 11px; letter-spacing: .04em; border: 1px solid var(--brand-green); color: var(--brand-green); }
+.tiers .tried.not { color: inherit; border-color: currentColor; opacity: .6; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .caveat { margin: 16px 0 0; padding: 10px 12px; border-left: 3px solid var(--brand-rust); background: var(--brand-strip); font-size: 12.5px; }
 .vids { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
@@ -89,7 +90,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <p class="lab"><a href="../">back to the VOXBOX</a></p>
 </div>
 <nav class="jump" aria-label="On this page">
-<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Four so far</a><a href="#write"><i>03</i>Write your own</a>
+<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Six so far</a><a href="#write"><i>03</i>Write your own</a>
 </nav>
 
 <section class="feat" id="what" aria-labelledby="whath">
@@ -114,7 +115,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="feat" id="tried" aria-labelledby="triedh">
 <div class="feat-head"><div class="num d" aria-hidden="true">02</div>
-<div><p class="kick">On the card now</p><h2 id="triedh">Four firmwares so far</h2></div></div>
+<div><p class="kick">On the card now</p><h2 id="triedh">Six firmwares so far</h2></div></div>
 <div class="fwgrid">
 <div>
 <ul class="tiers">
@@ -122,9 +123,11 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <li><div class="big">SLOOP</div><div><h3>SLOOP 2.8.5</h3><p>FILTER, RES, REVERB and DELAY, on whichever track is selected. SLOOP sends no knob values, so the faders move only when you drag them. The pad sweeps the filter across and the reverb up.</p><span class="tried">tried: SLOOP 2.8.5</span></div></li>
 <li><div class="big">JIANT</div><div><h3>JIANT FM V10.8.78</h3><p>The faders add to JIANT rather than copy it: CUTOFF, RES, DRIVE and SUSTAIN, the filter and drive after every engine, on track 2. The pad plays the engine's own first two values.</p><span class="tried">tried: JIANT V10.8.78</span></div></li>
 <li><div class="big">Zodiac</div><div><h3>Zodiac 1.0</h3><p>The twelve signs on the strip; a tap plays one. Zodiac has no knobs to send, so there are no faders. It proved the idea, but there isn't much to it.</p><span class="tried">tried: Zodiac 1.0.0</span></div></li>
+<li><div class="big">Baud Girl</div><div><h3>Baud Girl FM-1+VA 102</h3><p>CUTOFF, RES, ATTACK and RELEASE from her own CC list, and her first eight presets on the strip. She can send her knobs out (GLO &gt; MIDI &gt; Send CC, which starts Off), so these faders should follow. Written from her manual, as she isn't open source; on the board the box didn't connect to her over USB yet, cause not found.</p><span class="tried not">not tried yet</span></div></li>
+<li><div class="big">FMini-1</div><div><h3>FMini-1 2.6.0</h3><p>CUTOFF, EMPHASIS, CONTOUR and MOD MIX side by side, which its own screen keeps on separate pages, and five Minimoog switches: MOD OSC, MOD FLT, GLIDE, LFO SQR and HIGH PASS. It sends no knob values, so the faders don't follow.</p><span class="tried not">not tried yet</span></div></li>
 </ul>
-<p class="caveat"><b>Firmware that doesn't answer.</b> h1 and Zodiac tell the box their names. SLOOP and JIANT don't, so the box can't tell them apart. With both on the card, tap the firmware's name at the top of its page to switch to the other; the box remembers which.</p>
-<p class="small" style="margin-top:12px">SLOOP and JIANT FM are open source under the GPL, so their profiles were written from their code: only which messages they take, nothing copied. The colours are chosen for the box, not taken from the firmware.</p>
+<p class="caveat"><b>Firmware that doesn't answer.</b> h1 and Zodiac tell the box their names. SLOOP, JIANT, Baud Girl and FMini-1 don't, so the box can't tell them apart. Tap the firmware's name at the top of its page to step through them; the box remembers which.</p>
+<p class="small" style="margin-top:12px">SLOOP, JIANT FM and FMini-1 are open source under the GPL, so their profiles were written from their code: only which messages they take, nothing copied. The colours are chosen for the box, not taken from the firmware.</p>
 </div>
 <figure><img src="../img/profiles/sloop.webp" width="1200" height="900" loading="lazy" alt="The VOXBOX showing four faders named FILTER, RES, REVERB and DELAY beside the FM-1, which is running SLOOP's track page"><figcaption>SLOOP: the faders set the selected track's filter, resonance, reverb and delay.</figcaption></figure>
 </div>
@@ -154,7 +157,7 @@ theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
 <li>Save it in a folder called <code>PROFILES</code> on the box's card, with any name ending <code>.TXT</code>.</li>
 <li>Plug in the FM-1 running that firmware. The box's log says which profile it picked, and the first line it couldn't use, if any.</li>
 </ol>
-<p class="vids"><a class="btn go big" href="files/TEMPLATE.TXT" download>The template</a><a class="btn big" href="files/H1.TXT" download>h1</a><a class="btn big" href="files/SLOOP.TXT" download>SLOOP</a><a class="btn big" href="files/JIANT.TXT" download>JIANT</a><a class="btn big" href="files/ZODIAC.TXT" download>Zodiac</a></p>
+<p class="vids"><a class="btn go big" href="files/TEMPLATE.TXT" download>The template</a><a class="btn big" href="files/H1.TXT" download>h1</a><a class="btn big" href="files/SLOOP.TXT" download>SLOOP</a><a class="btn big" href="files/JIANT.TXT" download>JIANT</a><a class="btn big" href="files/ZODIAC.TXT" download>Zodiac</a><a class="btn big" href="files/BAUDGIRL.TXT" download>Baud Girl</a><a class="btn big" href="files/FMINI.TXT" download>FMini-1</a></p>
 </div>
 <div>
 <h3 class="sub">The lines</h3>
@@ -184,8 +187,8 @@ theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E</pre>
 <p>A <code>#</code> starts a note, except that a <code>#</code> followed by six hex digits is a colour. A line that starts with <code>#</code> is always a note. A wrong theme line keeps none of its colours.</p>
 <p>The choice between silent profiles is kept in SETTINGS.TXT on the card, so it survives a restart. In the box's log, <code>P</code> reads the card's profiles again after you edit one over USB, and <code>N</code> moves to the next silent profile.</p>
 </div></details>
-<details id="next"><summary>Firmware still to do <small>Baud Girl, Skiff, Felucca</small></summary><div class="in">
-<p>Skiff and Felucca are GPL like SLOOP and JIANT, so their profiles can be read from their code. Baud Girl isn't open source, so hers would have to come from her manual.</p>
+<details id="next"><summary>Firmware still to do <small>Felucca, ChoralRoot, X0X and more</small></summary><div class="in">
+<p>Felucca, ChoralRoot, Dinghy, X0X, CoralFlower, setBfree and fm1-dock have no profile yet. Skiff waits for a release with something to control over MIDI.</p>
 </div></details>
 </section>
 </main>
