@@ -57,6 +57,7 @@ FX1_NAV = (STORE,
            ("controls", "controls", "fx1/controls/", "Every knob, button and key of the FM-1 running FX-1 and what it does, drawn"),
            ("manual", "manual", "fx1/manual/", "Setting it up with a computer, the effects, the screen, and going back"),
            SUPPORT,
+           GEAR,
            DIY,
            SEER,
            ("source", "source", "https://github.com/stephencummins/fx1-aisling", "FX-1's code, on GitHub"),
@@ -70,6 +71,7 @@ VOXBOX_NAV = (STORE,
               ("visualiser", "visualiser", "visualiser/", "The same landscape in a browser, painted from an FM-1's MIDI"),
               SUPPORT,
               GEAR,
+              DIY,
               ("source", "source", "https://github.com/stephencummins/aisling-viz-box", "The box's code, on GitHub"),
               STEPHEN8N)
 COMMON = (STORE,
@@ -84,13 +86,16 @@ COMMON = (STORE,
 NAVS = {None: COMMON, "fm1": NAV, "fx1": FX1_NAV, "smk37": SMK37_NAV, "voxbox": VOXBOX_NAV}
 # The store leads every nav that has it, on the bar itself: site.css draws it as a button (.sitebar-nav > a[href^=store]).
 # How the bar shows a nav: a page's key is a link on the bar itself; (label, keys) is a menu that opens under its label.
-# A nav's pages keep their order, so a group is a run of neighbours; a part with no entry here shows every page.
+# A nav's pages keep their order, so a group is a run of neighbours. Every part has the same shape: the store, the part's
+# own pages, then kit and more (the SMK-37 has no store or kit: the skins and the gear are the FM-1's).
 MORE = ("more", ("seer", "video", "source", "stephen8n"))
 KIT = ("kit", ("gear", "diy"))
 GROUPS = {None: ("store", "app", "support", KIT, MORE),
           "fm1": ("store", ("play", ("emu", "app", "editor")), "install", "packs", ("docs", ("manual", "controls", "cheat", "record", "strudel", "plugin", "support")),
                   "visualiser", KIT, MORE),
-          "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE)}
+          "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE),
+          "smk37": ("controls", "manual", MORE),
+          "voxbox": ("store", "tray", "visualiser", "support", KIT, MORE)}
 
 
 def grouped(product):
@@ -112,16 +117,27 @@ def grouped(product):
 
 
 def nav_html(product, current, link):
-    """The part's nav, inside its <nav>. `link(page, now)` writes one <a>. The menu holding the page you're on is marked."""
+    """The part's nav, inside its <nav>. `link(page, now, said)` writes one <a>: on the bar itself `said` is False and
+    what the page is goes in its title; in a menu it is True and the <a> says it under the label, in a <small>. A menu
+    of more than four opens in two columns (.wide). The menu holding the page you're on is marked."""
     out = []
     for g in grouped(product):
         if isinstance(g[1], list):
-            here = ' class="sitebar-group has-now"' if any(n[0] == current for n in g[1]) else ' class="sitebar-group"'
-            out.append(f'<details{here} name="sitebar"><summary>{g[0]}</summary><div class="sitebar-menu">'
-                       + "".join(link(n, n[0] == current) for n in g[1]) + '</div></details>')
+            cls = "sitebar-group" + (" has-now" if any(n[0] == current for n in g[1]) else "")
+            wide = " wide" if len(g[1]) > 4 else ""
+            out.append(f'<details class="{cls}" name="sitebar"><summary>{g[0]}</summary><div class="sitebar-menu{wide}">'
+                       + "".join(link(n, n[0] == current, True) for n in g[1]) + '</div></details>')
         else:
-            out.append(link(g, g[0] == current))
+            out.append(link(g, g[0] == current, False))
     return "".join(out)
+
+
+def nav_link(n, now, said, h, extra=""):
+    """One <a> of the nav (see nav_html), to `h`; `extra` goes in its tag (the visualiser's target)."""
+    cur = ' aria-current="page"' if now else ""
+    if said:
+        return f'<a{extra} href="{h}"{cur}>{n[1]}<small>{n[3]}</small></a>'
+    return f'<a{extra} href="{h}" title="{n[3]}"{cur}>{n[1]}</a>'
 
 
 def away(key, url):
@@ -168,8 +184,7 @@ def bar(root, current=None, product="fm1"):
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
         kit.append(f'<a href="{href(root, h)}" title="{what}"{now}>{label}</a>')
-    links = nav_html(product, current, lambda n, now: f'<a href="{href(root, n[2])}" title="{n[3]}"'
-                     + (' aria-current="page"' if now else "") + f'>{n[1]}</a>')
+    links = nav_html(product, current, lambda n, now, said: nav_link(n, now, said, href(root, n[2])))
     home = root or "./"
     now = ' aria-current="page"' if product is None else ""
     # the wall's seed: the FM-1's pages keep theirs from before there were parts
