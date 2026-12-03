@@ -50,6 +50,16 @@ a.btn.big { min-height: 48px; padding: 10px 20px; font: 600 19px/1 var(--brand-d
 pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--brand-rule); background: var(--brand-strip); font: 400 12.5px/1.6 var(--brand-mono); }
 .checks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--brand-rule); border: 1px solid var(--brand-rule); }
 .checks li { padding: 10px 12px 11px; background: var(--brand-ground); font-size: 12.5px; }
+.map { margin: 0 0 18px; border: 1px solid var(--brand-rule); }
+.map h3 { margin: 0; padding: 9px 12px 8px; background: var(--brand-strip); border-bottom: 1px solid var(--brand-rule); font: 600 15px/1.2 var(--brand-display); letter-spacing: .06em; text-transform: uppercase; }
+.map h3 small { font: 400 12px/1.3 var(--brand-mono); letter-spacing: .02em; text-transform: none; color: var(--brand-muted); margin-left: 8px; }
+.map .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.25fr); border-top: 1px solid var(--brand-rule); }
+.map .row.hd { border-top: 0; font: 400 11.5px/1.3 var(--brand-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--brand-muted); }
+.map .row > div { padding: 9px 12px 10px; font-size: 13px; }
+.map .row > div + div { border-left: 1px solid var(--brand-rule); }
+.map .row > div:first-child b { font: 600 16px/1.2 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.map code { font: 400 12px/1.5 var(--brand-mono); }
+@media (max-width: 47.99rem) { .map .row { grid-template-columns: minmax(0, 1fr); } .map .row > div + div { border-left: 0; padding-top: 0; } .map .row.hd { display: none; } }
 .checks li b { display: block; margin: 0 0 3px; font: 600 16px/1.2 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; color: var(--brand-ink); }
 .checks li code { font-size: 12px; }
 ol.plain { margin: 0 0 12px; padding-left: 1.4em; font-size: 13px; }
@@ -90,7 +100,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <p class="lab"><a href="../">back to the VOXBOX</a></p>
 </div>
 <nav class="jump" aria-label="On this page">
-<a href="#what"><i>01</i>What a profile does</a><a href="#tried"><i>02</i>Thirteen so far</a><a href="#write"><i>03</i>Write your own</a>
+<a href="#what"><i>01</i>What a profile does</a><a href="#map"><i>02</i>How it maps</a><a href="#tried"><i>03</i>Thirteen examples</a><a href="#write"><i>04</i>Write your own</a>
 </nav>
 
 <section class="feat" id="what" aria-labelledby="whath">
@@ -107,17 +117,44 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <li><div class="big">Switches</div><div><h3>Effects and pieces</h3><p>Up to ten on/off switches under the faders, and eight cells along the strip that pick its pieces or patterns.</p></div></li>
 <li><div class="big">Colours</div><div><h3>Its own look</h3><p>A profile can paint the page in four colours of its own, and say which channel paints which layer of the landscape.</p></div></li>
 </ul>
-<p class="caveat"><b>A test build, not released.</b> Profiles are in VOXBOX test 29, and the faders in test 30. Both run on the box and were tried with the firmware below on 2 December 2026. They are not in the voxbox-28 download yet.</p>
+<div id="get" class="caveat"><p style="margin:0 0 8px"><b>New in VOXBOX build 30, released 3 December 2026.</b> Load it as you would any build, then unzip the profiles onto the top of the card.</p>
+<p class="vids" style="margin:0 0 8px"><a class="btn go" href="../voxbox-30-hdmi.uf2" download>voxbox-30-hdmi.uf2</a><a class="btn" href="../voxbox-30.uf2" download>voxbox-30.uf2</a><a class="btn" href="files/voxbox-30-profiles.zip" download>the 13 profiles + template</a></p>
+<p style="margin:0">The HDMI file is the one on the box and the one tried with these firmwares; it runs the chip past its rated speed, at your own risk. The standard file is the same code at 144 MHz, checked on the Mac but not yet run on a board; if it doesn't start, go back to <a href="../voxbox-28.uf2" download>build 28</a>. Both are on <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-30">GitHub</a> with their source.</p></div>
 </div>
 <figure><img src="../img/profiles/jiant.webp" width="900" height="1200" loading="lazy" alt="The VOXBOX in its Lego tray behind the FM-1, showing four tall faders; the FM-1 is running JIANT FM with its ANALOG CELLO engine on screen"><figcaption>JIANT FM on the FM-1, and the box with JIANT's profile: CUTOFF, RES, DRIVE and SUSTAIN, drawn in the profile's green.</figcaption></figure>
 </div>
 </section>
 
-<section class="feat" id="tried" aria-labelledby="triedh">
+<section class="feat" id="map" aria-labelledby="maph">
 <div class="feat-head"><div class="num d" aria-hidden="true">02</div>
-<div><p class="kick">On the card now</p><h2 id="triedh">Thirteen firmwares so far</h2></div></div>
+<div><p class="kick">From the file to the box</p><h2 id="maph">How a profile maps MIDI to the VOXBOX</h2></div></div>
+<p class="stand">The box is plugged into the FM-1's USB socket and talks to it in MIDI, the same messages a keyboard or a DAW would send. <em>Each line of a profile ties one control on the box to one MIDI message.</em></p>
+<p>The firmware never knows a VOXBOX is there: it just gets the CCs and program changes its own MIDI chart says it takes. All of them go out on the profile's <code>channel</code>.</p>
+<div class="map">
+<h3>The box to the FM-1 <small>what you touch, and what goes down the cable</small></h3>
+<div class="row hd"><div>On the box</div><div>The line in the file</div><div>What it sends</div></div>
+<div class="row"><div><b>A fader</b> (four)</div><div><code>knob 1 = CUTOFF, cc 74</code></div><div>CC 74 as you drag, 0 at the bottom to 127 at the top. The name is the fader's label.</div></div>
+<div class="row"><div><b>The pad</b> (the landscape)</div><div><code>pad across = CUTOFF, cc 74</code><br><code>pad up = RES, cc 71</code></div><div>Two CCs at once, 0-127 each: one from left to right, one from bottom to top. If a pad CC is also a fader's, that fader moves with it.</div></div>
+<div class="row"><div><b>A switch</b> (up to ten)</div><div><code>effect 1 = HOLD, cc 64, on 127, off 0</code></div><div>CC 64 at 127 on the first tap, at 0 on the second. ALL OFF sends every switch's off.</div></div>
+<div class="row"><div><b>A cell on the strip</b> (eight)</div><div><code>piece 1 = SONG A, pc 0</code><br><code>piece 8 = STOP, cc 123 0</code></div><div>A program change, here 0; or a CC with a fixed value.</div></div>
+</div>
+<div class="map">
+<h3>The FM-1 to the box <small>what the firmware sends, and what the box does with it</small></h3>
+<div class="row hd"><div>From the firmware</div><div>The line in the file</div><div>What the box does</div></div>
+<div class="row"><div><b>Notes</b></div><div><code>layer 1 = drone</code><br><code>layer 10 = sequence</code></div><div>Channel 1's notes paint the bog, channel 10's the fields; the sky and hills are <code>lead</code> and <code>sequence2</code>. A channel not named paints by pitch.</div></div>
+<div class="row"><div><b>A knob turned</b> on the FM-1</div><div><code>knob 1 = CUTOFF, cc 74, follow</code></div><div>CC 74 coming back moves fader 1 to match. Only if the firmware sends its knobs out; many don't.</div></div>
+<div class="row"><div><b>Its screen reader</b></div><div><code>names from reader = HOME</code></div><div>"HOME. A. B. C. D" renames the faders A to D, and "A 42" sets fader 1's number as the firmware shows it.</div></div>
+<div class="row"><div><b>Its name</b></div><div><code>match = h1</code> or <code>match = silent</code></div><div>When the FM-1 is plugged in the box says hello; a firmware that answers with a name starting "h1" gets this profile. For one that doesn't answer, tap its name on the box to step through the silent profiles.</div></div>
+</div>
+<p class="small">The other lines change only the box: <code>name</code> is what it calls the firmware, <code>show 100</code> shows a fader as 0-100 rather than 0-127, <code>start</code> is where a fader starts, and <code>theme</code> is the page's four colours. With no profile for a firmware, the box still paints its notes by pitch, but has no controls of its own for it.</p>
+</section>
+
+<section class="feat" id="tried" aria-labelledby="triedh">
+<div class="feat-head"><div class="num d" aria-hidden="true">03</div>
+<div><p class="kick">Examples</p><h2 id="triedh">Thirteen firmwares so far</h2></div></div>
 <div class="fwgrid">
 <div>
+<p class="stand">These are <em>examples, not a list of what works</em>. The box knows nothing about any of these firmwares; everything it does with them comes from their files. A firmware that isn't here needs only a file of its own.</p>
 <ul class="tiers">
 <li><div class="big">h1</div><div><h3>Handy-1</h3><p>The best fit. h1 sends its four knobs out and takes them back, so the faders follow the knobs both ways and show h1's own 0-100. Each instrument names its knobs, and the faders take the names from h1's screen reader: Ink's are FOLD, HEAT, LEAN and SUB.</p><span class="tried">tried: h1 0.4.0</span></div></li>
 <li><div class="big">SLOOP</div><div><h3>SLOOP 2.8.5</h3><p>FILTER, RES, REVERB and DELAY, on whichever track is selected. SLOOP sends no knob values, so the faders move only when you drag them. The pad sweeps the filter across and the reverb up.</p><span class="tried">tried: SLOOP 2.8.5</span></div></li>
@@ -141,7 +178,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 </section>
 
 <section class="feat" id="write" aria-labelledby="writeh">
-<div class="feat-head"><div class="num d" aria-hidden="true">03</div>
+<div class="feat-head"><div class="num d" aria-hidden="true">04</div>
 <div><p class="kick">For any firmware</p><h2 id="writeh">Write your own</h2></div></div>
 <p class="stand">If a firmware has a MIDI chart, it can have a profile. <em>You need a text editor</em>, not a compiler.</p>
 <div class="made">
