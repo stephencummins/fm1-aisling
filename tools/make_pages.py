@@ -742,7 +742,7 @@ PART_CARDS = (
      "faders the mix.",
      (("download", SMK37_REPO + "/releases/tag/v__SMK37__", True), ("controls", "smk37/controls/", False),
       ("manual", "smk37/manual/", False))),
-    ("voxbox", "build 28 · a kit you put together", True,
+    ("voxbox", "build 30 · a kit you put together", True,
      "A touch screen beside the FM-1: the landscape it paints, its own screen bigger, its knobs and effects under your "
      "finger, firmware put on from a card, and what it plays recorded to the card.",
      (("see it", "voxbox/", True), ("get one", "voxbox/#get", False), ("lego tray", "voxbox/tray/", False))),
