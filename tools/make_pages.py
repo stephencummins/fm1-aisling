@@ -574,6 +574,19 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 </div>
 </section>
 
+<section class="mg-feat band" id="profiles" aria-labelledby="profilesh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
+<div><p class="mg-kick">New · VOXBOX build 30 · December 2026</p><h2 id="profilesh">Any firmware, from one text file</h2></div></div>
+<p class="mg-stand">The VOXBOX can now play <em>any FM-1 firmware</em>, not only AISLING. Everything it needs to know about a firmware is in a short text file on its card, a profile, and anyone can write one.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>The file does the work.</b> Nothing about any firmware is built into the box. A profile is a list of MIDI messages: which channel the firmware listens on, and which CC or program change each control on the box should send.</li>
+<li><b>How it maps.</b> Drag one of four faders and it sends that fader's CC, 0 to 127. Drag across the landscape and it sends two CCs at once, one across, one up. A switch sends a CC on or off; a cell on the strip of eight sends a program change. Back the other way, a note on a channel paints the layer the profile gives it, and a CC from the firmware moves its fader when the line says <code>follow</code>.</li>
+<li><b>Thirteen examples.</b> h1, SLOOP, JIANT FM, Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, the B3 Organ, fm1-dock and Zodiac, each written from its own MIDI chart. h1 and SLOOP have been played from the box; the rest are untried. They're a starting point, not a list of what's allowed: if a firmware has a MIDI chart, it can have a profile.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="voxbox/profiles/">How profiles work</a> <a class="btn" href="voxbox/profiles/#write">Write your own</a></p>
+<p class="mg-small">Profiles need VOXBOX build 30, on its <a href="voxbox/profiles/#get">profiles page</a> and on <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-30">GitHub</a>. You need a text editor, not a compiler.</p>
+</section>
+
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Rec</div>
 <div><p class="mg-kick">New · November 2026 · works with AISLING as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
