@@ -635,6 +635,18 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-small">Tried in the VIBE FM VST and in the browser Playground, not yet on a VIBE. AISLING's own eight pieces sound as they did in 1.3.</p>
 </section>
 
+<section class="mg-feat band" id="lofm" aria-labelledby="lofmh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">LoFM</div>
+<div><p class="mg-kick">Also new · LoFM-1 0.1.0 · December 2026</p><h2 id="lofmh">Put the needle down</h2></div></div>
+<p class="mg-stand">LoFM-1 is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi tool</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. The tunes come in sound packs, eight records at a time, each with its own moving picture.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>SNOW GNOMES</b>, the first pack: eight records for winter, from In the Bleak Midwinter to O Holy Night, with the gnomes out in the snow. More packs will follow.</li>
+<li><b>Cut it up.</b> The top row of keys plays sixteen slices of the record; the row above does tape stops, half speed, backwards, stutters and more.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="https://lofm.stephen8n.com/">See LoFM-1</a> <a class="btn" href="https://lofm.stephen8n.com/emu/">Play it in the browser</a></p>
+<p class="mg-small">An FM-1 holds one firmware at a time. LoFM-1's install page puts it on, and this site's puts AISLING back; either can put M-VAVE's own back.</p>
+</section>
+
 <section class="mg-feat band" id="zodiac" aria-labelledby="zodiach">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Zodiac</div>
 <div><p class="mg-kick">Also new · Zodiac 1.0 · November 2026</p><h2 id="zodiach">Switch it on and it plays</h2></div></div>

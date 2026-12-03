@@ -31,6 +31,7 @@ STRUDEL = ("strudel", "strudel", "strudel/", "Play AISLING from Strudel in VS Co
 PLUGIN = ("plugin", "plug-in", "plugin/", "The patch bench: AISLING's engine as a VST3 and Audio Unit, for making a pack piece's own sounds by ear in a DAW")
 STEPHEN8N = ("stephen8n", "stephen8n", "https://www.stephen8n.com", "Stephen Cummins's other things")
 GEAR = ("gear", "gear", "https://gear.stephen8n.com/", "What plugs into an FM-1 running AISLING, and how: keyboards, cables, power, cases")
+LOFM = ("lofm", "lofm-1", "https://lofm.stephen8n.com/", "LoFM-1: another FM-1 firmware, a lofi tool: worn records to wear down and cut up, in sound packs")
 VIDEO = ("video", "video", "https://youtu.be/3aUARUvwT_Y", "A short film of AISLING and its visualiser, on YouTube")
 NAV = (STORE,
        ("emu", "emulator", "emu/", "AISLING in the browser: the same code the FM-1 runs"),
@@ -49,6 +50,7 @@ NAV = (STORE,
        GEAR,
        DIY,
        SEER,
+       LOFM,
        VIDEO,
        ("source", "source", REPO, "The code, on GitHub"),
        STEPHEN8N)
@@ -60,10 +62,12 @@ FX1_NAV = (STORE,
            GEAR,
            DIY,
            SEER,
+           LOFM,
            ("source", "source", "https://github.com/stephencummins/fx1-aisling", "FX-1's code, on GitHub"),
            STEPHEN8N)
 SMK37_NAV = [["controls", "controls", "smk37/controls/", "Every key, pad, knob, fader and button of the Elite and what it does"],
              ["manual", "manual", "smk37/manual/", "How the port works: the flash, the pins, building, testing, and what's still open"],
+             LOFM,
              ["source", "source", "https://github.com/stephencummins/smk37-aisling", "The SMK-37 Elite's code, on GitHub"],
              STEPHEN8N]
 VOXBOX_NAV = (STORE,
@@ -73,6 +77,7 @@ VOXBOX_NAV = (STORE,
               SUPPORT,
               GEAR,
               DIY,
+              LOFM,
               ("source", "source", "https://github.com/stephencummins/aisling-viz-box", "The box's code, on GitHub"),
               STEPHEN8N)
 COMMON = (STORE,
@@ -81,6 +86,7 @@ COMMON = (STORE,
           GEAR,
           DIY,
           SEER,
+          LOFM,
           VIDEO,
           ("source", "source", REPO, "The code, on GitHub"),
           STEPHEN8N)
@@ -89,7 +95,7 @@ NAVS = {None: COMMON, "fm1": NAV, "fx1": FX1_NAV, "smk37": SMK37_NAV, "voxbox": 
 # How the bar shows a nav: a page's key is a link on the bar itself; (label, keys) is a menu that opens under its label.
 # A nav's pages keep their order, so a group is a run of neighbours. Every part has the same shape: the store, the part's
 # own pages, then kit and more (the SMK-37 has no store or kit: the skins and the gear are the FM-1's).
-MORE = ("more", ("seer", "video", "source", "stephen8n"))
+MORE = ("more", ("seer", "lofm", "video", "source", "stephen8n"))
 KIT = ("kit", ("gear", "diy"))
 GROUPS = {None: ("store", "app", "support", KIT, MORE),
           "fm1": ("store", ("play", ("emu", "app", "editor")), "install", "packs", ("docs", ("manual", "controls", "cheat", "record", "strudel", "plugin", "support")),
