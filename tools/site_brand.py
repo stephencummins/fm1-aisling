@@ -31,7 +31,7 @@ STRUDEL = ("strudel", "strudel", "strudel/", "Play AISLING from Strudel in VS Co
 PLUGIN = ("plugin", "plug-in", "plugin/", "The patch bench: AISLING's engine as a VST3 and Audio Unit, for making a pack piece's own sounds by ear in a DAW")
 STEPHEN8N = ("stephen8n", "stephen8n", "https://www.stephen8n.com", "Stephen Cummins's other things")
 GEAR = ("gear", "gear", "https://gear.stephen8n.com/", "What plugs into an FM-1 running AISLING, and how: keyboards, cables, power, cases")
-LOFM = ("lofm", "lofm-1", "https://lofm.stephen8n.com/", "LoFM-1: another FM-1 firmware, a lofi tool: worn records to wear down and cut up, in sound packs")
+LOFM = ("lofm", "lo-fm", "https://lofm.stephen8n.com/", "Lo-FM: another FM-1 firmware, a lofi record player: worn records to wear down and cut up, from its record store")
 VIDEO = ("video", "video", "https://youtu.be/3aUARUvwT_Y", "A short film of AISLING and its visualiser, on YouTube")
 NAV = (STORE,
        ("emu", "emulator", "emu/", "AISLING in the browser: the same code the FM-1 runs"),
