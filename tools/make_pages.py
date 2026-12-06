@@ -61,7 +61,7 @@ SRC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SRC / "web"))
 sys.path.insert(0, str(SRC / "tools"))
 import site_brand  # noqa: E402
-from site_brand import NAV, PRODUCTS, SITE, stamp  # noqa: E402
+from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, stamp  # noqa: E402
 from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the package format)
 
 REPO = "https://github.com/stephencummins/fm1-aisling"
@@ -1374,7 +1374,7 @@ def check_visualiser_bar():
     switch (PRODUCTS) and the FM-1's NAV say (a new page in NAV, say): it would be published with one page missing.
     (Before site_brand.away: its copy points at the parts' places here, and main moves the SMK-37's if it must.)"""
     page = (SRC / "web" / "visualiser" / "index.html").read_text(encoding="utf-8")
-    for cls, items in (("sitebar-kit", PRODUCTS), ("sitebar-nav", NAV)):
+    for cls, items in (("sitebar-kit", PRODUCTS + SIBLINGS), ("sitebar-nav", NAV)):
         nav = re.search(rf'<nav class="{cls}".*?</nav>', page, re.S)
         found = re.findall(r'href="([^"]+)"[^>]*>([^<]+)(?:<small>[^<]*</small>)?</a>', nav.group(0)) if nav else []
         want = [(href if href.startswith("https:") else SITE + href, label) for _, label, href, _ in items]

@@ -47,6 +47,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .sitebar-kit a:hover { background: var(--brand-strip); color: var(--brand-green); }
 .sitebar-kit a[aria-current] { background: var(--brand-green); color: var(--brand-ground); }
 .sitebar-kit a:focus-visible { outline-offset: -4px; }
+/* six in the switch: on a telephone they are set closer, so the row still fits */
+@media (max-width: 480px) { .sitebar-kit { font-size: .82rem; letter-spacing: .03em; } .sitebar-kit a { padding: 7px 6px 6px; } }
 .sitebar-kit a[aria-current]:focus-visible { outline-color: var(--brand-ground); }
 .sitebar-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; font: 400 .8rem/1 var(--brand-mono); }
 .sitebar-nav a { display: inline-block; padding: 8px 0; text-decoration: underline; text-decoration-thickness: 1px;
