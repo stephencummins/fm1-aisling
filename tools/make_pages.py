@@ -142,7 +142,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 </div>
 <div class="mg-shots">
   <img src="img/screen-launch.png" width="240" height="240" alt="The launch screen: a green triskele, AISLING, by CU_STE, www.stephen8n.com">
-  <img src="img/screen-main.png" width="240" height="240" alt="The main screen: the chord's name among orbiting dots, the five layers' meters, the two harps' lanes">
+  <img src="img/screen-main.png" width="240" height="240" alt="The main screen: a harp whose five strings are the layers' meters, and the chord's name among orbiting dots">
   <img src="img/screen-perform.png" width="240" height="240" alt="PERFORM at rest: a map of the 27 effects, a green triskele, and Filter, Wet, Energy and Chorus on the knobs">
 </div>
 </div>
@@ -526,9 +526,40 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
+<section class="mg-feat band" id="v182" aria-labelledby="v182h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.8.2</div>
+<div><p class="mg-kick">What's new · AISLING 1.8.2 · December 2026</p><h2 id="v182h">The screen is a harp</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The main screen, <em>drawn again</em> around a harp. Its five strings are the layers' meters, and it plays as the music does.</p>
+<ul>
+<li><b>Strings for meters.</b> Atmosphere, Sequence, Sequence 2, Drone and Lead, each lit from the soundboard up, its filter a tick across it.</li>
+<li><b>The sequences on the harp.</b> The Sequence's steps are beads along the neck; Sequence 2's are studs down the pillar.</li>
+<li><b>Notes as it plays.</b> A string that has just sounded trembles and lets go a small note in its colour.</li>
+<li><b>Torcs, ogham and a triskele.</b> The knobs are twisted rings, the phrase's bars are ogham strokes, and a green triskele goes before every page's name.</li>
+<li><b>Purple, and a more Celtic quilt.</b> Sequence 2 is purple now; the quilt has knots and ringed crosses among its patchwork.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="emu/">Try it in the browser</a></p>
+<p class="mg-small">Only the look changed: the sound, the pieces and what is saved are 1.8's. There is no FM-1 1.8.1; that number is the SMK-37 Elite's.</p>
+</div>
+<figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
+<img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: a harp with five coloured strings, their names beside it, and the chord DM7 among orbiting dots" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-launch.png" width="240" height="240" loading="lazy" alt="The launch screen: the harp over AISLING, by CU_STE, and a small green triskele" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-seqsound.png" width="240" height="240" loading="lazy" alt="A sound page: the harp, the chord in orange, and DARKER -0.6 OCT under it" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-quilt.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, patchwork with knots and ringed crosses among it" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">The main screen, the launch screen, a sound page and the quilt, from the emulator.</figcaption>
+</figure>
+</div>
+<figure class="shot" style="margin:1rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<img src="img/fm1-harp-photo.webp" width="1280" height="785" loading="lazy" alt="An FM-1 in a pink case running AISLING 1.8.2: the harp on its screen beside the chord Dadd9, the four knobs' values under it" style="width:100%;height:auto;border-radius:8px">
+<img src="img/fm1-quilt-photo.webp" width="1280" height="783" loading="lazy" alt="The same FM-1 at rest, its screen filled by the quilt's blocks" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">On an FM-1: the harp while it plays, and the quilt when it is left alone. A camera turns the screen's colours bluer than they are.</figcaption>
+</figure>
+</section>
+
 <section class="mg-feat band" id="v18" aria-labelledby="v18h">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">1.8</div>
-<div><p class="mg-kick">What's new · AISLING 1.8 · December 2026</p><h2 id="v18h">New screens, and Still Air</h2></div></div>
+<div><p class="mg-kick">Also new · AISLING 1.8 · December 2026</p><h2 id="v18h">New screens, and Still Air</h2></div></div>
 <div class="mg-split">
 <div>
 <p class="mg-stand">The FM-1's screen, <em>redrawn</em> in green, white and orange with dark blue. And a second sound pack: eight ambient pieces to sit beside AISLING's own.</p>
@@ -538,15 +569,15 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A quilt.</b> Leave the Aisling page alone and it becomes a patchwork quilt, its own for each piece, a block pieced again every few seconds. Touch anything and it's back.</li>
 <li><b>Still Air.</b> Choir and wind, a waterphone under the ice, harp in the rain, a harbour at night. Needs 1.6 or later; <a href="packs/make/">make your own pack</a> too.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8</a> <a class="btn" href="packs/">Hear Still Air</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="packs/">Hear Still Air</a></p>
 <p class="mg-small">The sound, AISLING's own eight pieces and what is saved are 1.7's. Played on one FM-1 as it was built.</p>
 </div>
 <figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
-<img src="img/screen-quilt.png" width="240" height="240" loading="lazy" alt="The quilt: an eight by eight patchwork of green, orange, cream and blue blocks" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-grid.png" width="240" height="240" loading="lazy" alt="The effects grid: four rows of four effects, a colour a row" style="width:100%;height:auto;border-radius:8px">
 <img src="img/screen-key.png" width="240" height="240" loading="lazy" alt="The Key page: two octaves of a keyboard with the scale's notes lit" style="width:100%;height:auto;border-radius:8px">
 <img src="img/screen-sequence.png" width="240" height="240" loading="lazy" alt="The Sequence page: each step a bar as high as its note" style="width:100%;height:auto;border-radius:8px">
-<img src="img/screen-repeats.png" width="240" height="240" loading="lazy" alt="The Repeats page: step bars with their repeats outlined in green and blue" style="width:100%;height:auto;border-radius:8px">
-<figcaption class="mg-small" style="grid-column:1/-1">The quilt, the Key page, a Sequence and its Repeats, from the emulator.</figcaption>
+<img src="img/screen-repeats.png" width="240" height="240" loading="lazy" alt="The Repeats page: step bars with their repeats outlined in green and purple" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">The effects grid, the Key page, a Sequence and its Repeats, from the emulator.</figcaption>
 </figure>
 </div>
 </section>
@@ -562,7 +593,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
 <li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="manual/#run4">How it works</a></p>
 <p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its lights are untried. Not in the browser emulator or the plugin.</p>
 </div>
 <figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
@@ -612,7 +643,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
 <li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
 <p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
 </section>
 
@@ -705,7 +736,7 @@ __PARTS__
 </div>
 <div class="mg-shots">
   <img src="img/screen-launch.png" width="240" height="240" loading="lazy" alt="The launch screen: a green triskele, AISLING, by CU_STE, www.stephen8n.com">
-  <img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: the chord's name among orbiting dots, the five layers' meters, the two harps' lanes">
+  <img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: a harp whose five strings are the layers' meters, and the chord's name among orbiting dots">
   <img src="img/screen-perform.png" width="240" height="240" loading="lazy" alt="PERFORM at rest: a map of the 27 effects, a green triskele, and Filter, Wet, Energy and Chorus on the knobs">
 </div>
 </div>

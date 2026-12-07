@@ -36,9 +36,9 @@ remembers and answers) and changes what it plays:
 - **eight pieces** named for places in the west and for a harper;
 - three of the black keys' effects named in Irish: **Ceo** (KYOH, fog), **Macalla** (MOCK-al-a, an echo) and
   **Fras** (FRASS, a burst of rain);
-- a green triskele on the launch screen and the main page.
+- a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.8** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.8.2** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,19 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.8.2
+
+The screen drawn again around a harp. Only the look changed: the sound, the pieces and what is saved are 1.8's. (There is no FM-1 1.8.1: that number is the SMK-37 Elite's, for its pads' lights, so 1.8.2 is the same look on both.)
+
+- **A harp on the main screen.** Its five strings are the layers' meters (from the pillar: Atmosphere, Sequence, Sequence 2, Drone, Lead), each lit from the soundboard up, with its filter's tick across it and its name beside the soundbox. The Sequence's steps are beads along the neck and Sequence 2's are studs down the pillar (they were two lanes under the chord). The chord, its orbits and its ring are to the right, with ECHO under them.
+- **Notes as it plays.** A string that has just sounded trembles and lets go a small note in its colour.
+- **Knobs as torcs.** Each of the four knobs is a twisted ring with a ball at each end. The large dial is one too.
+- **Ogham bars.** The phrase's eight bars are strokes on a stem, bars 4 and 8 across it.
+- **A triskele before every page's name**, not only the Aisling page's.
+- **Purple for Sequence 2** (it was blue): its string, steps, bars and orbit, the echo's bar, and the grid's filter row.
+- **A more Celtic quilt.** Two new blocks, a knot's crossing and a ringed cross, among the patchwork, with purple among the fabrics.
+- **The launch screen** shows the harp, its strings lighting one by one, over AISLING and a small triskele.
 
 ## What's new in 1.8
 
