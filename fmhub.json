@@ -1,10 +1,10 @@
 {
-  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along on its keys, a keyboard or a DAW. New in 1.8.2: a harp on the screen, its strings the layers' meters. Also a quilt that pieces itself, and Still Air, a pack of eight more ambient pieces.",
+  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along on its keys, a keyboard or a DAW. New in 1.8.2: the screen is a harp. Its five strings are the layers' meters, and each lets go a small note as it sounds. Torc knobs and a Celtic quilt.",
   "author": "CU_STE",
   "kinds": ["synth"],
   "play": "https://stephencummins.github.io/fm1-aisling/emu/",
   "editor": "https://stephencummins.github.io/fm1-aisling/editor/",
   "cheat": "https://stephencummins.github.io/fm1-aisling/cheat/",
-  "image": "docs/card.png",
+  "image": "docs/hub-card.png",
   "color": "#1EA462"
 }
