@@ -681,12 +681,13 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 
 <section class="mg-feat band" id="lofm" aria-labelledby="lofmh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">LoFM</div>
-<div><p class="mg-kick">Also new · Lo-FM 0.2.0 · December 2026</p><h2 id="lofmh">A crate of records</h2></div></div>
-<p class="mg-stand">Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi record player</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. In 0.2.0 the FM-1 holds a crate of thirty-two records, and you choose what goes in it.</p>
+<div><p class="mg-kick">Also new · Lo-FM 0.4.0 · December 2026</p><h2 id="lofmh">The covers come to life</h2></div></div>
+<p class="mg-stand">Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi record player</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. The FM-1 holds a crate of thirty-two records, and you choose what goes in it. In 0.4.0 each record's cover moves as it plays.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
-<li><b>The record store.</b> A page of sleeves: listen, pick, and put records on the FM-1 over USB. SNOW GNOMES, the winter pack, is on its shelves.</li>
+<li><b>Covers that move.</b> Windows flicker, stars twinkle, and rain, snow, bubbles or smoke drift over the picture, more of them as you turn DUST up. DUST right down now gives a clean record, with no hiss or crackle.</li>
+<li><b>A record in five.</b> FIVE FLIGHTS UP: the ride cymbal swings three beats and two, under an upright piano and a soprano saxophone.</li>
+<li><b>The record store.</b> Thirty-nine records on four shelves: SNOW GNOMES for the winter, KEY OF KEYS for the piano, ELECTROJAZZ for late at night. Listen, pick, and put them on the FM-1 over USB.</li>
 <li><b>The record maker.</b> Write a record of your own as a few lines of text, or start one from the beat of a Yamaha style file.</li>
-<li><b>A bigger band, and warmer drums.</b> An upright bass, a vibraphone, a muted trumpet, tape strings and a celesta; the drums are a jazz kit recorded in a room and run through tape.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="https://lofm.stephen8n.com/">See Lo-FM</a> <a class="btn" href="https://lofm.stephen8n.com/store/">The record store</a> <a class="btn" href="https://lofm.stephen8n.com/emu/">Play it in the browser</a></p>
 <p class="mg-small">An FM-1 holds one firmware at a time. Lo-FM's install page puts it on, and this site's puts AISLING back; either can put M-VAVE's own back.</p>
