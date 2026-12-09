@@ -189,12 +189,17 @@ def head(root, current=None, product="fm1"):
 
 
 def bar(root, current=None, product="fm1"):
-    """The bar itself: the home mark (the root, where the four parts are chosen), the switch, then the part's nav.
+    """The bar itself: the home mark (the root, where the four parts are chosen), the switch (AISLING, its four parts
+    in a menu under it, then the other firmwares), then the part's nav.
     `current` is the page's key in that nav; a part's first page has none, and is its switch's."""
-    kit = []
+    # AISLING's own parts hang under its name, a menu in the switch; the siblings follow it, each a word
+    parts = []
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
-        kit.append(f'<a href="{href(root, h)}" title="{what}"{now}>{label}</a>')
+        parts.append(f'<a href="{href(root, h)}"{now}>{label}<small>{what}</small></a>')
+    part = next((label for key, label, _, _ in PRODUCTS if key == product), None)
+    kit = [f'<details class="sitebar-group sitebar-parts" name="sitebar"><summary>{NAME}' + (f"<b>{part}</b>" if part else "")
+           + f'</summary><div class="sitebar-menu">{"".join(parts)}</div></details>']
     kit += [f'<a href="{h}" title="{what}">{label}</a>' for _, label, h, what in SIBLINGS]
     links = nav_html(product, current, lambda n, now, said: nav_link(n, now, said, href(root, n[2])))
     home = root or "./"
