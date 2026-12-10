@@ -20,9 +20,10 @@ PRODUCTS = [["fm1", "FM-1", "fm1/", "AISLING on the M-VAVE FM-1: the instrument,
             ["fx1", "FX-1", "fx1/", "AISLING FX-1: an FM-1 as a USB effects box for a computer's sound"],
             ["smk37", "SMK-37", "smk37/", "AISLING on the M-VAVE SMK-37 Elite: 37 keys, pads and faders"],
             ["voxbox", "VOXBOX", "voxbox/", "VOXBOX: a touch screen beside the FM-1, a kit you put together"]]
-# after the four parts in the switch: the other firmwares for the FM-1 from the same hand, each with a site of its own
+# after the four parts in the switch: the other firmwares from the same hand (for the FM-1, and DROVER for VIBE FM), each with a site of its own
 SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "Lo-FM: another FM-1 firmware, a lofi record player with a crate of records and a record store"],
-            ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Zodiac: another FM-1 firmware, twelve signs that play themselves"]]
+            ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Zodiac: another FM-1 firmware, twelve signs that play themselves"],
+            ["drover", "DROVER", "https://drover.stephen8n.com/", "DROVER: a firmware for VIBE FM, a generative sequencer that drives the rest of your rig"]]
 # (the page's key, its label, where it goes: relative to the site's root unless it's a whole URL, what it is)
 STORE = ("store", "store", "https://store.stephen8n.com/", "Skins and decals for the FM-1, printed and die-cut, and the gear that goes with it")
 DIY = ("diy", "make a skin", "https://store.stephen8n.com/diy/", "How to make your own skin for the FM-1 at home: what to buy, and how to print and cut it")
@@ -188,12 +189,17 @@ def head(root, current=None, product="fm1"):
 
 
 def bar(root, current=None, product="fm1"):
-    """The bar itself: the home mark (the root, where the four parts are chosen), the switch, then the part's nav.
+    """The bar itself: the home mark (the root, where the four parts are chosen), the switch (AISLING, its four parts
+    in a menu under it, then the other firmwares), then the part's nav.
     `current` is the page's key in that nav; a part's first page has none, and is its switch's."""
-    kit = []
+    # AISLING's own parts hang under its name, a menu in the switch; the siblings follow it, each a word
+    parts = []
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
-        kit.append(f'<a href="{href(root, h)}" title="{what}"{now}>{label}</a>')
+        parts.append(f'<a href="{href(root, h)}"{now}>{label}<small>{what}</small></a>')
+    part = next((label for key, label, _, _ in PRODUCTS if key == product), None)
+    kit = [f'<details class="sitebar-group sitebar-parts" name="sitebar"><summary>{NAME}' + (f"<b>{part}</b>" if part else "")
+           + f'</summary><div class="sitebar-menu">{"".join(parts)}</div></details>']
     kit += [f'<a href="{h}" title="{what}">{label}</a>' for _, label, h, what in SIBLINGS]
     links = nav_html(product, current, lambda n, now, said: nav_link(n, now, said, href(root, n[2])))
     home = root or "./"
