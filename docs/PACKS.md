@@ -77,7 +77,8 @@ The file is one JSON object: the pack's own details, then its eight pieces.
 | `pieces` | Exactly eight. |
 
 The builder works out the pack's **level**: 2 if every piece uses AISLING's own voices (AISLING 1.5 or later plays
-it), 3 if any piece has a sound of its own (1.6 or later). An FM-1 with an older AISLING refuses the pack and the page
+it), 3 if any piece has a sound of its own (1.6 or later), 4 if any piece uses the Chimes Atmosphere (an AISLING
+with Chimes; not yet released). An FM-1 with an older AISLING refuses the pack and the page
 says why.
 
 ---
@@ -251,8 +252,10 @@ What we learned making Saints & Sinners and Still Air:
   from each other.
 - **Let the room do the work.** `REVERB`, `SIZE`, `CLOUD` and the echo (`ECHO`, `ETIME`, `FEEDBACK`, `EBLUR`) are
   most of what makes a piece ambient. A low `DENSITY` with a long `DECAY` leaves space for them.
-- **Weather.** `NCHAR` puts a bed under the piece (Wind, Surf, Space, Air, Tape, Rain, Fire, Curlew); `CRACKLE` sets
-  how much. A little goes a long way: 5 to 30.
+- **Weather.** `NCHAR` puts a bed under the piece (Wind, Surf, Space, Air, Tape, Rain, Fire, Curlew, Chimes); `CRACKLE` sets
+  how much. A little goes a long way: 5 to 30. Chimes is the exception: its long rings pile up, so its level
+  depends on `NTUNE` (Ring) more than on `CRACKLE`. In Wind Chimes, a Ring of 100 wanted a level of 17 and a Ring of
+  15 wanted 89, for the same loudness.
 - **Level the eight.** Listen to them one after another, at the same volume; a piece much louder or quieter than
   its neighbours is the first thing anyone notices.
 - **Try it on an FM-1** before you pass it on. The browser runs the same code, but a piece with every layer busy and
