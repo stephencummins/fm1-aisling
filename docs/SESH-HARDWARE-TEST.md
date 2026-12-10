@@ -1,0 +1,21 @@
+# SESH 1.9: a session test on hardware (with Stephen)
+
+All three devices run the 1.9 candidate: FMa and FMb `351f9cf`, the Elite `smk37-sesh`. Backups of every device's
+saves: `~/Documents/fm1-backups/2026-12-10-pre-1.9-candidate/`.
+
+1. **Connect.** Reload sesh.stephen8n.com, Clear the stage, press Connect. All three should be recognised (the
+   Elite as "SMK-37 Elite", the FM-1s as "FM-1").
+2. **Elite as a follower.** Seat Fawn on FMa as the lead, Eilish on the Elite and Jamie on FMb, both "their own".
+   Press play on FMa. Tags read "their own bodhrán" / "their own fiddle"; both screens say SESH.
+3. **Chords.** Let it run through a chord change: do Eilish and Jamie move with Fawn? (Listen too: Jamie's notes
+   should fit the new chord.)
+4. **The fiddle.** Is it soft enough now? Too dull?
+5. **A jig.** Press "a jig (6/8)" under the tunes. Eilish should change to DUM-da-da within a bar. Back to a reel.
+6. **The groove on the device alone.** On any FM-1, Sequence 2's ALGORITHM past Patch: Bodh Reel, then Bodh Jig.
+   Without the page.
+7. **A solo.** Play Jamie's keys: his name tag turns gold, the lead's tune rests, and comes back two bars after.
+8. **A tune change.** Call Burren, then Connemara. Everyone follows.
+9. **Elite leading.** Clear the stage, seat the Elite as the lead with both FM-1s following, as earlier today.
+10. **Volumes.** On a musician's card, the slider: Eilish quieter and louder.
+
+Anything wrong: say which step.

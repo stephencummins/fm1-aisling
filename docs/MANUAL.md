@@ -284,7 +284,12 @@ quarter (1/4.), so Repeat A, a dotted eighth, doesn't land on the echo's first r
 8), so the two drift apart and come back together. It has the same voices and **Sub** (a sine and its
 octave below), and **Bodhran**, the frame drum: each note folded down into the drum's tone (65 to 130 Hz, so the line
 plays the drum's patterns), a slap over it (Cutoff 2 how bright), Decay 2 how long the skin sounds; on ALGORITHM,
-Harp, Bouzouki, Dulcimer and Bodhran come after Sub. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
+Harp, Bouzouki, Dulcimer and Bodhran come after Sub, and after Patch two more: **Bodh Reel** and **Bodh Jig**, the
+Bodhran playing a groove of its own instead of the pattern. A reel's is a bar of sixteenths, a jig's four beats of
+three (DUM-da-da); each bar is picked afresh, so it never sounds a loop: low strokes on the beat and pushed ahead of
+it, light high ones between, now and then a tap on the frame's edge or a soft swish of the hand across the skin, and
+at the end of a phrase, sometimes, a flourish (a reel's triplet, a jig's roll). It is quiet, well under the tune,
+and tuned to the key. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
 it comes out of the drone after the Sequence. Motion changes its steps and octave jumps but never its length:
 an 8 against a 7 stays 8 against 7. And with **Motion**, at a change of section, Sequence 2 may move an octave up
 or down from where its Octave knob is set (at the range's ends, the other way), and back at the next change of
@@ -784,7 +789,8 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   Sequence 2's and 92 the Drone's, by its place on the layer's ALGORITHM, counting from 0: the Lead 0 Odyssey,
   1 Mini, 2 Flute, 3 Theremin, 4 Synthi, 5 Chanter, 6 Fiddle, 7 Voice, 8 Slide, 9 Patch; the Sequence 0 2600,
   1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch; Sequence 2 0 2600, 1 Moog, 2 Synthi,
-  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch; the Drone 0 Organ, 1 Strings,
+  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig; the
+  Drone 0 Organ, 1 Strings,
   2 Pipes, 3 Harmonium, 4 Glass, 5 Choir, 6 Patch. 127 gives the layer back the piece's own voice; any other
   value past the list is ignored. The voice holds through a change of piece, and the piece keeps its own: the
   layer's page still shows the piece's, and nothing is saved. CC 91 chooses what the keys and MIDI notes in play:
@@ -793,8 +799,10 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   keys have none, so a firm one), added over the pattern, which plays on as it was; a note off does nothing, a
   pluck rings its own length. A hand's plucks sound from the first bar, before the layer comes in, and at no less
   than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
-  On the Bodhran the key chooses the stroke: the low keys open and deep, the high ones tight, near the rim, a little
-  higher, shorter and brighter, so a run up the keys is a flourish. The keys' hits have two voices of their own and
+  On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
+  keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
+  gives Sequence 2's Bodhran its groove (as Bodh Reel and Bodh Jig do on the knob): 0 to 31 none (its pattern), 32 to
+  63 a jig's, 64 and up a reel's; not saved. The keys' hits have two voices of their own and
   never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
   key's pluck cuts the quietest short, as the pattern's own next note would. Not saved.
 - **Out, the chord:** with MIDI out on, the chord sounding is sent at every bar line as CC 85 on channel 16, in the
@@ -1070,6 +1078,19 @@ Since its 1.7 it runs on the same engine as this AISLING (1.6.1) and has the sou
 - **By MIDI channel** (since its 1.3): a DAW clip or [Strudel](https://aisling.stephen8n.com/strudel/) can play the
   Lead on channels 1 and 2 and the two Sequences on 3 and 4 while the piece goes on. That is the VIBE build's own:
   the FM-1's MIDI is as above.
+
+### SESH: a session of FM-1s
+
+AISLING 1.9 can sit at a session. The SESH page (sesh.stephen8n.com, in Chrome or Edge on a computer, with every
+device on USB) seats each FM-1, or an SMK-37 Elite, as a musician in a pub: one leads, and its tune, chords and beat
+are the session's; the others follow it as their own instrument, using the messages above. Fawn plays the harp, Paul
+the bouzouki's chords, Eilish the bodhrán's groove (a reel or a jig, the page's switch), Sean the pipes' drones, Jamie
+the fiddle and Barry the whistle. Each one's other layers rest, and its keys play its instrument, so anyone can take a
+solo: the tune passes to them and back to the lead two bars after they stop. The page needs AISLING 1.9 on every
+device that follows; an older AISLING, or any synth, can still sit in, sent the notes of its part. The page has its
+own how-to pages.
+
+A slip jig (9/8) can't be played: AISLING's bar is always sixteen sixteenths.
 
 ## 12. Saving
 
