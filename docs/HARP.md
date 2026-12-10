@@ -38,9 +38,25 @@ line out ([Mixdown](https://mixdownmag.com.au/news/introducing-teenage-engineeri
   and look. If it does, it needs no interface.
 - It is a vocal mic held close, so it hears the strings nearest it, not the whole harp.
 
-**Mayfly Audio VoxBox** (if that is the VoxBox): an XLR mic preamp with an effects loop and line outputs, on 9 V, no
-USB ([Premier Guitar](https://www.premierguitar.com/mayfly-audio-voxbox)). It makes a line-level signal from an XLR
-mic on the harp; it still needs an interface to reach a computer.
+## VOXBOX
+
+[VOXBOX](https://aisling.stephen8n.com/voxbox/) (a Waveshare RP2350-PiZero and a 3.5" touch screen, the FM-1 on its
+PIO-USB socket) carries MIDI, not sound: it paints and records the notes the FM-1 sends, works its controls, and puts
+firmware on it. It has no audio input, and the FM-1's sound does not pass through it. So it can't bring a harp's sound
+to FX-1 as it is, and the landscape paints only what the FM-1 plays: an acoustic harp sends it no notes.
+
+What it could become (an idea, not tried): FX-1 is a standard USB audio device, and the box is already a USB host for
+the FM-1. With an I2S audio ADC on the board's header (a mic preamp or line in), the box could stream the harp to the
+FM-1 itself, with no computer:
+
+```
+harp → mic → ADC → VOXBOX (USB host, sending audio) → FM-1 running FX-1 → 3.5 mm out
+```
+
+The open questions: a USB audio host for the RP2350 (TinyUSB's host side has no audio class that we know of, so it
+would be written), whether PIO-USB's full speed carries the stream beside the screen's drawing (44.1 kHz, 16-bit
+stereo is about 176 bytes a millisecond, well under full speed's isochronous limit), and the 26-pin header: the touch
+screen sits on it, so the ADC needs pins it leaves free.
 
 ## A cheap interface
 
