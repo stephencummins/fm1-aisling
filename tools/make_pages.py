@@ -538,7 +538,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A bodhrán that plays like a person.</b> Low strokes on and ahead of the beat, light ones between, a tap on the rim, a swish of the hand, a reel's or a jig's. On one FM-1 too: Sequence 2's ALGORITHM, past Patch, Bodh Reel and Bodh Jig.</li>
 <li><b>A softer Fiddle.</b> Less bow hiss, a gentle top cut.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="https://youtu.be/Y_QltokaTGY">Watch on YouTube</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
 <p class="mg-small">Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. Every device needs 1.9 (the Elite's is on <a href="smk37/">its own page</a>).</p>
 </div>
 <figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The sound is AISLING's own engine.</figcaption></figure>
