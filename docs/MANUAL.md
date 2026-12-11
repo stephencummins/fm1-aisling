@@ -20,7 +20,7 @@ vision), and a pun on *AI Synth Link*; [Saying the names](#saying-the-names) has
 by FartyPants, a Berlin School firmware: it keeps NACHTFAHRT's whole machine and changes what it plays. NACHTFAHRT
 is a fork of DUB-1, itself a fork of AMB-1, Charles Vestal's generative ambient firmware for the FM-1.
 
-**This is 1.8.2:** 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Celtic blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
+**This is 1.9:** 1.8.2 with [SESH](#sesh-a-session-of-fm-1s): FM-1s (and the SMK-37 Elite) that play together as a session band, one leading and the others following its chords and beat as their own instruments; a bodhrán groove (Sequence 2's **Bodh Reel** and **Bodh Jig**); and a softer Fiddle. 1.8.2 is 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Celtic blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
 on the FM-1 (install it from the web installer) and in the browser emulator, from the same code.
 
 ![A drawing of the FM-1 running AISLING, each control labelled with what it does: the Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AISLING, each control labelled")
@@ -284,7 +284,12 @@ quarter (1/4.), so Repeat A, a dotted eighth, doesn't land on the echo's first r
 8), so the two drift apart and come back together. It has the same voices and **Sub** (a sine and its
 octave below), and **Bodhran**, the frame drum: each note folded down into the drum's tone (65 to 130 Hz, so the line
 plays the drum's patterns), a slap over it (Cutoff 2 how bright), Decay 2 how long the skin sounds; on ALGORITHM,
-Harp, Bouzouki, Dulcimer and Bodhran come after Sub. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
+Harp, Bouzouki, Dulcimer and Bodhran come after Sub, and after Patch two more: **Bodh Reel** and **Bodh Jig**, the
+Bodhran playing a groove of its own instead of the pattern. A reel's is a bar of sixteenths, a jig's four beats of
+three (DUM-da-da); each bar is picked afresh, so it never sounds a loop: low strokes on the beat and pushed ahead of
+it, light high ones between, now and then a tap on the frame's edge or a soft swish of the hand across the skin, and
+at the end of a phrase, sometimes, a flourish (a reel's triplet, a jig's roll). It is quiet, well under the tune,
+and tuned to the key. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
 it comes out of the drone after the Sequence. Motion changes its steps and octave jumps but never its length:
 an 8 against a 7 stays 8 against 7. And with **Motion**, at a change of section, Sequence 2 may move an octave up
 or down from where its Octave knob is set (at the range's ends, the other way), and back at the next change of
@@ -743,7 +748,8 @@ MIDI comes in over USB and the TRS jack, and goes out over USB. The TRS jack has
 clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tried.
 
 - **Out** (on by default; a muted layer sends nothing): the Drone on channel 1, the Sequence (and its repeats) on 2, the Lead on 3,
-  Sequence 2 on 4, and, on its own tempo, clock with start and stop.
+  Sequence 2 on 4, and, on its own tempo, clock with start and stop. Notes the keys play on a Sequence (CC 91,
+  below) go out on channel 5 (the Sequence's) or 6 (Sequence 2's), so they can be told from its pattern.
 - **In, clock:** the sequences follow MIDI clock, and start, continue and stop start, continue and stop
   the music. The screen shows EXT for the tempo; when the clock stops, AISLING goes back to its own.
 - **In, notes:** a note on any channel plays the Lead, as a white key does, on whatever page you're on: the scale's
@@ -772,6 +778,35 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
 - **Out, effects:** an effect you play by hand, in PERFORM or on the effects grid, sends its CC on channel 16: 127 as
   it starts, 0 as it ends. So a DAW can record a performance and play it back, and a screen can follow which effects
   are sounding. Only with MIDI out on. An effect held by a CC isn't sent back.
+- **In, a leader's chord (for playing along with another FM-1):** CC 85 on any channel is a chord to play: its
+  value is the kind times 12 plus the root (C is 0), kind 0 being the scale's own chord on the note nearest that root,
+  1 major, 2 minor, 3 sus2, 4 sus4, 5 diminished, 6 augmented. While these come, the piece makes no chord changes of
+  its own, and the Drone and the sequences play on the chord given; four bars with none and its own chords go on.
+  CC 7 is the volume (127 is whole; it comes after MASTER), and CC 86 takes layers out, a bit each: 1 the Drone, 2 the
+  Sequence, 4 the Lead, 8 Sequence 2, 16 the Atmosphere. CC 87, from 64 up, keeps the Lead for the keys alone: its
+  own line rests but a hand can still play, so anyone at the table can take a solo. None of the four is saved.
+- **In, the instrument (for playing along):** on any channel, CC 88 sets the Lead's voice, 89 the Sequence's, 90
+  Sequence 2's and 92 the Drone's, by its place on the layer's ALGORITHM, counting from 0: the Lead 0 Odyssey,
+  1 Mini, 2 Flute, 3 Theremin, 4 Synthi, 5 Chanter, 6 Fiddle, 7 Voice, 8 Slide, 9 Patch; the Sequence 0 2600,
+  1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch; Sequence 2 0 2600, 1 Moog, 2 Synthi,
+  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig; the
+  Drone 0 Organ, 1 Strings,
+  2 Pipes, 3 Harmonium, 4 Glass, 5 Choir, 6 Patch. 127 gives the layer back the piece's own voice; any other
+  value past the list is ignored. The voice holds through a change of piece, and the piece keeps its own: the
+  layer's page still shows the piece's, and nothing is saved. CC 91 chooses what the keys and MIDI notes in play:
+  0 the Lead (as always), 1 the Sequence, 2 Sequence 2. On a Sequence each note is one pluck on its voice, at the
+  scale's nearest note (the keys in the Sequence's own octave, a MIDI note as played, its velocity its loudness; the
+  keys have none, so a firm one), added over the pattern, which plays on as it was; a note off does nothing, a
+  pluck rings its own length. A hand's plucks sound from the first bar, before the layer comes in, and at no less
+  than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
+  On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
+  keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
+  gives Sequence 2's Bodhran its groove (as Bodh Reel and Bodh Jig do on the knob): 0 to 31 none (its pattern), 32 to
+  63 a jig's, 64 and up a reel's; not saved. The keys' hits have two voices of their own and
+  never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
+  key's pluck cuts the quietest short, as the pattern's own next note would. Not saved.
+- **Out, the chord:** with MIDI out on, the chord sounding is sent at every bar line as CC 85 on channel 16, in the
+  same form, so another FM-1 can follow it.
 - **Don't send it straight back:** if a computer returns the FM-1's own MIDI out (a DAW's thru, say), every layer's
   notes play the Lead. Turn thru off, or MIDI out off on GLO's Setup page.
 
@@ -1043,6 +1078,19 @@ Since its 1.7 it runs on the same engine as this AISLING (1.6.1) and has the sou
 - **By MIDI channel** (since its 1.3): a DAW clip or [Strudel](https://aisling.stephen8n.com/strudel/) can play the
   Lead on channels 1 and 2 and the two Sequences on 3 and 4 while the piece goes on. That is the VIBE build's own:
   the FM-1's MIDI is as above.
+
+### SESH: a session of FM-1s
+
+AISLING 1.9 can sit at a session. The SESH page (sesh.stephen8n.com, in Chrome or Edge on a computer, with every
+device on USB) seats each FM-1, or an SMK-37 Elite, as a musician in a pub: one leads, and its tune, chords and beat
+are the session's; the others follow it as their own instrument, using the messages above. Fawn plays the harp, Paul
+the bouzouki's chords, Eilish the bodhrán's groove (a reel or a jig, the page's switch), Sean the pipes' drones, Jamie
+the fiddle and Barry the whistle. Each one's other layers rest, and its keys play its instrument, so anyone can take a
+solo: the tune passes to them and back to the lead two bars after they stop. The page needs AISLING 1.9 on every
+device that follows; an older AISLING, or any synth, can still sit in, sent the notes of its part. The page has its
+own how-to pages.
+
+A slip jig (9/8) can't be played: AISLING's bar is always sixteen sixteenths.
 
 ## 12. Saving
 

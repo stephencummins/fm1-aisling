@@ -1,5 +1,5 @@
 {
-  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along on its keys, a keyboard or a DAW. New in 1.8.2: the screen is a harp. Its five strings are the layers' meters, and each lets go a small note as it sounds. Torc knobs and a Celtic quilt.",
+  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along. New in 1.9: SESH. Several FM-1s play together as a pub session band, one leading, the others following as fiddle, bouzouki, bodhrán, pipes and whistle.",
   "author": "CU_STE",
   "kinds": ["synth"],
   "play": "https://stephencummins.github.io/fm1-aisling/emu/",

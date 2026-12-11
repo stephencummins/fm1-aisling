@@ -61,7 +61,7 @@ SRC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SRC / "web"))
 sys.path.insert(0, str(SRC / "tools"))
 import site_brand  # noqa: E402
-from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, stamp  # noqa: E402
+from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, TOOLS, stamp  # noqa: E402
 from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the package format)
 
 REPO = "https://github.com/stephencummins/fm1-aisling"
@@ -526,9 +526,29 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
+<section class="mg-feat band" id="sesh" aria-labelledby="seshh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.9</div>
+<div><p class="mg-kick">What's new · AISLING 1.9 · December 2026</p><h2 id="seshh">SESH: a session of FM-1s</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">Two or more FM-1s, or an FM-1 and an SMK-37 Elite, <em>play together like musicians at a session</em>. One leads; the others follow its chords and beat, each as its own instrument.</p>
+<ul>
+<li><b>A pub on the page.</b> Plug them into one computer, open <a href="https://sesh.stephen8n.com/">the SESH page</a> in Chrome or Edge and seat each one as a musician: a harp, a fiddle, a bouzouki, a bodhrán, pipes or a whistle.</li>
+<li><b>Solos.</b> Play a follower's keys and the tune is theirs; the lead takes it back two bars after they stop.</li>
+<li><b>A bodhrán that plays like a person.</b> Low strokes on and ahead of the beat, light ones between, a tap on the rim, a swish of the hand, a reel's or a jig's. On one FM-1 too: Sequence 2's ALGORITHM, past Patch, Bodh Reel and Bodh Jig.</li>
+<li><b>A softer Fiddle.</b> Less bow hiss, a gentle top cut.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
+<p class="mg-small">Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. Every device needs 1.9 (the Elite's is on <a href="smk37/">its own page</a>).</p>
+</div>
+<figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The sound is AISLING's own engine.</figcaption></figure>
+</div>
+<figure class="shot" style="margin:1rem 0 0"><img src="img/sesh-hardware.webp" width="1280" height="960" loading="lazy" alt="Two FM-1s, one purple and one orange, and an SMK-37 Elite keyboard, all three running AISLING 1.9 with the quilt on their screens" style="width:100%;max-width:960px;height:auto;border-radius:8px;display:block;margin:0 auto"><figcaption class="mg-small">The three it was tried on: two FM-1s and an SMK-37 Elite.</figcaption></figure>
+</section>
+
 <section class="mg-feat band" id="v182" aria-labelledby="v182h">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">1.8.2</div>
-<div><p class="mg-kick">What's new · AISLING 1.8.2 · December 2026</p><h2 id="v182h">The screen is a harp</h2></div></div>
+<div><p class="mg-kick">Also new · AISLING 1.8.2 · December 2026</p><h2 id="v182h">The screen is a harp</h2></div></div>
 <div class="mg-split">
 <div>
 <p class="mg-stand">The main screen, <em>drawn again</em> around a harp. Its five strings are the layers' meters, and it plays as the music does.</p>
@@ -539,7 +559,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>Torcs, ogham and a triskele.</b> The knobs are twisted rings, the phrase's bars are ogham strokes, and a green triskele goes before every page's name.</li>
 <li><b>Purple, and a more Celtic quilt.</b> Sequence 2 is purple now; the quilt has knots and ringed crosses among its patchwork.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="emu/">Try it in the browser</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="emu/">Try it in the browser</a></p>
 <p class="mg-small">Only the look changed: the sound, the pieces and what is saved are 1.8's. There is no FM-1 1.8.1; that number is the SMK-37 Elite's.</p>
 </div>
 <figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
@@ -569,7 +589,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A quilt.</b> Leave the Aisling page alone and it becomes a patchwork quilt, its own for each piece, a block pieced again every few seconds. Touch anything and it's back.</li>
 <li><b>Still Air.</b> Choir and wind, a waterphone under the ice, harp in the rain, a harbour at night. Needs 1.6 or later; <a href="packs/make/">make your own pack</a> too.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="packs/">Hear Still Air</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="packs/">Hear Still Air</a></p>
 <p class="mg-small">The sound, AISLING's own eight pieces and what is saved are 1.7's. Played on one FM-1 as it was built.</p>
 </div>
 <figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
@@ -593,7 +613,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
 <li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="manual/#run4">How it works</a></p>
 <p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its lights are untried. Not in the browser emulator or the plugin.</p>
 </div>
 <figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
@@ -643,7 +663,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
 <li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.8.2</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
 <p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
 </section>
 
@@ -1406,7 +1426,7 @@ def check_visualiser_bar():
     switch (PRODUCTS) and the FM-1's NAV say (a new page in NAV, say): it would be published with one page missing.
     (Before site_brand.away: its copy points at the parts' places here, and main moves the SMK-37's if it must.)"""
     page = (SRC / "web" / "visualiser" / "index.html").read_text(encoding="utf-8")
-    for cls, items in (("sitebar-kit", PRODUCTS + SIBLINGS), ("sitebar-nav", NAV)):
+    for cls, items in (("sitebar-kit", PRODUCTS + TOOLS + SIBLINGS), ("sitebar-nav", NAV)):
         nav = re.search(rf'<nav class="{cls}".*?</nav>', page, re.S)
         found = re.findall(r'href="([^"]+)"[^>]*>([^<]+)(?:<small>[^<]*</small>)?</a>', nav.group(0)) if nav else []
         want = [(href if href.startswith("https:") else SITE + href, label) for _, label, href, _ in items]

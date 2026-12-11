@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.8.2** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.9** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,18 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.9
+
+**SESH: FM-1s that play together, like musicians at a session.** Plug two or more FM-1s, or an FM-1 and an SMK-37 Elite, into one computer and open [the SESH page](https://sesh.stephen8n.com/) in Chrome or Edge. Seat each one as a musician in a pub. One leads and plays its piece; the others follow its chords and beat, each as its own instrument.
+
+- **Six musicians, five seats.** Fawn's harp, Jamie's fiddle, Paul's bouzouki chords, Eilish's bodhrán, Sean's pipes (drones and bass) and Barry's whistle (a harmony). Whoever leads plays the tune; the rest take their part.
+- **Solos.** Play a follower's keys and the tune is theirs; the lead takes it back two bars after they stop.
+- **The bodhrán's groove.** A frame drum that plays like a person: low strokes on and ahead of the beat, light ones between, a tap on the rim, a swish of the hand, a flourish at the end of a phrase. A reel's (4/4) or a jig's (6/8), quiet under the tune. On one FM-1 with no page: Sequence 2's ALGORITHM, past Patch, **Bodh Reel** and **Bodh Jig**.
+- **A softer Fiddle.** Less bow hiss and bridge, a gentle top cut.
+- **MIDI in for playing along:** CC 7 volume, 85 a leader's chord, 86 layers out, 87 the Lead for the keys alone, 88 to 92 a layer's voice and what the keys play, 93 the bodhrán's groove. While following, the screen shows SESH under the chord. The [manual](docs/MANUAL.md#sesh-a-session-of-fm-1s) has the details.
+
+Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. The SMK-37 Elite's 1.9 is [its own release](https://github.com/stephencummins/smk37-aisling/releases). Slip jigs (9/8) aren't possible: AISLING's bar is always sixteen sixteenths.
 
 ## What's new in 1.8.2
 

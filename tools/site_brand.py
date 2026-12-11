@@ -20,6 +20,8 @@ PRODUCTS = [["fm1", "FM-1", "fm1/", "AISLING on the M-VAVE FM-1: the instrument,
             ["fx1", "FX-1", "fx1/", "AISLING FX-1: an FM-1 as a USB effects box for a computer's sound"],
             ["smk37", "SMK-37", "smk37/", "AISLING on the M-VAVE SMK-37 Elite: 37 keys, pads and faders"],
             ["voxbox", "VOXBOX", "voxbox/", "VOXBOX: a touch screen beside the FM-1, a kit you put together"]]
+# in the same menu, after the four parts: what AISLING's parts do together (a page of its own, not a part)
+TOOLS = [["sesh", "SESH", "https://sesh.stephen8n.com/", "SESH: FM-1s and an SMK-37 that play together as a session band, in a pub in the browser"]]
 # after the four parts in the switch: the other firmwares from the same hand (for the FM-1, and DROVER for VIBE FM), each with a site of its own
 SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "Lo-FM: another FM-1 firmware, a lofi record player with a crate of records and a record store"],
             ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Zodiac: another FM-1 firmware, twelve signs that play themselves"],
@@ -197,6 +199,7 @@ def bar(root, current=None, product="fm1"):
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
         parts.append(f'<a href="{href(root, h)}"{now}>{label}<small>{what}</small></a>')
+    parts += [f'<a href="{h}">{label}<small>{what}</small></a>' for _, label, h, what in TOOLS]
     part = next((label for key, label, _, _ in PRODUCTS if key == product), None)
     kit = [f'<details class="sitebar-group sitebar-parts" name="sitebar"><summary>{NAME}' + (f"<b>{part}</b>" if part else "")
            + f'</summary><div class="sitebar-menu">{"".join(parts)}</div></details>']
