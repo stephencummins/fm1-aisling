@@ -541,7 +541,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <p class="mg-go"><a class="btn go big" href="install/">Install 1.9</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="https://youtu.be/Y_QltokaTGY">Watch on YouTube</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
 <p class="mg-small">Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. Every device needs 1.9 (the Elite's is on <a href="smk37/">its own page</a>).</p>
 </div>
-<figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The sound is AISLING's own engine.</figcaption></figure>
+<figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The music is AISLING's own engine; the voice is generated (Gemini).</figcaption></figure>
 </div>
 <figure class="shot" style="margin:1rem 0 0"><img src="img/sesh-hardware.webp" width="1280" height="960" loading="lazy" alt="Two FM-1s, one purple and one orange, and an SMK-37 Elite keyboard, all three running AISLING 1.9 with the quilt on their screens" style="width:100%;max-width:960px;height:auto;border-radius:8px;display:block;margin:0 auto"><figcaption class="mg-small">The three it was tried on: two FM-1s and an SMK-37 Elite.</figcaption></figure>
 </section>
