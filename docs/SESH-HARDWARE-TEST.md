@@ -14,7 +14,8 @@ saves: `~/Documents/fm1-backups/2026-12-10-pre-1.9-candidate/`.
 5. **A jig.** Press "a jig (6/8)" under the tunes. Eilish should change to DUM-da-da within a bar. Back to a reel.
 6. **The groove on the device alone.** On any FM-1, Sequence 2's ALGORITHM past Patch: Bodh Reel, then Bodh Jig.
    Without the page.
-7. **A solo.** Play Jamie's keys: his name tag turns gold, the lead's tune rests, and comes back two bars after.
+7. **A solo.** Jamie's FM-1 needs MIDI out on (GLO's Setup page, the second knob), or the page never hears his
+   keys. Play Jamie's keys: his name tag turns gold, the lead's tune rests, and comes back two bars after.
 8. **A tune change.** Call Burren, then Connemara. Everyone follows.
 9. **Elite leading.** Clear the stage, seat the Elite as the lead with both FM-1s following, as earlier today.
 10. **Volumes.** On a musician's card, the slider: Eilish quieter and louder.
