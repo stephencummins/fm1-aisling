@@ -21,3 +21,8 @@ saves: `~/Documents/fm1-backups/2026-12-10-pre-1.9-candidate/`.
 10. **Volumes.** On a musician's card, the slider: Eilish quieter and louder.
 
 Anything wrong: say which step.
+
+**Result, 11 Dec 2026 (early hours): all ten steps passed** with Stephen on FMa, FMb and the Elite. Fixed during the run
+(page, fm1-sesh): the Elite named in full and two FM-1s told apart by their unit ID (ae13ed8); the screen kept awake
+while connected (b43ff67); each FM-1's input paired with its output by unit ID, not the browser's order (09697b2),
+which is what stopped Jamie's solo turning his tag gold. Step 7 needs the follower's MIDI out on.
