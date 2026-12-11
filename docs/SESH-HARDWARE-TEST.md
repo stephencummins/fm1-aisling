@@ -3,8 +3,9 @@
 All three devices run the 1.9 candidate: FMa and FMb `351f9cf`, the Elite `smk37-sesh`. Backups of every device's
 saves: `~/Documents/fm1-backups/2026-12-10-pre-1.9-candidate/`.
 
-1. **Connect.** Reload sesh.stephen8n.com, Clear the stage, press Connect. All three should be recognised (the
-   Elite as "SMK-37 Elite", the FM-1s as "FM-1").
+1. **Connect.** Reload sesh.stephen8n.com, Clear the stage, press Connect. Under "Which FM-1 is theirs?" all three
+   should be recognised: "SMK-37 Elite", and the two FM-1s as "FM-1 ·" plus the last four digits of their unit ID
+   (the same each visit, whichever socket). "Test" makes one play; "Name it" to call them FMa and FMb.
 2. **Elite as a follower.** Seat Fawn on FMa as the lead, Eilish on the Elite and Jamie on FMb, both "their own".
    Press play on FMa. Tags read "their own bodhrán" / "their own fiddle"; both screens say SESH.
 3. **Chords.** Let it run through a chord change: do Eilish and Jamie move with Fawn? (Listen too: Jamie's notes
