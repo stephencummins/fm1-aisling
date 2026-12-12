@@ -20,7 +20,7 @@ vision), and a pun on *AI Synth Link*; [Saying the names](#saying-the-names) has
 by FartyPants, a Berlin School firmware: it keeps NACHTFAHRT's whole machine and changes what it plays. NACHTFAHRT
 is a fork of DUB-1, itself a fork of AMB-1, Charles Vestal's generative ambient firmware for the FM-1.
 
-**This is 1.9:** 1.8.2 with [SESH](#sesh-a-session-of-fm-1s): FM-1s (and the SMK-37 Elite) that play together as a session band, one leading and the others following its chords and beat as their own instruments; a bodhrán groove (Sequence 2's **Bodh Reel** and **Bodh Jig**); and a softer Fiddle. 1.8.2 is 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Celtic blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
+**This is 1.9.1:** 1.9 with a wind chime (the Atmosphere's **Chimes**, and the Wind Chimes sound pack), a Bouzouki that plays a triplet on the beat while a key is held at a session, its paired strings chorused, and harp notes on the keys that ring on under the patterns. 1.9 is 1.8.2 with [SESH](#sesh-a-session-of-fm-1s): FM-1s (and the SMK-37 Elite) that play together as a session band, one leading and the others following its chords and beat as their own instruments; a bodhrán groove (Sequence 2's **Bodh Reel** and **Bodh Jig**); and a softer Fiddle. 1.8.2 is 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Celtic blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
 on the FM-1 (install it from the web installer) and in the browser emulator, from the same code.
 
 ![A drawing of the FM-1 running AISLING, each control labelled with what it does: the Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AISLING, each control labelled")
@@ -362,11 +362,13 @@ band, swept slowly, louder as it climbs: gusts), **Surf** (waves of dark, deep n
 (soft drops, each a short ring at its own pitch, over a quiet hush), **Fire** (a turf fire in the hearth: a warm
 glow and a hiss that flares and settles, soft pops low in the turf, now and then a few together), or **Curlew** (the
 whaup over the bog: now and then a call, whistled, the "cour-li" rising, sometimes the bubbling song, near or far,
-here or there, into the echo). Wind and Surf are dark, their top end soft (the FM-1's speaker is bright). Rain, Fire
-and Curlew sound as loud as Wind at the same level (A-weighted; Curlew while it calls).
+here or there, into the echo), or **Chimes** (a wind chime on the gable: five tubes tuned to every other note of
+the piece's scale, low on the left, high on the right, struck as the wind gusts: in a lull a tube now and then, in a gust
+a run of them, over a soft wind of its own, into the echo). Wind and Surf are dark, their top end soft (the FM-1's speaker is bright). Rain, Fire,
+Curlew and Chimes sound as loud as Wind at the same level (A-weighted; Curlew while it calls).
 
 Its knobs keep their jobs whatever it is: Density, how busy (on Wind, how often its band turns; on Rain, how many
-drops; on Fire, how many pops; on Curlew, how often it calls); Drift, how quickly it changes (Wind's band, Surf's
+drops; on Fire, how many pops; on Curlew, how often it calls; on Chimes, how hard the wind blows); Drift, how quickly it changes (Wind's band, Surf's
 waves, Rain's showers coming and going, Fire's breathing and flicker); Colour, darker or brighter (where Wind's band
 wanders, the drops' pitch, the fire's glow, hiss and pops, how reedy the curlew's whistle); Ring, how much it rings
 (how narrow Wind's band, how long each drop and each pop, how slow the curlew's calls); Air, the hiss under it; Width,
@@ -796,15 +798,18 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   layer's page still shows the piece's, and nothing is saved. CC 91 chooses what the keys and MIDI notes in play:
   0 the Lead (as always), 1 the Sequence, 2 Sequence 2. On a Sequence each note is one pluck on its voice, at the
   scale's nearest note (the keys in the Sequence's own octave, a MIDI note as played, its velocity its loudness; the
-  keys have none, so a firm one), added over the pattern, which plays on as it was; a note off does nothing, a
-  pluck rings its own length. A hand's plucks sound from the first bar, before the layer comes in, and at no less
+  keys have none, so a firm one), added over the pattern, which plays on as it was; a pluck rings its own length,
+  and a note off does nothing, but on the Bouzouki (from 1.9.1) a note held plays a triplet on every beat until it is
+  let go: a full pick on the beat and two light ones after it. A key pressed on the beat, or a little before or after, is
+  that beat's full pick, its two light ones following, so a new note each beat plays the whole figure. A hand's plucks sound from the first bar, before the layer comes in, and at no less
   than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
   On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
   keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
   gives Sequence 2's Bodhran its groove (as Bodh Reel and Bodh Jig do on the knob): 0 to 31 none (its pattern), 32 to
   63 a jig's, 64 and up a reel's; not saved. The keys' hits have two voices of their own and
   never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
-  key's pluck cuts the quietest short, as the pattern's own next note would. Not saved.
+  key's pluck cuts the quietest short, as the pattern's own next note would. From 1.9.1 the patterns take
+  their own notes first, so a string played on the keys rings on under them. Not saved.
 - **Out, the chord:** with MIDI out on, the chord sounding is sent at every bar line as CC 85 on channel 16, in the
   same form, so another FM-1 can follow it.
 - **Don't send it straight back:** if a computer returns the FM-1's own MIDI out (a DAW's thru, say), every layer's

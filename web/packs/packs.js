@@ -560,7 +560,8 @@
       li.append(plus);
       list.append(li);
     });
-    sec.append(h, el("p", "pk-about", `${p.about} Version ${p.version}.`), acts, p.ui.note, list);
+    const needs = p.needs ? [el("p", "lab pk-needs", `Needs AISLING ${p.needs} or later.`)] : [];   // the site's packs say; a file of yours doesn't
+    sec.append(h, el("p", "pk-about", `${p.about} Version ${p.version}.`), ...needs, acts, p.ui.note, list);
     return sec;
   }
   async function addFiles(files) {

@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.9** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.9.1** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,17 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.9.1
+
+**A wind chime, and strings that are better to play at a session.**
+
+- **Chimes, a tenth Atmosphere.** A wind chime on the gable: five tubes tuned to the piece's scale, struck as the wind gusts. Ring sets how long they ring, Colour how bright they are, Density how hard it blows and Drift how quickly the gusts come and go.
+- **Wind Chimes, a sound pack.** Eight sparse pieces built on it, from short wooden knocks to long temple rings, and from a still evening to a storm coming in. Hear it and install it on the [Packs page](https://aisling.stephen8n.com/packs/). It needs 1.9.1.
+- **The Bouzouki plays a triplet.** At [a session](https://sesh.stephen8n.com/), hold a key on the Bouzouki and it plays TU-tu-tu on every beat, in time with the lead. A key pressed on the beat starts the figure itself; a quick tap is one note. Its paired strings now chorus as a real one's do, so Aran sounds a little different.
+- **Harp notes ring on.** A note held on the keys was cut short when the pattern needed a voice; now the pattern takes its own first. The same goes for the Bouzouki and the Dulcimer.
+
+Saved pieces and packs stay. The SMK-37 Elite's 1.9.1 is [its own release](https://github.com/stephencummins/smk37-aisling/releases).
 
 ## What's new in 1.9
 
