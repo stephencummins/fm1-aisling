@@ -77,8 +77,8 @@ The file is one JSON object: the pack's own details, then its eight pieces.
 | `pieces` | Exactly eight. |
 
 The builder works out the pack's **level**: 2 if every piece uses AISLING's own voices (AISLING 1.5 or later plays
-it), 3 if any piece has a sound of its own (1.6 or later), 4 if any piece uses the Chimes Atmosphere (an AISLING
-with Chimes; not yet released). An FM-1 with an older AISLING refuses the pack and the page
+it), 3 if any piece has a sound of its own (1.6 or later), 4 if any piece uses the Chimes Atmosphere (1.9.1
+or later). An FM-1 with an older AISLING refuses the pack and the page
 says why.
 
 ---
