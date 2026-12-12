@@ -523,6 +523,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <li><a href="https://store.stephen8n.com/#p-brush"><img src="skins/brush.webp" width="640" height="382" loading="lazy" alt="The Brush skin on a black and green FM-1"><span>Brush</span></a></li>
 </ul>
 <p class="mg-go" style="margin:18px 0 8px"><a class="btn go big" href="https://store.stephen8n.com/">Look around the store</a></p>
+<p class="mg-small">Or wear one: <a href="https://store.stephen8n.com/shirt/">the FM-1 t-shirt drawing</a> is free to download and print.</p>
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
@@ -557,7 +558,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 </div>
 <figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The music is AISLING's own engine; the voice is generated (Gemini).</figcaption></figure>
 </div>
-<figure class="shot" style="margin:1rem 0 0"><img src="img/sesh-hardware.webp" width="1280" height="960" loading="lazy" alt="Two FM-1s, one purple and one orange, and an SMK-37 Elite keyboard, all three running AISLING 1.9 with the quilt on their screens" style="width:100%;max-width:960px;height:auto;border-radius:8px;display:block;margin:0 auto"><figcaption class="mg-small">The three it was tried on: two FM-1s and an SMK-37 Elite.</figcaption></figure>
+<figure class="shot" style="margin:1rem 0 0"><img src="img/sesh-hardware.webp" width="1280" height="960" loading="lazy" alt="Two FM-1s, one purple and one orange, and an SMK-37 Elite keyboard, all three running AISLING 1.9 with the quilt on their screens" style="width:100%;max-width:960px;height:auto;max-height:none;border-radius:8px;display:block;margin:0 auto"><figcaption class="mg-small">The three it was tried on: two FM-1s and an SMK-37 Elite.</figcaption></figure>
 </section>
 
 <section class="mg-feat band" id="v182" aria-labelledby="v182h">
