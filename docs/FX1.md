@@ -213,8 +213,6 @@ sound pack was still installed.
 
 **Not yet:**
 
-- 1.1's package on an FM-1.
-
 - How late the sound comes out of the socket (the latency).
 - A long session on the FM-1, and more than one kind of computer.
 - The keys' effects on music, by ear, on the FM-1.
