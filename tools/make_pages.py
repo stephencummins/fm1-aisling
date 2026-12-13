@@ -67,7 +67,7 @@ from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the pa
 REPO = "https://github.com/stephencummins/fm1-aisling"
 FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "1.1"           # its release
 FX1_SHA256 = "41ae37d3d478737c73df32b87de1661d3cb7efd8883319f5b26c2baa011e0d1c"           # aislingfx-1.1.fwsc, its asset
-SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.6"  # the Elite's
+SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.9.1"  # the Elite's
 BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>'
 
 LANDING = """<!doctype html>
@@ -215,7 +215,7 @@ every key is an effect on the whole music while held, 27 of them, and the knobs 
   <li class="s"><b class="lead">Sequence.</b> The harp: a wire-strung harp's ostinato, often twelve notes in a jig's threes, repeated by the echo, its filter wandering.</li>
   <li class="t"><b class="lead">Sequence 2.</b> A second harp, a step shorter and often an octave down, so the two drift apart and meet again.</li>
   <li class="l"><b class="lead">Lead.</b> The flute, far back in the reverb, phrasing in calls and answers; or your own melody on the keys.</li>
-  <li class="a"><b class="lead">Atmosphere.</b> Surf, wind, rain, a turf fire or a curlew, where a piece wants it.</li>
+  <li class="a"><b class="lead">Atmosphere.</b> Surf, wind, rain, a turf fire, a curlew or a wind chime, where a piece wants it.</li>
 </ul>
 <p>Eight pieces: Skellig, Burren, Aran, Carolan, Blasket, Samhain (SOW-in), Connemara and Tir na nOg (teer na NOHG), in
 the old modes and the pipes' keys, each remembering how you left it. Every layer has its sound pages and a Move page, where its filter wanders
@@ -721,7 +721,7 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>Covers that move.</b> Windows flicker, stars twinkle, and rain, snow, bubbles or smoke drift over the picture, more of them as you turn DUST up. DUST right down now gives a clean record, with no hiss or crackle.</li>
 <li><b>A record in five.</b> FIVE FLIGHTS UP: the ride cymbal swings three beats and two, under an upright piano and a soprano saxophone.</li>
-<li><b>The record store.</b> Thirty-nine records on four shelves: SNOW GNOMES for the winter, KEY OF KEYS for the piano, ELECTROJAZZ for late at night. Listen, pick, and put them on the FM-1 over USB.</li>
+<li><b>The record store.</b> Forty-seven records on five shelves, among them SNOW GNOMES for the winter, KEY OF KEYS for the piano, ELECTROJAZZ for late at night and, new, WIND CHIMES. Listen, pick, and put them on the FM-1 over USB.</li>
 <li><b>The record maker.</b> Write a record of your own as a few lines of text, or start one from the beat of a Yamaha style file.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="https://lofm.stephen8n.com/">See Lo-FM</a> <a class="btn" href="https://lofm.stephen8n.com/store/">The record store</a> <a class="btn" href="https://lofm.stephen8n.com/emu/">Play it in the browser</a></p>
