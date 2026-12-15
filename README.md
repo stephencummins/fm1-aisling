@@ -298,7 +298,7 @@ note, two delays), which AISLING's harps keep, owes much to Synth Seeker's video
 platform (hardware layer, USB, update loader, storage, installer) is [Felucca](https://github.com/hugelton/Felucca)'s
 by Leo Kuroshita (Hügelton Instruments), by way of [X0X](https://github.com/charlesvestal/fm1-x0x), FoMni-1, AMB-1,
 DUB-1 and NACHTFAHRT. The idea of running FM-1 firmware in the browser comes from
-[Groove OS](https://www.groove-os.com/). The sleep timer is an idea from [ZEN-1](https://github.com/aceyprime/zen-1)
+[Groove OS](https://www.groove-os.com/). The site's 3D FM-1 is drawn with [three.js](https://threejs.org) (MIT). The sleep timer is an idea from [ZEN-1](https://github.com/aceyprime/zen-1)
 (aceyprime) and [Penumbra](https://github.com/MadMooneyham/Penumbra) (Lunar Eclipse Forge), and program change for
 the pieces and MIDI CCs for the knobs from Penumbra; Evolve on the bar line is an idea from Unholy Union (actuallysparky), Bunker Evolved (Kid Bunka) and Tessera (Theo Dainis), FM-1 firmwares listed on [the Firmware Hub](https://thefirmwarehub.com/); the flash chip's ID in the identity follows the layout Sven proposed in
 [Felucca's issue #320](https://github.com/hugelton/Felucca/issues/320), as

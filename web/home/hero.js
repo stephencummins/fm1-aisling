@@ -34,11 +34,30 @@
     watch.observe(s, { attributes: true }); watch.observe(m, { attributes: true })
     fm1.classList.add('ready')
     pose()
+    build()
     if (wanted) { wanted = false; switchOn() }
   })
   mute.addEventListener('click', () => { const m = inside('mute'); if (m) m.click() })
   const load = () => { frame.src = 'emu/?stage'; fm1.append(frame) }
   if (document.readyState === 'complete') load(); else addEventListener('load', load)
+
+  // ---- the model, where there is WebGL: the cover waits for it (but not for long), then shows it in place of the tilted page
+  let model = null, asked = false
+  const gives = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
+  const wait = (on) => hero.classList.toggle('waits', on)
+  const build = async () => {
+    if (asked || !live || !gives || !fm1.classList.contains('ready')) return
+    asked = true
+    try {
+      const { mount } = await import('./home/fm1-3d.js')
+      model = await mount(hero.querySelector('.hero-scene'), frame.contentDocument)
+      hero.classList.add('model')
+      model.lost(() => { model = null; hero.classList.remove('model'); fm1.style.opacity = ''; pose() })
+    } catch (e) { console.warn('the cover without its 3D model:', e) }
+    wait(false)
+    pose()
+    turning()
+  }
 
   // ---- the pose
   let live = false, w = 800, p = -1
@@ -50,23 +69,39 @@
     const s = inside('start')
     if (s) s.style.visibility = flat ? '' : 'hidden'
     play.classList.toggle('up', flat)
-    if (!live) { fm1.style.transform = words.style.opacity = words.style.transform = ''; words.classList.remove('gone'); return }
+    fm1.classList.toggle('flat', flat)
+    if (!live) { fm1.style.opacity = fm1.style.transform = words.style.opacity = words.style.transform = ''; words.classList.remove('gone'); return }
     const t = p * p * (3 - 2 * p), out = clamp(1 - p * 2.4)
-    fm1.style.transform = `translate(-50%, -50%) translate(${mix(34, 0, t)}%, ${mix(6, -2, t)}%) scale(${mix(.88, 1, t)}) ` +
+    if (model) {
+      const u = clamp(p / .9), f = u * u * (3 - 2 * u)         // flat by .9; by .98 the emulator has taken its place
+      fm1.style.transform = 'translate(-50%, -50%) translateY(-2%)'
+      fm1.style.opacity = clamp((p - .9) / .07)
+      hint.style.opacity = clamp(1 - p * 5)
+      model.pose({ t: f, width: w * mix(.8, 1, f), x: w * mix(.32, 0, f), y: w * RATIO * mix(.02, -.02, f) })
+    } else fm1.style.transform = `translate(-50%, -50%) translate(${mix(34, 0, t)}%, ${mix(6, -2, t)}%) scale(${mix(.88, 1, t)}) ` +
       (p >= 1 ? '' : `rotateX(${mix(48, 0, t)}deg) rotateZ(${mix(-19, 0, t)}deg)`)
     words.style.opacity = out
     words.style.transform = `translateY(${(1 - out) * -40}px)`
     words.classList.toggle('gone', out === 0)
   }
-  const strip = hero.querySelector('.hero-news')
+  const strip = hero.querySelector('.hero-news'), hint = $('hero-hint')
+  let shown = null
+  const turning = () => {                            // only while it can be seen; and as it comes back, as the emulator now looks
+    if (!model) return
+    const on = live && p < .98 && hero.getBoundingClientRect().bottom > 0
+    if (on && shown === false) model.look().catch(() => {})
+    shown = on
+    model.run(on)
+  }
   const scrolled = () => {
     up.hidden = hero.getBoundingClientRect().bottom > 60
     dock.classList.toggle('over', live && strip.getBoundingClientRect().bottom > innerHeight - 70)   // clear of the strip
-    if (!live) return
+    if (!live) { turning(); return }
     const run = hero.offsetHeight - stage.offsetHeight
     // flat a little before the cover lets go, so there is room to play it without the page moving on
     const next = clamp((stage.getBoundingClientRect().top - hero.getBoundingClientRect().top) / (run * .8))
     if (next !== p) { p = next; pose() }
+    turning()
   }
   const fit = () => {
     live = wide.matches && !still.matches
@@ -80,6 +115,7 @@
     scrolled()
     if (!live) pose()
     sew()
+    if (live && gives && !asked) { wait(true); setTimeout(wait, 6000, false); build() }
   }
   let due = 0
   addEventListener('scroll', () => { if (!due) due = requestAnimationFrame(() => { due = 0; scrolled() }) }, { passive: true })
