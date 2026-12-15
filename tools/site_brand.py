@@ -29,6 +29,7 @@ SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "Lo-FM: another FM-
 # (the page's key, its label, where it goes: relative to the site's root unless it's a whole URL, what it is)
 STORE = ("store", "store", "https://store.stephen8n.com/", "Skins and decals for the FM-1, printed and die-cut, and the gear that goes with it")
 DIY = ("diy", "make a skin", "https://store.stephen8n.com/diy/", "How to make your own skin for the FM-1 at home: what to buy, and how to print and cut it")
+SHIRT = ("shirt", "t-shirt or poster", "https://store.stephen8n.com/shirt/", "A free drawing of the FM-1 taken apart, to print on a t-shirt or as a poster")
 SEER = ("seer", "seer", "https://seer.stephen8n.com/", "The Flash Seer: a fortune cabinet that asks strange questions and deals the FM-1 firmware you should flash")
 APP = ("app", "app", "emu/?app", "AISLING as an app on a phone: full screen, from the home screen, with no connection")
 SUPPORT = ("support", "support", "support/", "Back an FM-1 up, switch its firmware, and bring one back that won't start: M-Flasher and m-bootloader")
@@ -55,6 +56,7 @@ NAV = (STORE,
        ("visualiser", "visualiser", "visualiser/", "An FM-1 running AISLING paints an Irish landscape from its MIDI"),
        GEAR,
        DIY,
+       SHIRT,
        SEER,
        LOFM,
        VIDEO,
@@ -67,6 +69,7 @@ FX1_NAV = (STORE,
            SUPPORT,
            GEAR,
            DIY,
+           SHIRT,
            SEER,
            LOFM,
            ("source", "source", "https://github.com/stephencummins/fx1-aisling", "FX-1's code, on GitHub"),
@@ -83,6 +86,7 @@ VOXBOX_NAV = (STORE,
               SUPPORT,
               GEAR,
               DIY,
+              SHIRT,
               LOFM,
               ("source", "source", "https://github.com/stephencummins/aisling-viz-box", "The box's code, on GitHub"),
               STEPHEN8N)
@@ -91,6 +95,7 @@ COMMON = (STORE,
           SUPPORT,
           GEAR,
           DIY,
+          SHIRT,
           SEER,
           LOFM,
           VIDEO,
@@ -102,7 +107,7 @@ NAVS = {None: COMMON, "fm1": NAV, "fx1": FX1_NAV, "smk37": SMK37_NAV, "voxbox": 
 # A nav's pages keep their order, so a group is a run of neighbours. Every part has the same shape: the store, the part's
 # own pages, then kit and more (the SMK-37 has no store or kit: the skins and the gear are the FM-1's).
 MORE = ("more", ("seer", "lofm", "video", "source", "stephen8n"))
-KIT = ("kit", ("gear", "diy"))
+KIT = ("kit", ("gear", "diy", "shirt"))
 GROUPS = {None: ("store", "app", "support", KIT, MORE),
           "fm1": ("store", ("play", ("emu", "app", "editor")), "install", "packs", ("docs", ("manual", "controls", "cheat", "record", "strudel", "plugin", "support")),
                   "visualiser", KIT, MORE),
