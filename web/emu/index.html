@@ -13,6 +13,8 @@
 <script>
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).has("app"))
   document.documentElement.classList.add("app");
+// ?stage: the FM-1 alone, filling a frame on another of the site's pages (the root's cover, web/home/hero.js)
+else if (new URLSearchParams(location.search).has("stage")) document.documentElement.classList.add("app", "stage-only");
 </script>
 <title>Emulator · AISLING</title>
 <meta name="description" content="AISLING, a generative Irish ambient firmware for the M-VAVE FM-1, in your browser: the same code the FM-1 runs.">
@@ -171,6 +173,10 @@ html.app .bar { position: fixed; z-index: 39; top: calc(env(safe-area-inset-top)
 html.app:not(.app-menu) .bar { display: none; }
 html.app .bar button, html.app .bar a.app-only { min-height: 44px; font-size: 14px; }
 html.app .bar a.app-only { display: grid; place-items: center; color: #2b2219; }
+/* overscroll-behavior auto: the wheel, or a finger, over the FM-1 goes on scrolling the page it is in */
+html.stage-only, html.stage-only body { background: none; overscroll-behavior: auto; }
+html.stage-only .device:focus-visible { outline-color: #f3ead7; outline-offset: -2px; }
+html.stage-only #app-menu, html.stage-only .bar, html.stage-only .install { display: none !important; }
 </style>
 <!--AISLING-HEAD-->
 </head>
@@ -410,7 +416,7 @@ const STORE_KEY = "aisling-emu-store", PREFS_KEY = "aisling-emu-prefs";
 // the keys' notes: key i is the pitch class (5 + i) % 12 (ui.c leds()), the firmware's spelling, said in words
 const NOTE = ["C", "C sharp", "D", "E flat", "E", "F", "F sharp", "G", "A flat", "A", "B flat", "B"];
 const $ = (id) => document.getElementById(id);
-const APP = document.documentElement.classList.contains("app");
+const APP = document.documentElement.classList.contains("app"), STAGE = document.documentElement.classList.contains("stage-only");
 let turned = false;       // the FM-1 a quarter turn clockwise, its top at the screen's right: the Turn button, or the app on a screen held upright
 const prefs = (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); } catch { return {}; } })();
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private window */ } };
@@ -752,6 +758,11 @@ addEventListener("blur", () => {
 
 // ---------------------------------------------------------------- screen and lights
 const ctx = $("screen").getContext("2d"), zctx = $("screen-zoom").getContext("2d");
+if (STAGE) {   // off, on a cover: the launch screen, until the firmware draws its own
+  const still = new Image();
+  still.onload = () => { if (!node) { ctx.drawImage(still, 0, 0, 240, 240); ctx.fillStyle = "#000"; ctx.fillRect(204, 4, 36, 18); } };   // (without the picture's DEV)
+  still.src = "../img/screen-launch.png";
+}
 let zoomOn = false;
 const img = ctx.createImageData(240, 240);
 function drawScreen(fb) {
@@ -931,7 +942,7 @@ async function switchOn() {
     if (visShown()) send({ type: "midi", on: true });
     // the button pressed is gone: the focus goes to the FM-1 it switched on, not back to the top of the page
     device.focus({ preventScroll: true });
-    if (APP) keepAwake();
+    if (APP && !STAGE) keepAwake();
   } catch (err) {
     node = null;
     go.disabled = false;
@@ -1124,7 +1135,7 @@ if (!APP) {
 
 // ---------------------------------------------------------------- the app
 // Kept for the next visit and for no connection at all (sw.js: the network first, what it last had otherwise).
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!STAGE && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 // the screen stays on while AISLING plays (where the browser lets it); asked again each time the app comes back
 let wake = null;
 async function keepAwake() {
@@ -1136,7 +1147,7 @@ function fitApp() {
   const st = $("stage"), cs = getComputedStyle(st);
   const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
         h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  turned = typeof prefs.turn === "boolean" ? prefs.turn : h > w;
+  turned = STAGE ? false : typeof prefs.turn === "boolean" ? prefs.turn : h > w;
   document.documentElement.classList.toggle("app-turned", turned);
   $("turn-btn").setAttribute("aria-pressed", String(turned));
   document.documentElement.style.setProperty("--app-w", Math.floor(turned ? Math.min(h, w / .5975) : Math.min(w, h / .5975)) + "px");
@@ -1161,7 +1172,7 @@ if (APP) {
   fitApp();
   addEventListener("resize", fitApp);
   addEventListener("orientationchange", () => { delete prefs.turn; savePrefs(); fitApp(); });
-  document.addEventListener("visibilitychange", () => { if (node && document.visibilityState === "visible") keepAwake(); });
+  document.addEventListener("visibilitychange", () => { if (node && !STAGE && document.visibilityState === "visible") keepAwake(); });
   const menu = $("app-menu"), open = (on) => { document.documentElement.classList.toggle("app-menu", on); menu.setAttribute("aria-expanded", on ? "true" : "false"); };
   menu.addEventListener("click", () => open(menu.getAttribute("aria-expanded") !== "true"));
   device.addEventListener("pointerdown", () => open(false), true);

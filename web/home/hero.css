@@ -1,0 +1,89 @@
+/* The root's cover: AISLING's emulator (emu/?stage, the firmware itself) lying tilted behind the name; as the page is
+   scrolled it comes up flat and can be played. The newest notes are on a strip along its foot, in the first screenful
+   and for as long as the cover is. Without scripts, on a narrow or short window, or where less motion is asked for, it
+   is a plain cover with the FM-1 under the words (hero.js adds .live for the rest).
+   The idea of a landing page that scrolls into the playable device is FREITAKT's (github.com/StripedBear/freitakt);
+   the code and the drawing here are AISLING's own. */
+.hero { position: relative; margin: 0 -16px; background: #1c1610; color: #f3ead7; }
+.hero a:focus-visible, .hero button:focus-visible { outline-color: #f3ead7; }
+.hero-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.hero-quilt { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.hero-in { position: relative; box-sizing: border-box; width: 100%; max-width: calc(var(--brand-bench) + 32px); margin: 0 auto; padding: 34px 16px 26px; }
+.hero h1 { margin: 0; font: 600 clamp(72px, 13vw, 176px)/.84 var(--brand-display); letter-spacing: .01em; text-transform: uppercase; }
+.hero-gloss { margin: 14px 0 0; font-size: 12.5px; letter-spacing: .04em; color: #d6c7a9; }
+.hero-deck { margin: 26px 0 0; max-width: 25ch; font: 600 clamp(20px, 2.1vw, 27px)/1.2 var(--brand-display); letter-spacing: .01em; }
+.hero-go { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+.hero a.btn, .hero button.btn { min-height: 44px; padding: 8px 18px; font-size: 14px; background: #1c1610; color: #f3ead7; border-color: #8d7f66; }
+.hero a.btn:hover, .hero button.btn:hover { border-color: #f3ead7; color: #f3ead7; }
+.hero a.btn.go { background: #f3ead7; border-color: #f3ead7; color: #1c1610; }
+.hero a.btn.go:hover { background: #fff; color: #1c1610; }
+.hero .cup { z-index: 3; box-sizing: border-box; width: 72px; padding: 6px 4px 7px; background: #146c41; }
+.hero .cup svg { width: 52px; height: 52px; margin: 0 auto; }
+/* the FM-1: the emulator's page in a frame, with an edge under it for when it lies at an angle */
+.hero-scene { position: relative; width: min(1040px, 100% - 32px); margin: 0 auto 22px; }
+.hero-fm1 { position: relative; aspect-ratio: 1615 / 965; }
+.hero-fm1 iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .6s; color-scheme: light; }
+.hero-fm1.ready iframe { opacity: 1; }
+.hero-edge { display: none; }
+.hero-play { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; margin: 0; padding: 0 16px 16px;
+             font-size: 12.5px; color: #d6c7a9; text-align: center; }
+.hero-play a { color: #f3ead7; }
+/* the newest notes */
+.hero-news { position: relative; z-index: 2; background: #f3ead7; color: #2b2219; }
+.hero-news ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; max-width: var(--brand-bench); margin: 0 auto; padding: 0; list-style: none;
+                border: solid var(--brand-rule); border-width: 0 1px; }
+.hero-news li + li { border-left: 1px solid var(--brand-rule); }
+.hero-news a { display: block; box-sizing: border-box; height: 100%; padding: 12px 16px 11px; color: inherit; text-decoration: none; }
+.hero-news a:hover { background: var(--brand-strip); }
+.hero-news a:focus-visible { outline-color: #2b2219; outline-offset: -3px; }
+.hero-news small { display: block; font: 400 12px/1.4 var(--brand-mono); letter-spacing: .02em; color: var(--brand-rust); }
+.hero-news b { display: block; margin-top: 3px; font: 600 20px/1.12 var(--brand-display); letter-spacing: .01em; }
+.hero-news .all a { display: flex; flex-direction: column; justify-content: center; padding-inline: 20px; background: var(--brand-green); color: #fbf6eb; }
+.hero-news .all a:hover { background: #0f5332; }
+.hero-news .all small { color: #fbf6eb; }
+/* the sound can be turned off from anywhere on the page */
+.hero-mute { position: fixed; right: 16px; bottom: 16px; z-index: 19; }
+.hero-mute.over { bottom: calc(var(--strip, 66px) + 12px); }
+.hero-mute[hidden] { display: none !important; }
+button.btn.hero-mute { min-height: 44px; padding: 8px 16px; background: #1c1610; color: #f3ead7; border-color: #f3ead7; }
+/* every note, a line each, newest first */
+.news { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--brand-rule); }
+.news li { border-bottom: 1px solid var(--brand-rule); }
+.news a { display: grid; grid-template-columns: 15rem minmax(0, 20rem) minmax(0, 1fr); gap: 2px 20px; align-items: baseline; padding: 10px 8px; color: inherit; text-decoration: none; }
+.news a:hover { background: var(--brand-strip); }
+.news small { font: 400 12.5px/1.4 var(--brand-mono); color: var(--brand-rust); }
+.news b { font: 600 20px/1.15 var(--brand-display); }
+.news span { font-size: 13px; color: var(--brand-muted); }
+#news .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
+@media (max-width: 59.99rem) {
+  .news a { grid-template-columns: minmax(0, 1fr); }
+  .hero-news ul { grid-template-columns: minmax(0, 1fr); }
+  .hero-news li + li { border-left: 0; border-top: 1px solid var(--brand-rule); }
+  .hero-news a { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 16px; }
+  .hero-news b { margin: 0; font-size: 18px; }
+  .hero-news .all a { display: grid; padding: 11px 16px; }
+  .hero-quilt { opacity: .5; }
+}
+/* not live: the words, the news, then the FM-1 */
+.hero:not(.live) .hero-floor { display: contents; }
+.hero:not(.live) .hero-news { order: 1; }
+.hero:not(.live) .hero-scene { order: 2; margin-top: 26px; }
+.hero:not(.live) .hero-play { order: 3; }
+/* live: the cover stays put while the page scrolls through it, and the FM-1 rises with it (hero.js sets its pose) */
+.hero.live { height: calc((100vh - var(--brand-bar)) * 1.9); }
+.hero.live .hero-stage { position: sticky; top: var(--brand-bar); height: calc(100vh - var(--brand-bar)); }
+.hero.live .hero-floor { position: relative; flex: 1; min-height: 0; }
+.hero.live .hero-in { position: absolute; z-index: 1; inset: 0; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.hero.live .hero-in > * { pointer-events: auto; align-self: flex-start; }
+.hero.live h1 { font-size: clamp(88px, 9.6vw, 150px); }
+.hero.live .hero-deck { max-width: 22ch; }
+.hero.live .hero-gloss { max-width: 26ch; }
+.hero.live .hero-in.gone { visibility: hidden; }
+.hero.live .hero-scene { position: absolute; inset: 0; width: auto; margin: 0; perspective: 1900px; }
+.hero.live .hero-fm1 { position: absolute; left: 50%; top: 50%; width: var(--fm1-w, 800px); transform-style: preserve-3d; will-change: transform; }
+.hero.live .hero-edge { position: absolute; inset: 0; display: block; transform-style: preserve-3d; pointer-events: none; }
+.hero.live .hero-edge i { position: absolute; inset: 0; border-radius: 5.9% / 9.8%; background: #6d382e; }
+.hero.live .hero-edge i:last-child { background: #0d0a07; filter: blur(34px); opacity: .85; }
+.hero.live .hero-play { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 12px; }
+.hero.live .hero-play:not(.up) { visibility: hidden; }
+@media print { .hero-scene, .hero-play, .hero-quilt { display: none; } }

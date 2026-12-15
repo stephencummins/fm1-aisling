@@ -49,6 +49,7 @@ The package must be a release build (tools/mini_build.sh --release X.Y): its ide
 what the installer checks the download against and what the FM-1 reports after the install. FX-1's is
 FM-1_391XXYYZZ."""
 import hashlib
+import calendar
 import html
 import json
 import re
@@ -399,11 +400,9 @@ CHOOSER = """<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* The root's own: a cover, then the three things it runs on side by side, numbered and pictured (the drawings without
+/* The root's own: the cover (web/home/), the news, then the three things it runs on side by side, numbered and pictured (the drawings without
    their words: here they only tell them apart; FX-1's is a photo of an FM-1 running it), with how far each has got and
    its pages; then the emulator, the screen, the store. The rest is the site's (web/brand/site.css), its mg-* parts */
-.mg-pic.px { position: relative; align-items: center; justify-content: center; background: #146c41; }
-.mg-pic.px > img { width: min(100%, 384px); height: auto; aspect-ratio: 1; }
 .ask { margin: 0; padding: 22px 22px 18px; font: 600 clamp(30px, 5vw, 58px)/.98 var(--brand-display); text-transform: uppercase; }
 .ask small { display: block; margin: 0 0 6px; font: 400 12px/1.3 var(--brand-mono); letter-spacing: .12em; color: var(--brand-rust); }
 .band { border-top: 1px solid var(--brand-rule); }
@@ -473,39 +472,26 @@ p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
   .part > a > .pic { height: 130px; margin: 0 0 12px; }
   .cup { width: 48px; top: 10px; right: 10px; } .cup svg { width: 48px; height: 48px; }
 }
-</style>
+__HERO_CSS__</style>
 <!--AISLING-HEAD-->
 </head>
 <body>
 <!--AISLING-BAR-->
-<main class="bench">
+<main>
+__HERO__
+<div class="bench">
 <div class="strip">
 <p class="lab"><b>aisling</b> · generative Irish ambient for M-VAVE's FM-1 and SMK-37 Elite</p>
 <p class="lab">__BY__</p>
 </div>
 
-<div class="mg-cover">
-<div class="mg-words">
-<div>
-<h1>Aisling</h1>
-<p class="mg-gloss">Said ASH-ling: Irish for a dream or a vision.</p>
-</div>
-<p class="mg-deck">Harps and a flute over a held drone, playing themselves, after the harpers and the west of Ireland.</p>
-</div>
-<div class="mg-pic px"><img src="img/card.png" width="240" height="240" alt="A gold 8-bit harp on green">
-<a class="cup" href="https://ko-fi.com/stejcu" title="Love my firmware? Tip me on Ko-fi">
-<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-<g class="steam" fill="#5b4a3a"><rect x="5" y="2" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="9" y="2" width="1" height="2"/></g>
-<rect class="lump" x="7" y="4" width="2" height="2" fill="#fff" stroke="#2b2219" stroke-width=".4"/>
-<g class="plop" fill="#8c3510"><rect x="5" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/></g>
-<g class="mug">
-<rect x="2" y="14" width="11" height="1" fill="#2b2219"/><rect x="3" y="13" width="9" height="1" fill="#d9ccb1"/>
-<rect x="3" y="6" width="9" height="7" fill="#2b2219"/><rect x="4" y="7" width="7" height="5" fill="#fff8ea"/>
-<rect x="4" y="7" width="7" height="1" fill="#8c3510"/><rect x="4" y="10" width="7" height="1" fill="#146c41"/>
-<rect x="12" y="7" width="2" height="1" fill="#2b2219"/><rect x="14" y="8" width="1" height="2" fill="#2b2219"/><rect x="12" y="10" width="2" height="1" fill="#2b2219"/>
-</g></svg>tip me</a>
-</div>
-</div>
+<section class="mg-feat" id="news" aria-labelledby="newsh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">News</div>
+<div><p class="mg-kick">Newest first</p><h2 id="newsh">What's new</h2></div></div>
+<ul class="news">
+__NEWS__
+</ul>
+</section>
 
 <section class="mg-feat band store" id="store" aria-labelledby="storeh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Store</div>
@@ -802,10 +788,25 @@ GPL-3.0. Each part's page has the rest. M-VAVE, FM-1 and SMK-37 are trademarks o
 affiliated with M-VAVE.
 <a href="https://stats.stephen8n.com/" rel="nofollow" style="color:inherit;opacity:.45;text-decoration:none">stats</a></p>
 </div>
+</div>
 </main>
+<script>
+__HERO_JS__</script>
 </body>
 </html>
 """
+
+CUP = """<a class="cup" href="https://ko-fi.com/stejcu" title="Love my firmware? Tip me on Ko-fi">
+<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+<g class="steam" fill="#5b4a3a"><rect x="5" y="2" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="9" y="2" width="1" height="2"/></g>
+<rect class="lump" x="7" y="4" width="2" height="2" fill="#fff" stroke="#2b2219" stroke-width=".4"/>
+<g class="plop" fill="#8c3510"><rect x="5" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/></g>
+<g class="mug">
+<rect x="2" y="14" width="11" height="1" fill="#2b2219"/><rect x="3" y="13" width="9" height="1" fill="#d9ccb1"/>
+<rect x="3" y="6" width="9" height="7" fill="#2b2219"/><rect x="4" y="7" width="7" height="5" fill="#fff8ea"/>
+<rect x="4" y="7" width="7" height="1" fill="#8c3510"/><rect x="4" y="10" width="7" height="1" fill="#146c41"/>
+<rect x="12" y="7" width="2" height="1" fill="#2b2219"/><rect x="14" y="8" width="1" height="2" fill="#2b2219"/><rect x="12" y="10" width="2" height="1" fill="#2b2219"/>
+</g></svg>tip me</a>"""
 
 # a part on the root: its key, the state it's in (and whether that's out), what it does, its links (label, where, go?)
 PART_CARDS = (
@@ -1472,6 +1473,41 @@ def write_sitemap(out):
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 
 
+def news_items():
+    """The root's news: every section of it whose kicker (its mg-kick) names a month, newest month first and in the
+    page's order within one. So a release's section is all there is to write; the cover's strip and the list follow.
+    Each is (the section's id, what it is, its month, its headline, its first sentence)."""
+    items = []
+    for sid, body in re.findall(r'<section[^>]*\bid="([\w-]+)"[^>]*>(.*?)</section>', CHOOSER, re.S):
+        kick = re.search(r'<p class="mg-kick">(.*?)</p>', body, re.S)
+        when = kick and re.search(r"\b(" + "|".join(calendar.month_name[1:]) + r") (\d{4})\b", kick[1])
+        if not when:
+            continue
+        what = [t for t in kick[1].split(" · ") if t not in ("What's new", "Also new", "New") and when[0] not in t]
+        head = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]
+        stand = re.sub(r"<[^>]+>", "", re.search(r'<p class="mg-stand">(.*?)</p>', body, re.S)[1])
+        items.append((sid, what[0] if what else "AISLING", when[0], head, re.split(r"(?<=\.)\s", stand)[0],
+                      (int(when[2]), list(calendar.month_name).index(when[1]))))
+    items.sort(key=lambda i: i[5], reverse=True)      # (stable: the page's order is kept within a month)
+    if len(items) < 3:
+        raise SystemExit("the root's cover needs three sections with a month in their mg-kick")
+    return [i[:5] for i in items]
+
+
+def home_page(version, parts):
+    """The root, before its bar: CHOOSER with its cover (web/home/hero.*) and its news put in."""
+    news, home = news_items(), SRC / "web" / "home"
+    strip = [f'<li><a href="#{sid}"><small>{what}</small> <b>{head}</b></a></li>' for sid, what, _, head, _ in news[:3]]
+    strip.append(f'<li class="all"><a href="#news"><small>what\'s new</small> <b>All {len(news)}</b></a></li>')
+    rows = [f'<li><a href="#{sid}"><small>{what}<br>{when}</small><b>{head}</b><span>{first}</span></a></li>'
+            for sid, what, when, head, first in news]
+    hero = (home / "hero.html").read_text(encoding="utf-8").replace("__CUP__", CUP).replace("__STRIP__", "\n".join(strip))
+    return (CHOOSER.replace("__HERO__", hero).replace("__NEWS__", "\n".join(rows))
+            .replace("__HERO_CSS__", (home / "hero.css").read_text(encoding="utf-8"))
+            .replace("__HERO_JS__", (home / "hero.js").read_text(encoding="utf-8"))
+            .replace("__PARTS__", parts).replace("__VERSION__", html.escape(version)).replace("__SITE__", SITE).replace("__BY__", BY))
+
+
 def main(pkg, version, out, smk37=None, fx1=None):
     check_visualiser_bar()
     pkg, out = Path(pkg), Path(out)
@@ -1527,8 +1563,7 @@ def main(pkg, version, out, smk37=None, fx1=None):
             "smk37": drawing(smk37 / "img" / "smk37-panel.svg").replace('<svg ', '<svg data-skin="grey" ', 1) if smk37
             else f'<img src="{SMK37_AWAY}img/smk37-panel.svg" alt="">',
             "voxbox": '<img class="photo" src="voxbox/img/over-fm1.jpg" width="1280" height="720" alt="">'}
-    (out / "index.html").write_text(stamp(CHOOSER.replace("__PARTS__", part_cards(version, pics)).replace("__SITE__", SITE)
-                                          .replace("__BY__", BY), "", None, None), encoding="utf-8")
+    (out / "index.html").write_text(stamp(home_page(version, part_cards(version, pics)), "", None, None), encoding="utf-8")
     # the FM-1's page, written as if at the root (as it was) and moved down one
     page = (LANDING.replace("__VERSION__", html.escape(version)).replace("__PKG__", name).replace("__REPO__", REPO)
             .replace("__SITE__", SITE).replace("__BY__", BY).replace("__NEW__", whats_new(version)))
