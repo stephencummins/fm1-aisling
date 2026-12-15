@@ -2,6 +2,8 @@
    scrolled it comes up flat and can be played. The newest notes are on a strip along its foot, in the first screenful
    and for as long as the cover is. Without scripts, on a narrow or short window, or where less motion is asked for, it
    is a plain cover with the FM-1 under the words (hero.js adds .live for the rest).
+   The tilted FM-1 is a model in 3D (fm1-3d.js), which the emulator takes over from once it lies flat (.model); where
+   the browser has no WebGL it is the emulator's page itself, tilted.
    The idea of a landing page that scrolls into the playable device is FREITAKT's (github.com/StripedBear/freitakt);
    the code and the drawing here are AISLING's own. */
 .hero { position: relative; margin: 0 -16px; background: #1c1610; color: #f3ead7; }
@@ -86,4 +88,13 @@
 .hero.live .hero-edge i:last-child { background: #0d0a07; filter: blur(34px); opacity: .85; }
 .hero.live .hero-play { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 12px; }
 .hero.live .hero-play:not(.up) { visibility: hidden; }
+/* the model: over the whole cover's floor, under the words */
+.hero-hint { display: none; }
+.hero.waits .hero-fm1 { visibility: hidden; }
+.hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; animation: hero-3d .7s; }
+@keyframes hero-3d { from { opacity: 0; } }
+.hero:not(.live) .hero-3d { display: none; }
+.hero.live.model .hero-edge i:not(:last-child) { display: none; }
+.hero.live.model .hero-fm1:not(.flat) { pointer-events: none; }
+.hero.live.model .hero-hint { position: absolute; right: 24px; bottom: 14px; z-index: 1; display: block; margin: 0; font-size: 12.5px; color: #d6c7a9; pointer-events: none; }
 @media print { .hero-dock, .hero-scene, .hero-play, .hero-quilt { display: none; } }

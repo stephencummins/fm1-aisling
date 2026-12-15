@@ -14,6 +14,7 @@ files go to GitHub Pages too (https://stephencummins.github.io/fm1-aisling/), wh
   visualiser/                 the visualiser (web/visualiser)
   index.html                  the root: what AISLING is, then its four parts (site_brand.PRODUCTS), each
                               drawn, with how far it has got and its pages; the bar's switch goes between them too
+  home/                       the root's cover in 3D: the model (web/home/fm1-3d.js), and the part of three.js it uses
   fm1/index.html              the FM-1's page: what AISLING is, and the ways in: install, try, the visualiser; then the
                               help (manual, controls, cheat sheet, troubleshooting), the download and the source
   fm1/controls/index.html     the FM-1's controls drawn (docs/img/fm1-controls.svg, tools/gen_fm1_figure.py, in the
@@ -1597,6 +1598,9 @@ def main(pkg, version, out, smk37=None, fx1=None):
     if not (emu / "amb.wasm").exists():
         raise SystemExit("no build/emu/amb.wasm: run web/emu/build.sh (needs Emscripten)")
     shutil.copytree(emu, out / "emu")
+    (out / "home").mkdir()                             # the root's cover: its 3D model, and the part of three.js it uses
+    for f in ("fm1-3d.js", "three.js"):
+        shutil.copy(SRC / "web" / "home" / f, out / "home" / f)
     (out / "emu" / "index.html").write_text(stamp((emu / "index.html").read_text(encoding="utf-8"), "../", "emu"), encoding="utf-8")
     # the editor: its own files (build/editor's copies of the harp, the style and the fonts are for serving it alone)
     ed = SRC / "build" / "editor"
