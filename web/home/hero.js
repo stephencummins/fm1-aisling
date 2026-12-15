@@ -3,7 +3,7 @@
 // the quilt behind it. p runs from 0 (lying back, the words over it) to 1 (flat, and playable).
 {
   const $ = (id) => document.getElementById(id)
-  const hero = $('hero'), words = $('hero-words'), fm1 = $('hero-fm1'), play = $('hero-play'), mute = $('hero-mute')
+  const hero = $('hero'), words = $('hero-words'), fm1 = $('hero-fm1'), play = $('hero-play'), mute = $('hero-mute'), dock = $('hero-dock'), up = $('hero-top')
   const stage = hero.querySelector('.hero-stage'), floor = hero.querySelector('.hero-floor'), quilt = hero.querySelector('.hero-quilt')
   const wide = matchMedia('(min-width: 60rem) and (min-height: 38rem)'), still = matchMedia('(prefers-reduced-motion: reduce)')
   const RATIO = 965 / 1615
@@ -60,7 +60,8 @@
   }
   const strip = hero.querySelector('.hero-news')
   const scrolled = () => {
-    mute.classList.toggle('over', live && strip.getBoundingClientRect().bottom > innerHeight - 70)   // clear of the strip
+    up.hidden = hero.getBoundingClientRect().bottom > 60
+    dock.classList.toggle('over', live && strip.getBoundingClientRect().bottom > innerHeight - 70)   // clear of the strip
     if (!live) return
     const run = hero.offsetHeight - stage.offsetHeight
     // flat a little before the cover lets go, so there is room to play it without the page moving on
