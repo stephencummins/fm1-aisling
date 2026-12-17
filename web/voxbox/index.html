@@ -28,8 +28,8 @@
 .cover .deck { margin: 0; font: 600 clamp(19px, 2.1vw, 25px)/1.2 var(--brand-display); letter-spacing: .01em; max-width: 22ch; }
 .cover video { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
 .jump { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } /* one column a section, however many */
-.jump a { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px 11px; text-decoration: none;
-          font: 600 clamp(17px, 2vw, 22px)/1.1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.jump a { display: flex; flex-direction: column; gap: 5px; padding: 12px 12px 11px; text-decoration: none; min-width: 0;
+          font: 600 clamp(14px, 1.5vw, 20px)/1.1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
 .jump a + a { border-left: 1px solid var(--brand-rule); }
 .jump a i { font: 400 12px/1 var(--brand-mono); font-style: normal; color: var(--brand-rust); }
 .jump a:hover { background: var(--brand-strip); }
@@ -153,7 +153,11 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
   .films { grid-template-columns: repeat(2, minmax(0, 1fr)); } .films .film:first-child { grid-column: 1 / -1; }
   .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps, .steps.four, .steps.bricks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .jump a { flex-direction: column; gap: 4px; }
+}
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .jump { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-flow: row; }
+  .jump a:nth-child(5n+1) { border-left: 0; }
+  .jump a:nth-child(n+6) { border-top: 1px solid var(--brand-rule); }
 }
 @media (max-width: 47.99rem) {
   .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
@@ -187,7 +191,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <main class="bench">
 <div class="strip">
 <p class="lab"><b>voxbox</b> · the touch screen</p>
-<p class="lab">build 31 · with HDMI, build 30 · made and tried on one box</p>
+<p class="lab">build 32 · with HDMI, build 30 · made and tried on one box</p>
 </div>
 
 <div class="cover">
@@ -332,7 +336,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <li><b>Power the monitor,</b> from its own charger, and choose its HDMI input if it doesn't find it.</li>
 <li><b>Play.</b> The landscape is on both screens. Touch still paints it, on the small one.</li>
 </ol>
-<p class="small" style="margin-top:12px">To go back, load <a href="voxbox-31.uf2" download>the standard file</a> the same way. The HDMI file runs the board's chip at 252 MHz, past its rated 150, with its core voltage raised: at your own risk. It is 473,088 bytes; its SHA-256 is
+<p class="small" style="margin-top:12px">To go back, load <a href="voxbox-32.uf2" download>the standard file</a> the same way. The HDMI file runs the board's chip at 252 MHz, past its rated 150, with its core voltage raised: at your own risk. It is 473,088 bytes; its SHA-256 is
 <code>2a10afe6b14360b6fbbc15fef3480568287debba8982a006121bd3d64d2c41d7</code>. A hobby build with no warranty, tried on one board, one monitor and one cable. The picture's shape (the whole 640 × 480, or a 16:9 band of it) and how hard the pins drive the cable are changed by keys over the board's USB serial port: <code>H</code> and <code>D</code>. How it's done is in <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test24">the source's notes for test 24</a>.</p>
 </section>
 
@@ -352,7 +356,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <div>
 <div class="kit">
 <div><h3>The program</h3><p>Build 28 or later, either file. <b>The standard one</b> is for the touch screen on its own. <b>The HDMI one</b> also sends the landscape to <a href="#big">a big screen</a>. Both record the same way.</p>
-<p class="where"><a href="voxbox-31.uf2" download>voxbox-31.uf2</a> (standard) · <a href="voxbox-30-hdmi.uf2" download>voxbox-30-hdmi.uf2</a> (HDMI)</p></div>
+<p class="where"><a href="voxbox-32.uf2" download>voxbox-32.uf2</a> (standard) · <a href="voxbox-30-hdmi.uf2" download>voxbox-30-hdmi.uf2</a> (HDMI)</p></div>
 <div><h3>A card</h3><p>The one already in the box for <a href="#card">firmware from a card</a>. Nothing else to buy.</p></div>
 </div>
 <table class="acts" style="margin-top:14px">
@@ -368,7 +372,7 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 </div>
 <h3 class="sub">Five steps</h3>
 <ol class="steps five">
-<li><b>Load the program:</b> <a href="voxbox-31.uf2" download>the standard file</a> (build 31), or <a href="voxbox-30-hdmi.uf2" download>the HDMI one</a> (build 30) if you use a big screen. A new board gets it in <a href="#get">the six steps</a>. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
+<li><b>Load the program:</b> <a href="voxbox-32.uf2" download>the standard file</a> (build 32), or <a href="voxbox-30-hdmi.uf2" download>the HDMI one</a> (build 30) if you use a big screen. A new board gets it in <a href="#get">the six steps</a>. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
 <li><b>Tap <code>[ REC ]</code></b> at the left end of the status line, on any of the landscape, the FM-1's page, the effects or the pad. It turns red and says STOP WAIT. The FM-1's MIDI out must be on, as it is unless you turned it off.</li>
 <li><b>Play,</b> with the FM-1 started, so its clock runs and the file gets its tempo. Without a clock the file says 120 BPM; the notes are still where they were played.</li>
 <li><b>Tap STOP.</b> The line says SAVED and the file's number.</li>
@@ -379,11 +383,14 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 
 <section class="feat" id="desk" aria-labelledby="deskh">
 <div class="feat-head"><div class="num d" aria-hidden="true">06</div>
-<div><p class="kick">New in build 31</p><h2 id="deskh">On a desk, between tunes</h2></div></div>
+<div><p class="kick">New in build 32</p><h2 id="deskh">On a desk, between tunes</h2></div></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 14px;margin:0 0 10px">
-<figure><img src="img/desk-gnomes.gif" width="480" height="320" loading="lazy" alt="The desk page in the gnomes look: a large clock, the weather in a card, three tiles for the next event and two counts, a row of green lights with one red, and a gnome waving in falling snow"><figcaption><b>Gnomes</b> · Snow falls, and the gnome waves now and then.</figcaption></figure>
+<figure><img src="img/desk-elite.gif" width="480" height="320" loading="lazy" alt="The desk page in the elite look: an orange clock on a small dark screen, cream pads for the weather, the next event and two counts, four orange knobs over four faders, and a row of piano keys with orange sharps along the bottom"><figcaption><b>Elite</b> · After the SMK-37 Elite. The four faders ride up and down.</figcaption></figure>
+<figure><img src="img/desk-eighties.gif" width="480" height="320" loading="lazy" alt="The desk page in the eighties look: a pink and cyan clock on a night sky, neon-edged cards, a striped sun setting behind a glowing grid"><figcaption><b>Eighties</b> · Bars slide down the setting sun.</figcaption></figure>
 <figure><img src="img/desk-brocquy.gif" width="480" height="320" loading="lazy" alt="The desk page in the le Brocquy look: a serif clock on washed paper, thin rules, and a brushed wind chime swinging over an ochre blot"><figcaption><b>Le Brocquy</b> · A gust swings the chime, and the blot glows and fades.</figcaption></figure>
 <figure><img src="img/desk-lofi.gif" width="480" height="320" loading="lazy" alt="The desk page in the lo-fi look: an amber pixel clock on plum, a window with the moon over a lit skyline, and a record turning"><figcaption><b>Lo-fi</b> · The record turns, and the window lights come and go.</figcaption></figure>
+<figure><img src="img/desk-manga.gif" width="480" height="320" loading="lazy" alt="The desk page in the manga look: a slanted black clock with a red shadow, speed lines, the weather in a speech bubble, and a red sound word bursting in the corner"><figcaption><b>Manga</b> · The sound word swells and bursts.</figcaption></figure>
+<figure><img src="img/desk-sixties.gif" width="480" height="320" loading="lazy" alt="The desk page in the sixties look: a fat yellow clock on a sunburst of colour, a peace sign, rounded pills for the numbers, and a daisy"><figcaption><b>Sixties</b> · The daisy turns.</figcaption></figure>
 </div>
 <p class="small">The pictures are drawn on a Mac by the box's own code, with made-up numbers.</p>
 <div class="buy">
@@ -391,27 +398,27 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <p class="stand">Left plugged into a Mac, the box is <em>a clock with the weather and your own numbers on it</em>. Play the FM-1 and it goes back to the landscape.</p>
 <ul class="tiers">
 <li><div class="big">Fed</div><div><h3>The Mac tells it</h3><p>The box has no network and no clock. A small program on the Mac sends the time and the weather down the USB cable, and the box keeps time itself in between. Python 3, nothing to install; the weather is Open-Meteo's, with no account.</p></div></li>
-<li><div class="big">Yours</div><div><h3>Your numbers, your names</h3><p>The next thing in the diary, two counts with today's gain, and a row of lights for services up and down. They come from any program of your own that prints a line each, such as <code>!P 5214|38</code>. The names on the tiles are set the same way.</p></div></li>
-<li><div class="big">Three looks</div><div><h3>After Lo-FM's sleeves</h3><p>Gnomes, le Brocquy and lo-fi, each with something moving. A tap anywhere but the clock is the next look, and the box remembers it.</p></div></li>
-<li><div class="big">Gives way</div><div><h3>The music comes first</h3><p>With a Mac feeding it, the box goes to the desk after 90 seconds with nothing played or touched, and to the landscape when notes arrive. A tap on the clock goes there by hand. A box nobody feeds behaves as build 30.</p><span class="tried">the page: tried on one box, 14 December 2026 · the switch with an FM-1 playing: not yet tried</span></div></li>
+<li><div class="big">Yours</div><div><h3>Your numbers, your names</h3><p>What's next has a wide card of its own, with room for a title of thirty letters or so; if your program prints several, the box shows them in turn, a minute each. Under it, two counts with today's gain, and a row of lights for services up and down. They come from any program of your own that prints a line each, such as <code>!P 5214|38</code>. The names on the cards are set the same way.</p></div></li>
+<li><div class="big">Six looks</div><div><h3>A tap goes round them</h3><p>Elite, eighties, le Brocquy, lo-fi, manga and sixties, each with something moving. A tap anywhere is the next look; a tap on the last one goes on to the landscape.</p></div></li>
+<li><div class="big">Gives way</div><div><h3>The music comes first</h3><p>With a Mac feeding it, the box goes to the desk after 90 seconds with nothing played or touched, opening on the first look, and to the landscape when notes arrive. A box nobody feeds behaves as build 30.</p><span class="tried">the six looks, and the return to the desk after a quiet spell: tried on one box, 16 December 2026 · leaving the desk when notes arrive: not yet tried</span></div></li>
 </ul>
 </div>
 <div>
 <div class="kit">
-<div><h3>The program</h3><p>Build 31, the standard file. The HDMI file of build 31 is built but has not been run on a board yet; if it doesn't start, hold BOOT and load build 30's.</p>
-<p class="where"><a href="voxbox-31.uf2" download>voxbox-31.uf2</a> · <a href="voxbox-31-hdmi.uf2" download>voxbox-31-hdmi.uf2</a> (untried)</p></div>
+<div><h3>The program</h3><p>Build 32, the standard file. There is no HDMI file of build 32: on a big screen, build 30's HDMI file has no desk page.</p>
+<p class="where"><a href="voxbox-32.uf2" download>voxbox-32.uf2</a></p></div>
 <div><h3>The Mac's side</h3><p><code>feeder.py</code>, an example config and a short README.</p>
-<p class="where"><a href="voxbox-31-desk-feeder.zip" download>voxbox-31-desk-feeder.zip</a></p></div>
+<p class="where"><a href="voxbox-32-desk-feeder.zip" download>voxbox-32-desk-feeder.zip</a></p></div>
 <div><h3>A data cable</h3><p>From the board's socket marked USB to the Mac. A hub's charging socket powers the box and carries nothing.</p></div>
 </div>
 </div>
 </div>
 <h3 class="sub">Four steps</h3>
 <ol class="steps four">
-<li><b>Load build 31.</b> A new board gets it in <a href="#get">the six steps</a>. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
+<li><b>Load build 32.</b> A new board gets it in <a href="#get">the six steps</a>. On a box already built, it loads over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</li>
 <li><b>Set where you are.</b> Copy <code>config.example.json</code> to <code>~/.config/voxbox-desk/config.json</code> and put in your latitude, longitude and the names for the tiles.</li>
 <li><b>Run the feeder:</b> <code>python3 feeder.py</code>. The page comes up at the first line, with the time and the weather. Until then the box is as it was.</li>
-<li><b>Add your own numbers,</b> if you want them: set <code>extra_cmd</code> to a program that prints the lines. <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test31#how-it-gets-its-numbers">Every line the page understands</a> is in the source's notes.</li>
+<li><b>Add your own numbers,</b> if you want them: set <code>extra_cmd</code> to a program that prints the lines. <a href="https://github.com/stephencummins/aisling-viz-box/tree/main/viz-test32#how-it-gets-its-numbers">Every line the page understands</a> is in the source's notes.</li>
 </ol>
 </section>
 
@@ -439,15 +446,15 @@ pre.line { margin: 0 0 10px; padding: 10px 12px; overflow-x: auto; border: 1px s
 <p class="where">any small one</p></div>
 <div><h3>AISLING</h3><p>On the FM-1. Free. The box knows 1.4's pages; see Questions for later versions.</p>
 <p class="where"><a href="../install/">install</a></p></div>
-<div><h3>The program</h3><p>A ready-built file you drag onto the board: build 31, for this board and this screen only. For a big screen as well, <a href="#big">the HDMI file</a>.</p>
-<p class="where"><a href="voxbox-31.uf2" download>voxbox-31.uf2</a> · for a big screen as well, <a href="voxbox-30-hdmi.uf2" download>voxbox-30-hdmi.uf2</a></p></div>
+<div><h3>The program</h3><p>A ready-built file you drag onto the board: build 32, for this board and this screen only. For a big screen as well, <a href="#big">the HDMI file</a>.</p>
+<p class="where"><a href="voxbox-32.uf2" download>voxbox-32.uf2</a> · for a big screen as well, <a href="voxbox-30-hdmi.uf2" download>voxbox-30-hdmi.uf2</a></p></div>
 </div>
 <figure style="margin-top:12px"><img src="img/fitted.jpg" width="900" height="918" loading="lazy" alt="The board laid on the back of the screen, its pin labels lined up with the screen's socket" style="max-height:260px;object-fit:cover"><figcaption>The board lines up with the screen's socket at one corner: header pins 1 to 26.</figcaption></figure>
 </div>
 </div>
 <h3 class="sub">Six steps</h3>
 <ol class="steps">
-<li><b>Load the program first,</b> before the screen goes on. Hold the board's BOOT button while you plug its socket marked USB into a computer; drag <a href="voxbox-31.uf2" download>the file</a> (or <a href="voxbox-30-hdmi.uf2" download>the HDMI one</a>) onto the RP2350 drive that appears. Unplug.</li>
+<li><b>Load the program first,</b> before the screen goes on. Hold the board's BOOT button while you plug its socket marked USB into a computer; drag <a href="voxbox-32.uf2" download>the file</a> (or <a href="voxbox-30-hdmi.uf2" download>the HDMI one</a>) onto the RP2350 drive that appears. Unplug.</li>
 <li><b>Push the screen on,</b> so its socket covers header pins 1 to 26 and the screen lies over the board. The picture's top is along the edge the cables leave from.</li>
 <li><b>Plug in the FM-1,</b> into the socket marked PIO-USB, with a data cable.</li>
 <li><b>Plug in power,</b> into the socket marked USB.</li>
@@ -586,8 +593,8 @@ listens to the FM-1's MIDI and asks what's on its screen, which changes nothing.
 <h3>Can I play notes from the screen?</h3>
 <p>No. It turns knobs and picks pieces; the FM-1 still does the playing.</p>
 <h3>Can I get the code?</h3>
-<p>Yes: <a href="https://github.com/stephencummins/aisling-viz-box">github.com/stephencummins/aisling-viz-box</a>, under the GPL-3.0 like AISLING. Each test build has its own folder and notes. The <a href="voxbox-31.uf2" download>ready-built file</a>
-is build 31, <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-31">released there as voxbox-31</a>, and the licences of the libraries inside it are in the source's <code>NOTICES.md</code>.</p>
+<p>Yes: <a href="https://github.com/stephencummins/aisling-viz-box">github.com/stephencummins/aisling-viz-box</a>, under the GPL-3.0 like AISLING. Each test build has its own folder and notes. The <a href="voxbox-32.uf2" download>ready-built file</a>
+is build 32, <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32">released there as voxbox-32</a>, and the licences of the libraries inside it are in the source's <code>NOTICES.md</code>.</p>
 </div>
 <div>
 <h3>Why are the colours paler than on a computer?</h3>
@@ -606,11 +613,11 @@ or Edge still paints the full landscape from an FM-1 plugged into the computer.<
 <details><summary>The files <small>sizes, checksums, older builds</small></summary><div class="in">
 <p>The screen covers the board's BOOT button, which is why the program goes on first. After that, a new build loads
 over USB with the screen in place: <a href="https://github.com/stephencummins/aisling-viz-box#load">the source's README</a> has the two lines.</p>
-<p class="small"><a href="voxbox-31.uf2" download>The standard file</a> (build 31) is 2,055,168 bytes, most of it the desk page's pictures, SHA-256
-<code>c5503b609dca6a967776a40446b743b1aa394ce34d61e3a101e1f3129b29bbf5</code>; <a href="voxbox-30-hdmi.uf2" download>the HDMI file</a> (build 30) is 473,088 bytes, SHA-256
+<p class="small"><a href="voxbox-32.uf2" download>The standard file</a> (build 32) is 3,433,472 bytes, most of it the desk page's pictures, SHA-256
+<code>1800af8160ea2ef143e05fbbccf57a86a21791e76d30869c808281a33eebf69c</code>; <a href="voxbox-30-hdmi.uf2" download>the HDMI file</a> (build 30) is 473,088 bytes, SHA-256
 <code>2a10afe6b14360b6fbbc15fef3480568287debba8982a006121bd3d64d2c41d7</code>. They're hobby builds with no warranty,
 tried on one board. The picture is turned half a turn from test 8's, so the cables leave from the top edge.
-Build 31's HDMI file, built but not yet run on a board, is <a href="voxbox-31-hdmi.uf2" download>here</a> (2,065,920 bytes, SHA-256 <code>350c3e8ae5279c8bbf941b47092e9d8e76c09d6c4821badbf6abf03e0b232734</code>). Build 30's standard file, without the desk page, is <a href="voxbox-30.uf2" download>still here</a>.
+Build 31, with the desk page in its first three looks, is still here: <a href="voxbox-31.uf2" download>the standard file</a>, and <a href="voxbox-31-hdmi.uf2" download>an HDMI file</a> that was built but never run on a board (2,065,920 bytes, SHA-256 <code>350c3e8ae5279c8bbf941b47092e9d8e76c09d6c4821badbf6abf03e0b232734</code>). Build 30's standard file, without the desk page, is <a href="voxbox-30.uf2" download>still here</a>.
 Build 28, without profiles, is still here: <a href="voxbox-28.uf2" download>standard</a> and <a href="voxbox-28-hdmi.uf2" download>HDMI</a>. The builds before it too: <a href="aisling-screen-test22.uf2" download>test 22</a> (no recording), <a href="aisling-screen-test25-hdmi.uf2" download>test 25</a> (HDMI, no recording),
 <a href="aisling-screen-test8.uf2" download>Test 8</a> (298,496 bytes, for AISLING 1.3, the picture the old way up) and
 <a href="aisling-screen-test15.uf2" download>test 15</a> are still here. Still on 1.2? Use

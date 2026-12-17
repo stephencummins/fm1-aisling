@@ -629,15 +629,15 @@ __NEWS__
 
 <section class="mg-feat band" id="desk" aria-labelledby="deskh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
-<div><p class="mg-kick">New · VOXBOX build 31 · December 2026</p><h2 id="deskh">A desk clock, between tunes</h2></div></div>
-<p class="mg-stand">Left plugged into a Mac, the VOXBOX now shows <em>the time, the weather and your own numbers</em>, in three looks that move. Play the FM-1 and it goes back to the landscape.</p>
+<div><p class="mg-kick">New · VOXBOX build 32 · December 2026</p><h2 id="deskh">A desk clock, between tunes</h2></div></div>
+<p class="mg-stand">Left plugged into a Mac, the VOXBOX now shows <em>the time, the weather and your own numbers</em>, in six looks that move. Play the FM-1 and it goes back to the landscape.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
 <li><b>The Mac feeds it.</b> The box has no network and no clock, so a small program on the Mac sends lines down the USB cable: the time, the weather, and whatever your own program prints (the next event, two counts, services up and down).</li>
-<li><b>Three looks.</b> Gnomes in the snow, a le Brocquy wind chime, a lo-fi record turning. Tap for the next one.</li>
+<li><b>Six looks.</b> An SMK-37 Elite, eighties neon, a le Brocquy wind chime, a lo-fi record turning, manga, the sixties. Tap for the next one.</li>
 <li><b>Nothing changes without a Mac.</b> A box nobody feeds behaves as build 30.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="voxbox/#desk">The desk page</a> <a class="btn" href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-31">Build 31 on GitHub</a></p>
-<p class="mg-small">Tried on one box. The switch back to the landscape with an FM-1 playing, and build 31's HDMI file, are not yet tried.</p>
+<p class="mg-go"><a class="btn go big" href="voxbox/#desk">The desk page</a> <a class="btn" href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32">Build 32 on GitHub</a></p>
+<p class="mg-small">Tried on one box. The switch back to the landscape with an FM-1 playing is not yet tried. Build 32 has no HDMI file.</p>
 </section>
 
 <section class="mg-feat band" id="profiles" aria-labelledby="profilesh">
@@ -650,7 +650,7 @@ __NEWS__
 <li><b>Thirteen examples.</b> h1, SLOOP, JIANT FM, Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, the B3 Organ, fm1-dock and Zodiac, each written from its own MIDI chart. h1 and SLOOP have been played from the box; the rest are untried. They're a starting point, not a list of what's allowed: if a firmware has a MIDI chart, it can have a profile.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="voxbox/profiles/">How profiles work</a> <a class="btn" href="voxbox/profiles/#write">Write your own</a></p>
-<p class="mg-small">Profiles need VOXBOX build 30 or later, on its <a href="voxbox/profiles/#get">profiles page</a> and on <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-31">GitHub</a>. You need a text editor, not a compiler.</p>
+<p class="mg-small">Profiles need VOXBOX build 30 or later, on its <a href="voxbox/profiles/#get">profiles page</a> and on <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32">GitHub</a>. You need a text editor, not a compiler.</p>
 </section>
 
 <section class="mg-feat band" id="rec" aria-labelledby="rech">
@@ -825,7 +825,7 @@ PART_CARDS = (
      "faders the mix.",
      (("download", SMK37_REPO + "/releases/tag/v__SMK37__", True), ("controls", "smk37/controls/", False),
       ("manual", "smk37/manual/", False))),
-    ("voxbox", "build 31 · a kit you put together", True,
+    ("voxbox", "build 32 · a kit you put together", True,
      "A touch screen beside the FM-1: the landscape it paints, its own screen bigger, its knobs and effects under your "
      "finger, firmware put on from a card, what it plays recorded to the card, and a desk clock between tunes.",
      (("see it", "voxbox/", True), ("get one", "voxbox/#get", False), ("lego tray", "voxbox/tray/", False))),
