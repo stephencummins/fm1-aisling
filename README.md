@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.9.1** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.10** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,15 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.10
+
+**The SMK-37 Elite mixes the session, and the quilt waits a little longer.**
+
+- **The quilt comes up after twenty seconds.** Left alone, the Aisling page used to turn into its quilt after ten. Twenty gives you time to look at the page first.
+- **On the SMK-37 Elite, the faders are the session's volumes.** When an Elite leads at [SESH](https://sesh.stephen8n.com/), its faders set how loud the other musicians play and K1 sets its own level, with a pint for each on the page. That is in [the Elite's 1.10](https://github.com/stephencummins/smk37-aisling/releases); the FM-1 has no faders.
+
+Nothing else changes on the FM-1: the sound, the pieces and what is saved are as in 1.9.1.
 
 ## What's new in 1.9.1
 
@@ -116,7 +125,7 @@ New screens, and a second sound pack.
 - **The Key and Chords pages on a keyboard.** Two octaves: the scale's notes lit, the root marked, the drone's notes under them. The Chords page shows the slot's chord large, its notes as voiced, and the eight slots below.
 - **The Sequence pages as step bars.** Each step a bar as high as its note, the playing step lit. The Repeats page shows each step's repeats outlined where they land, as tall as their level (Repeat A green, Repeat B blue).
 - **The REC grid** in the four colours, a row each, with the held notes named.
-- **A quilt.** Left alone for ten seconds, the Aisling page becomes a patchwork quilt, its own for each piece, a block pieced again every three seconds and at each chord, and stitched afresh at a new section. Touch anything and the page is back (and the touch still acts).
+- **A quilt.** Left alone for twenty seconds (ten before 1.10), the Aisling page becomes a patchwork quilt, its own for each piece, a block pieced again every three seconds and at each chord, and stitched afresh at a new section. Touch anything and the page is back (and the touch still acts).
 - **AISLING's own eight are dark** under Auto (they were light in 1.6 and 1.7).
 - The large page name flashes only on the pages that don't show it already.
 - The firmware's sound, its own eight pieces and what is saved are 1.7's.
