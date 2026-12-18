@@ -289,7 +289,12 @@ Bodhran playing a groove of its own instead of the pattern. A reel's is a bar of
 three (DUM-da-da); each bar is picked afresh, so it never sounds a loop: low strokes on the beat and pushed ahead of
 it, light high ones between, now and then a tap on the frame's edge or a soft swish of the hand across the skin, and
 at the end of a phrase, sometimes, a flourish (a reel's triplet, a jig's roll). It is quiet, well under the tune,
-and tuned to the key. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
+and tuned to the key. After those come **Darbuka**, the goblet drum of Turkish pop, made from the same drum: a short
+round *dum* in the middle of the skin, a bright *tek* at the rim and a lighter *ka* (on the keys: low keys dum, the
+top few tek, the very top ka), and **D. Duyek** and **D. Sofyan**, the Darbuka playing a groove of its own: Duyek is
+*dum tek . tek dum . tek .* over the bar, Sofyan *dum . te ke* twice, each bar picked afresh with ka filled in
+between as a player does, and a run into the bar line at a phrase's end. Unlike the Bodhran's it is loud, level with
+the tune. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
 it comes out of the drone after the Sequence. Motion changes its steps and octave jumps but never its length:
 an 8 against a 7 stays 8 against 7. And with **Motion**, at a change of section, Sequence 2 may move an octave up
 or down from where its Octave knob is set (at the range's ends, the other way), and back at the next change of
@@ -563,7 +568,11 @@ still does its job.
 ![The idle quilt: the Aisling page after 20 seconds untouched](img/screen-quilt.png)
 
 **HOME again: Key:** Tempo (60–160), Root, Mode (Minor, Major, Dorian, Mixolydian, Pentatonic minor and
-major, Phrygian, Lydian: the most common first), Transpose: how the sequences follow the chord. **Parallel**
+major, Phrygian, Lydian: the most common first; then the two six-note scales, the Blues, and four for Turkish
+music: **Hicaz**, **Harm min** (the harmonic minor), and **Rast** and **Ussak**, which have a major's and a minor's
+notes tuned as those makams are: Rast's third and seventh a little low, Ussak's second well under the piano's, a
+third of a tone below a whole step. Hicaz is tuned only slightly, so its chords stay sweet; every other mode is
+exactly as before), Transpose: how the sequences follow the chord. **Parallel**
 moves the whole shape by the chord's interval, as an analog sequencer transposed by a keyboard (it may leave
 the scale), **Diatonic** moves it by scale steps (it stays in the scale) and **Bed** doesn't move it (the
 chord changes under it). The screen shows the key large, its notes, and the scale on a keyboard of two octaves from C3: the notes
@@ -791,7 +800,7 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   Sequence 2's and 92 the Drone's, by its place on the layer's ALGORITHM, counting from 0: the Lead 0 Odyssey,
   1 Mini, 2 Flute, 3 Theremin, 4 Synthi, 5 Chanter, 6 Fiddle, 7 Voice, 8 Slide, 9 Patch; the Sequence 0 2600,
   1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch; Sequence 2 0 2600, 1 Moog, 2 Synthi,
-  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig; the
+  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig, 13 Darbuka, 14 D. Duyek, 15 D. Sofyan; the
   Drone 0 Organ, 1 Strings,
   2 Pipes, 3 Harmonium, 4 Glass, 5 Choir, 6 Patch. 127 gives the layer back the piece's own voice; any other
   value past the list is ignored. The voice holds through a change of piece, and the piece keeps its own: the
@@ -805,8 +814,9 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
   On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
   keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
-  gives Sequence 2's Bodhran its groove (as Bodh Reel and Bodh Jig do on the knob): 0 to 31 none (its pattern), 32 to
-  63 a jig's, 64 and up a reel's; not saved. The keys' hits have two voices of their own and
+  gives Sequence 2's drum its groove (as Bodh Reel, Bodh Jig, D. Duyek and D. Sofyan do on the knob): 0 to 31 none
+  (its pattern), 32 to 63 a jig's, 64 to 79 Duyek's, 80 to 95 Sofyan's, 96 and up a reel's (an AISLING before the
+  Darbuka plays a reel for 64 and up); either drum plays any of them; not saved. The keys' hits have two voices of their own and
   never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
   key's pluck cuts the quietest short, as the pattern's own next note would. From 1.9.1 the patterns take
   their own notes first, so a string played on the keys rings on under them. Not saved.
