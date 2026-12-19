@@ -20,7 +20,7 @@ vision), and a pun on *AI Synth Link*; [Saying the names](#saying-the-names) has
 by FartyPants, a Berlin School firmware: it keeps NACHTFAHRT's whole machine and changes what it plays. NACHTFAHRT
 is a fork of DUB-1, itself a fork of AMB-1, Charles Vestal's generative ambient firmware for the FM-1.
 
-**This is 1.10:** 1.9.1 with the quilt coming up after 20 seconds untouched, where it was 10. (On the SMK-37 Elite, 1.10 also makes the faders the volumes of a [SESH](#sesh-a-session-of-fm-1s) table.) 1.9.1 is 1.9 with a wind chime (the Atmosphere's **Chimes**, and the Wind Chimes sound pack), a Bouzouki that plays a triplet on the beat while a key is held at a session, its paired strings chorused, and harp notes on the keys that ring on under the patterns. 1.9 is 1.8.2 with [SESH](#sesh-a-session-of-fm-1s): FM-1s (and the SMK-37 Elite) that play together as a session band, one leading and the others following its chords and beat as their own instruments; a bodhrán groove (Sequence 2's **Bodh Reel** and **Bodh Jig**); and a softer Fiddle. 1.8.2 is 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Celtic blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
+**This is 1.10:** 1.9.1 with the quilt coming up after 20 seconds untouched, where it was 10. (On the SMK-37 Elite, 1.10 also makes the faders the volumes of a [SESH](#sesh-a-session-of-fm-1s) table.) 1.9.1 is 1.9 with a wind chime (the Atmosphere's **Chimes**, and the Wind Chimes sound pack), a Bouzouki that plays a triplet on the beat while a key is held at a session, its paired strings chorused, and harp notes on the keys that ring on under the patterns. 1.9 is 1.8.2 with [SESH](#sesh-a-session-of-fm-1s): FM-1s (and the SMK-37 Elite) that play together as a session band, one leading and the others following its chords and beat as their own instruments; a bodhrán groove (Sequence 2's **Bodh Reel** and **Bodh Jig**); and a softer Fiddle. 1.8.2 is 1.8 with the screen drawn again around a harp: the five layers' meters are its strings, the two sequences are on its neck and pillar, notes rise as it plays, the knobs are torcs, Sequence 2 is purple and the quilt has Irish blocks (see [the screen](#4-the-screen)). Nothing else changed: the sound, the pieces and what is saved are 1.8's. 1.8 is 1.7 with new screens: green, white and orange with dark blue, Fraunces for the big type, a large dial while you turn a knob, the Key and Chords pages on a keyboard, the Sequence pages as step bars (the Repeats page shows where the repeats land), and a patchwork quilt that the Aisling page pieces when it is left alone; and a second [sound pack](#sound-packs), Still Air, eight ambient pieces. The firmware's sound, its own eight pieces and what is saved are 1.7's. 1.7 is 1.6.1 with a [RUN4 mode](#run4): tap OCT− and OCT+ together and the FM-1 controls RUN4 – Tape & Texture Machine on an iPad, while AISLING plays on. 1.6.1 is 1.6 with a richer screen (the panel is started with M-VAVE's own full settings, so black is stronger and the colours are not pale). 1.6 is 1.5 (the journey through the pieces, the day and the weather, PERFORM's 27 effects, a screen you can set dark or light, and [sound packs](#sound-packs) of eight more pieces beside AISLING's own eight) with sounds of your own: a [Patch](#5-the-layers) voice on the Drone, both Sequences and the Lead, which a pack's piece brings with it. It runs
 on the FM-1 (install it from the web installer) and in the browser emulator, from the same code.
 
 ![A drawing of the FM-1 running AISLING, each control labelled with what it does: the Controls section below says the same in words](img/fm1-panel.svg "The FM-1 (a drawing), running AISLING, each control labelled")
@@ -122,7 +122,7 @@ second.
 | REC | A tap: hold (the echo and the cloud repeat what they hold). Held: the effects grid |
 | EDIT | A tap: the Chords page. Held: the next chord, on the next bar. Held on (1.5 s): new chords |
 | SEL | A tap: PERFORM; another tap: back to the page you came from. Held: **Lock** (the sequences stop varying, each pass as the last, until SEL is held again; not saved) |
-| HOME | The Aisling page; again, the Key page. Held on (1.5 s): a shake of every layer. Held, with OCT− or OCT+: undo or redo |
+| HOME | The Aisling page; again, the Key page; again, Bar & Just. Held on (1.5 s): a shake of every layer. Held, with OCT− or OCT+: undo or redo |
 | ENV | The Drone; again, its sound page; again, its Move page |
 | ARP | The Sequence; again, its sound page; again, its Repeats; again, its Move page |
 | LFO | The Lead; again, its sound page; again, its style page; again, its Move page |
@@ -291,8 +291,8 @@ it, light high ones between, now and then a tap on the frame's edge or a soft sw
 at the end of a phrase, sometimes, a flourish (a reel's triplet, a jig's roll). It is quiet, well under the tune,
 and tuned to the key. After those come **Darbuka**, the goblet drum of Turkish pop, made from the same drum: a short
 round *dum* in the middle of the skin, a bright *tek* at the rim and a lighter *ka* (on the keys: low keys dum, the
-top few tek, the very top ka), and **D. Duyek** and **D. Sofyan**, the Darbuka playing a groove of its own: Duyek is
-*dum tek . tek dum . tek .* over the bar, Sofyan *dum . te ke* twice, each bar picked afresh with ka filled in
+top few tek, the very top ka), and **D. Düyek** and **D. Sofyan**, the Darbuka playing a groove of its own: Düyek is
+*dum tek . tek dum . tek .* over the bar, Sofyan *dum* held for two beats then *te ke*, once a bar, each bar picked afresh with ka filled in
 between as a player does, and a run into the bar line at a phrase's end. Unlike the Bodhran's it is loud, level with
 the tune. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
 it comes out of the drone after the Sequence. Motion changes its steps and octave jumps but never its length:
@@ -560,7 +560,7 @@ Rate and Intro (see [The arc and the filter motion](#6-the-arc-and-the-filter-mo
 opens, a resonant high-pass), Evolve (how often the sequences change
 a step), Motion (how much they change, and how quickly the sections move; 0: Flow for ever), Drift (bars
 per chord: 2–64, or Hold). ALGORITHM: Evolve's timing (see [Nudges](#3-controls)). Leave the page untouched
-for 20 seconds (10 before 1.10) and the screen turns into a quilt (since 1.8): patchwork blocks and, since 1.8.2, two Celtic ones (a knot's crossing and a ringed cross, about two blocks in three) in green, orange, white and purple, each piece of
+for 20 seconds (10 before 1.10) and the screen turns into a quilt (since 1.8): patchwork blocks and, since 1.8.2, two Irish ones (a knot's crossing and a ringed cross, about two blocks in three) in green, orange, white and purple, each piece of
 music its own quilt, a block pieced again every 3 seconds and at each chord and the whole stitched again at a new section, greener
 while the Drone leads and more orange while the Sequence does. Any knob, key or button brings the page back and
 still does its job.
@@ -569,8 +569,8 @@ still does its job.
 
 **HOME again: Key:** Tempo (60–160), Root, Mode (Minor, Major, Dorian, Mixolydian, Pentatonic minor and
 major, Phrygian, Lydian: the most common first; then the two six-note scales, the Blues, and four for Turkish
-music: **Hicaz**, **Harm min** (the harmonic minor), and **Rast** and **Ussak**, which have a major's and a minor's
-notes tuned as those makams are: Rast's third and seventh a little low, Ussak's second well under the piano's, a
+music: **Hicaz**, **Harm min** (the harmonic minor), and **Rast** and **Uşşak**, which have a major's and a minor's
+notes tuned as those makams are: Rast's third and seventh a little low, Uşşak's second well under the piano's, a
 third of a tone below a whole step. Hicaz is tuned only slightly, so its chords stay sweet; every other mode is
 exactly as before), Transpose: how the sequences follow the chord. **Parallel**
 moves the whole shape by the chord's interval, as an analog sequencer transposed by a keyboard (it may leave
@@ -578,6 +578,15 @@ the scale), **Diatonic** moves it by scale steps (it stays in the scale) and **B
 chord changes under it). The screen shows the key large, its notes, and the scale on a keyboard of two octaves from C3: the notes
 in the scale lit green, the root's in the Drone's green, a bar on each note the Drone is playing (since 1.8). Turn
 Root or Mode and the keyboard shows the new scale at once.
+
+**HOME a third time: Bar & Just** (since 1.11). **Bar**: **4/4** (sixteen sixteenths, as every piece before), **Slip
+jig** (nine eighths in threes) or **Aksak** (nine eighths as two, two, two and three, the Turkish limping bar); it
+changes at the next bar line. **Just** (just intonation, tuning by simple ratios): **Off**, the usual equal
+temperament (twelve equal semitones), or **On**, every note of the mode tuned to the key's root, where the drone
+sits, by 5-limit ratios (fifth 3/2, major third 5/4, minor third 6/5 and so on), so the notes ring still against
+the drone instead of beating (a slow wobble). The home chord is sweeter; a chord a step above it (E minor in
+D) has a fifth a little flat, as a fixed-tuned instrument would. The makams (Hicaz, Rast, Uşşak) keep their own
+tuning either way. Both are saved with each piece, and a pack can set them (`"BAR"`, `"JUST"`).
 
 **ENV: Drone:** Pedal (the root an octave under), Reso (on Choir: how sharp its formants are, too), Phaser,
 Attack. **Its sound:** Colour (darker or brighter, and the voices' detune; on Choir its vowel), Release, Reverb,
@@ -800,7 +809,7 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   Sequence 2's and 92 the Drone's, by its place on the layer's ALGORITHM, counting from 0: the Lead 0 Odyssey,
   1 Mini, 2 Flute, 3 Theremin, 4 Synthi, 5 Chanter, 6 Fiddle, 7 Voice, 8 Slide, 9 Patch; the Sequence 0 2600,
   1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch; Sequence 2 0 2600, 1 Moog, 2 Synthi,
-  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig, 13 Darbuka, 14 D. Duyek, 15 D. Sofyan; the
+  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig, 13 Darbuka, 14 D. Düyek, 15 D. Sofyan; the
   Drone 0 Organ, 1 Strings,
   2 Pipes, 3 Harmonium, 4 Glass, 5 Choir, 6 Patch. 127 gives the layer back the piece's own voice; any other
   value past the list is ignored. The voice holds through a change of piece, and the piece keeps its own: the
@@ -814,8 +823,8 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
   On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
   keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
-  gives Sequence 2's drum its groove (as Bodh Reel, Bodh Jig, D. Duyek and D. Sofyan do on the knob): 0 to 31 none
-  (its pattern), 32 to 63 a jig's, 64 to 79 Duyek's, 80 to 95 Sofyan's, 96 and up a reel's (an AISLING before the
+  gives Sequence 2's drum its groove (as Bodh Reel, Bodh Jig, D. Düyek and D. Sofyan do on the knob): 0 to 31 none
+  (its pattern), 32 to 63 a jig's, 64 to 79 Düyek's, 80 to 95 Sofyan's, 96 and up a reel's (an AISLING before the
   Darbuka plays a reel for 64 and up); either drum plays any of them; not saved. The keys' hits have two voices of their own and
   never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
   key's pluck cuts the quietest short, as the pattern's own next note would. From 1.9.1 the patterns take
