@@ -1627,6 +1627,8 @@ def main(pkg, version, out, smk37=None, fx1=None):
     (out / "packs").mkdir()
     for f in ("packs.js", "packfile.js", "worklet.js"):
         shutil.copy2(SRC / "web" / "packs" / f, out / "packs" / f)
+    if (SRC / "web" / "packs" / "img").is_dir():       # the pieces' pictures (a piece's "picture" in its pack)
+        shutil.copytree(SRC / "web" / "packs" / "img", out / "packs" / "img")
     (out / "packs" / "index.html").write_text(stamp((SRC / "web" / "packs" / "index.html").read_text(encoding="utf-8"), "../", "packs"),
                                               encoding="utf-8")
     listed = []

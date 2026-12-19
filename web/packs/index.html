@@ -35,6 +35,10 @@
 .pk-piece.sinner .pk-ico { stroke: #e9a23b; }
 .pk-piece.saint .pk-ico { stroke: var(--brand-green); }
 .pk-piece h3 { grid-column: 2; }
+.pk-piece .pk-pic { grid-column: 1 / -1; grid-row: 1; display: block; width: calc(100% + 28px); height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: -12px -14px 6px; border-bottom: 1px solid var(--brand-rule); }
+.pk-piece.has-pic .pk-play, .pk-piece.has-pic .pk-ico { grid-row: 2 / span 2; }
+.pk-piece.has-pic h3 { grid-row: 2; }
+.pk-piece.has-pic .pk-meta { grid-row: 3; }
 .pk-piece .pk-meta { grid-column: 2; }
 .pk-play { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor; background: none;
            color: inherit; font: 400 16px/1 var(--brand-mono); cursor: pointer; }
