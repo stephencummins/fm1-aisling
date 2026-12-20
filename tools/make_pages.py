@@ -516,17 +516,19 @@ __NEWS__
 
 <section class="mg-feat band" id="v111" aria-labelledby="v111h">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">1.11</div>
-<div><p class="mg-kick">What's new · AISLING 1.11 · December 2026</p><h2 id="v111h">Bosphorus</h2></div></div>
-<p class="mg-stand">AISLING learns <em>Turkish music</em>: a darbuka, the makams, a bar of nine, and eight new pieces by the water.</p>
+<div><p class="mg-kick">What's new · AISLING 1.11 · December 2026</p><h2 id="v111h">Three traditions</h2></div></div>
+<p class="mg-stand">AISLING's Irish music, now with <em>Turkish</em> and <em>Punjabi</em>: a darbuka and the makams, a dhol and a tumbi, a bar of nine, and two new packs.</p>
 <ul>
 <li><b>The Darbuka.</b> The goblet drum of Turkish pop on Sequence 2, made from a real one's sound: a round dum, a ringing tek. It plays Düyek and Sofyan, and a kanun takes the harp's place on the screen.</li>
 <li><b>The makams.</b> Hicaz, the harmonic minor, and Rast and Uşşak with their notes tuned between the piano's, as they are played.</li>
 <li><b>A bar of nine.</b> Aksak, the limping two-two-two-three, on a new Bar &amp; Just page, with just intonation against the drone.</li>
 <li><b>Rolls.</b> Hold a key on the drum and it rolls quietly under the music.</li>
 <li><b>The Bosphorus pack.</b> Galata, Taksim, Bebek, Moda, Balat, Pera, Cihangir and Marmara.</li>
+<li><b>The Dhol and the Tumbi.</b> The barrel drum of bhangra, playing the swung chaal, with a dhol on the screen; and the bright one-string tumbi, picking its notes three times.</li>
+<li><b>The Mela pack.</b> Mela, Akhara, Pind, Saun, Lohri, Mahiya, Chann and Supna.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Bosphorus</a> <a class="btn" href="https://sesh.stephen8n.com/">The tea house at SESH</a></p>
-<p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.11 too, on <a href="smk37/">its own page</a>. Checked by Turkish musicians and listeners: thanks to kingstannis, and hrs and their musician friend.</p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Bosphorus and Mela</a> <a class="btn" href="https://sesh.stephen8n.com/">The tea house and the rooftop at SESH</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.11 too, on <a href="smk37/">its own page</a>. Checked by Turkish musicians and listeners: thanks to kingstannis, and hrs and their musician friend. Mela was made by an outsider to the music: corrections from Punjabi musicians and listeners are very welcome.</p>
 </section>
 
 <section class="mg-feat band" id="v110" aria-labelledby="v110h">

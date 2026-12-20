@@ -79,7 +79,7 @@ The file is one JSON object: the pack's own details, then its eight pieces.
 The builder works out the pack's **level**: 2 if every piece uses AISLING's own voices (AISLING 1.5 or later plays
 it), 3 if any piece has a sound of its own (1.6 or later), 4 if any piece uses the Chimes Atmosphere (1.9.1
 or later), 5 if any piece is in a bar of nine (`"BAR"`), 6 if any piece uses a Turkish mode (Hicaz, Harm min, Rast, Uşşak),
-the Darbuka or Just (`"JUST": "On"`, just intonation against the drone) (all: AISLING 1.11 or later), 7 if any piece uses the Dhol (AISLING 1.12 or later). An FM-1 with an older AISLING refuses the pack and the page
+the Darbuka or Just (`"JUST": "On"`, just intonation against the drone) (all: AISLING 1.11 or later), 7 if any piece uses the Dhol (AISLING 1.11 or later). An FM-1 with an older AISLING refuses the pack and the page
 says why.
 
 ---

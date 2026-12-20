@@ -72,7 +72,7 @@ Installing another firmware may lose what AISLING saved. AISLING uses no samples
 
 ## What's new in 1.11
 
-**A Turkish AISLING: the Darbuka, the makams, a bar of nine, and the Bosphorus pack.**
+**Three traditions: AISLING's Irish music, now with Turkish and Punjabi. A darbuka and the makams, a dhol and a tumbi, a bar of nine, and two new packs, Bosphorus and Mela.**
 
 - **The Darbuka.** Sequence 2's new drum, the goblet drum of Turkish pop: a round *dum*, a bright *tek* at the rim and a light *ka*, with the thin metal ring of a real one. It plays the Düyek and Sofyan grooves (D. Düyek, D. Sofyan on the knob), and when it plays, a kanun stands on the screen in the harp's place.
 - **Four Turkish modes.** Hicaz, the harmonic minor, and Rast and Uşşak tuned as the makams are (from the Turkish 53-comma system: Rast's third and seventh a little low, Uşşak's second well under the piano's). Hicaz is tuned only slightly, so its chords stay sweet.
@@ -81,8 +81,13 @@ Installing another firmware may lose what AISLING saved. AISLING uses no samples
 - **Rolls.** Hold a key on the Darbuka or the Bodhran and it rolls quietly under the music, as a player's fingers do, until you let go.
 - **The Bosphorus pack.** Eight pieces of Turkish dance-pop: Galata, Taksim, Bebek, Moda, Balat, Pera, Cihangir and Marmara. Needs 1.11.
 - **Ş and ü on the screen**, so Uşşak and Düyek are spelled as they should be.
+- **The Dhol.** Sequence 2's other new drum, the barrel drum of Punjabi folk and bhangra: a deep bass skin under the bent stick and a bright treble one under the cane. **Dh. Chaal** plays the chaal, bhangra's swung beat of eight strokes, and a dhol takes the harp's place on the screen.
+- **The Tumbi.** A new voice for the Sequence, the bright single-string tumbi, picking its accented notes three times, TU-tu-tu.
+- **Lead in 0.** The tune from the first bar, with no breath before it.
+- **The Mela pack.** Eight pieces inspired by Punjabi folk and bhangra: Mela, Akhara, Pind, Saun, Lohri, Mahiya, Chann and Supna. Needs 1.11. Made by an outsider to the music: corrections from Punjabi musicians and listeners are very welcome.
+- **A picture for each pack piece** on the Packs page.
 
-Your saved pieces and your pack stay: older saves come forward as they were, with 4/4 and Just off. AISLING's own eight pieces sound as in 1.10. At [SESH](https://sesh.stephen8n.com/) there is a tea house by the Bosphorus to play in.
+Your saved pieces and your pack stay: older saves come forward as they were, with 4/4 and Just off. AISLING's own eight pieces sound as in 1.10. At [SESH](https://sesh.stephen8n.com/) there is a tea house by the Bosphorus to play in, and a rooftop in Punjab.
 
 Thanks to the Turkish musicians and listeners who checked the draft and made it sound right: kingstannis, and hrs and their musician friend.
 
