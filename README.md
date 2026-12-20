@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.10** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.11** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,22 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.11
+
+**A Turkish AISLING: the Darbuka, the makams, a bar of nine, and the Bosphorus pack.**
+
+- **The Darbuka.** Sequence 2's new drum, the goblet drum of Turkish pop: a round *dum*, a bright *tek* at the rim and a light *ka*, with the thin metal ring of a real one. It plays the Düyek and Sofyan grooves (D. Düyek, D. Sofyan on the knob), and when it plays, a kanun stands on the screen in the harp's place.
+- **Four Turkish modes.** Hicaz, the harmonic minor, and Rast and Uşşak tuned as the makams are (from the Turkish 53-comma system: Rast's third and seventh a little low, Uşşak's second well under the piano's). Hicaz is tuned only slightly, so its chords stay sweet.
+- **A bar of nine.** HOME a third time opens a new page, Bar & Just. Bar: 4/4 as before, a slip jig (nine in threes) or Aksak, the Turkish limping bar (two, two, two and three), with the Darbuka's own aksak.
+- **Just intonation.** On the same page, Just tunes every note to the drone by simple ratios, so it rings still instead of beating. Off by default; saved with each piece.
+- **Rolls.** Hold a key on the Darbuka or the Bodhran and it rolls quietly under the music, as a player's fingers do, until you let go.
+- **The Bosphorus pack.** Eight pieces of Turkish dance-pop: Galata, Taksim, Bebek, Moda, Balat, Pera, Cihangir and Marmara. Needs 1.11.
+- **Ş and ü on the screen**, so Uşşak and Düyek are spelled as they should be.
+
+Your saved pieces and your pack stay: older saves come forward as they were, with 4/4 and Just off. AISLING's own eight pieces sound as in 1.10. At [SESH](https://sesh.stephen8n.com/) there is a tea house by the Bosphorus to play in.
+
+Thanks to the Turkish musicians and listeners who checked the draft and made it sound right: kingstannis, and hrs and their musician friend.
 
 ## What's new in 1.10
 

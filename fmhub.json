@@ -1,5 +1,5 @@
 {
-  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along. New in 1.9.1: a wind chime, with a sound pack of eight pieces built on it. And SESH: several FM-1s play together as a pub session band, one leading, the others following as fiddle, bouzouki, bodhrán, pipes and whistle.",
+  "what": "Irish ambient music that plays itself for ever: harps, flute and drone. Eight pieces to steer, or play along. New in 1.11: a Turkish AISLING, with a darbuka, the makams, a bar of nine and the Bosphorus pack of eight pieces. And SESH: several FM-1s play together as a session band, one leading, the others following.",
   "author": "CU_STE",
   "kinds": ["synth"],
   "play": "https://stephencummins.github.io/fm1-aisling/emu/",
