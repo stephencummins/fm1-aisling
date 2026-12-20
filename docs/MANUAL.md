@@ -822,7 +822,7 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   that beat's full pick, its two light ones following, so a new note each beat plays the whole figure. A hand's plucks sound from the first bar, before the layer comes in, and at no less
   than 40 of its level, so a piece whose Sequence 2 is silent still has a drum for the keys; a mute silences them.
   On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
-  keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. CC 93
+  keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. From 1.11 a key held on the Bodhran or the Darbuka rolls, as a player's fingers do, until it is let go: two strokes a sixteenth (on the Darbuka the key's stroke and the other hand's lighter ka in turn), quietly under the music, swelling a little as it goes, starting after a sixteenth and a half held, so a tap is still one stroke. CC 93
   gives Sequence 2's drum its groove (as Bodh Reel, Bodh Jig, D. Düyek and D. Sofyan do on the knob): 0 to 31 none
   (its pattern), 32 to 63 a jig's, 64 to 79 Düyek's, 80 to 95 Sofyan's, 96 and up a reel's (an AISLING before the
   Darbuka plays a reel for 64 and up); either drum plays any of them; not saved. The keys' hits have two voices of their own and
