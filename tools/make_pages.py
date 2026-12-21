@@ -69,7 +69,7 @@ from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the pa
 REPO = "https://github.com/stephencummins/fm1-aisling"
 FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "1.1"           # its release
 FX1_SHA256 = "41ae37d3d478737c73df32b87de1661d3cb7efd8883319f5b26c2baa011e0d1c"           # aislingfx-1.1.fwsc, its asset
-SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.11"  # the Elite's
+SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.11.1"  # the Elite's
 BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>'
 
 LANDING = """<!doctype html>
@@ -527,7 +527,7 @@ __NEWS__
 <li><b>The Dhol and the Tumbi.</b> The barrel drum of bhangra, playing the swung chaal, with a dhol on the screen; and the bright one-string tumbi, picking its notes three times.</li>
 <li><b>The Mela pack.</b> Mela, Akhara, Pind, Saun, Lohri, Mahiya, Chann and Supna.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Bosphorus and Mela</a> <a class="btn" href="https://sesh.stephen8n.com/">The tea house and the rooftop at SESH</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="packs/">Hear Bosphorus and Mela</a> <a class="btn" href="https://sesh.stephen8n.com/">The tea house and the rooftop at SESH</a></p>
 <p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.11 too, on <a href="smk37/">its own page</a>. Checked by Turkish musicians and listeners: thanks to kingstannis, and hrs and their musician friend. Mela was made by an outsider to the music: corrections from Punjabi musicians and listeners are very welcome.</p>
 </section>
 
@@ -540,7 +540,7 @@ __NEWS__
 <li><b>A pint each.</b> The SESH page shows every volume as a pint of stout under its musician: the fuller the glass, the louder they play. Drag a pint, or move a fader; they stay in step.</li>
 <li><b>A slower quilt.</b> On the FM-1 and the Elite, the quilt now comes up after twenty seconds untouched, where it was ten.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a></p>
 <p class="mg-small">Your saved pieces and your pack stay. The faders are the SMK-37 Elite's, on <a href="smk37/">its own page</a>; the FM-1's 1.10 is the slower quilt.</p>
 </section>
 
@@ -554,7 +554,7 @@ __NEWS__
 <li><b>A Bouzouki in time.</b> At a session, hold a key and it plays TU-tu-tu on every beat with the lead. Press on the beat and that is the first of the three. Its paired strings chorus now, as a real one's do.</li>
 <li><b>Harp notes that ring on.</b> A note you hold is no longer cut short by the pattern under it.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Wind Chimes</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="packs/">Hear Wind Chimes</a></p>
 <p class="mg-small">Your saved pieces and your pack stay. The FM-1 holds one pack at a time. The SMK-37 Elite has 1.9.1 too, on <a href="smk37/">its own page</a>.</p>
 </section>
 
@@ -570,7 +570,7 @@ __NEWS__
 <li><b>A bodhrán that plays like a person.</b> Low strokes on and ahead of the beat, light ones between, a tap on the rim, a swish of the hand, a reel's or a jig's. On one FM-1 too: Sequence 2's ALGORITHM, past Patch, Bodh Reel and Bodh Jig.</li>
 <li><b>A softer Fiddle.</b> Less bow hiss, a gentle top cut.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="https://youtu.be/3WLmoJip0GA">Watch on YouTube</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="https://youtu.be/3WLmoJip0GA">Watch on YouTube</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
 <p class="mg-small">Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. Every device needs 1.9 or later (the Elite's is on <a href="smk37/">its own page</a>).</p>
 </div>
 <figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The music is AISLING's own engine; the voice is generated (Gemini).</figcaption></figure>
@@ -591,7 +591,7 @@ __NEWS__
 <li><b>Torcs, ogham and a triskele.</b> The knobs are twisted rings, the phrase's bars are ogham strokes, and a green triskele goes before every page's name.</li>
 <li><b>Purple, and a more Celtic quilt.</b> Sequence 2 is purple now; the quilt has knots and ringed crosses among its patchwork.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="emu/">Try it in the browser</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="emu/">Try it in the browser</a></p>
 <p class="mg-small">Only the look changed: the sound, the pieces and what is saved are 1.8's. There is no FM-1 1.8.1; that number is the SMK-37 Elite's.</p>
 </div>
 <figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
@@ -621,7 +621,7 @@ __NEWS__
 <li><b>A quilt.</b> Leave the Aisling page alone and it becomes a patchwork quilt, its own for each piece, a block pieced again every few seconds. Touch anything and it's back.</li>
 <li><b>Still Air.</b> Choir and wind, a waterphone under the ice, harp in the rain, a harbour at night. Needs 1.6 or later; <a href="packs/make/">make your own pack</a> too.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Still Air</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="packs/">Hear Still Air</a></p>
 <p class="mg-small">The sound, AISLING's own eight pieces and what is saved are 1.7's. Played on one FM-1 as it was built.</p>
 </div>
 <figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
@@ -645,7 +645,7 @@ __NEWS__
 <li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
 <li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="manual/#run4">How it works</a></p>
 <p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its lights are untried. Not in the browser emulator or the plugin.</p>
 </div>
 <figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
@@ -708,7 +708,7 @@ __NEWS__
 <li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
 <li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install 1.11</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.11.1</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
 <p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
 </section>
 
