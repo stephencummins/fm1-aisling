@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.11** (see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.11.1** (1.11 with the kanun better to play by hand at a session: [the notes](docs/RELEASE-1.11.1.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
