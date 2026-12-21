@@ -551,6 +551,13 @@
       ico.append(path);
       li.append(b, ico, el("h3", null, pc.name),
         el("p", "pk-meta", `${(p.sides || ["Light", "Dark"])[pc.side === "saint" ? 0 : 1]} · ${pc.key} ${pc.mode} · ${pc.tempo} bpm`));
+      if (pc.picture && /^([a-z0-9-]+\/)?[a-z0-9-]+\.(webp|jpg|png)$/.test(pc.picture)) {   // the site's packs only: a picture of the piece's place
+        const img = el("img", "pk-pic");
+        img.src = `img/${pc.picture}`; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+        img.width = 840; img.height = 560;
+        li.classList.add("has-pic");
+        li.prepend(img);
+      }
       if (pc.about) li.append(el("p", "pk-what", pc.about));
       const plus = el("button", "btn pk-addp", "Add to my FM-1");
       plus.hidden = true;
