@@ -121,7 +121,7 @@ Saved pieces and packs stay. The SMK-37 Elite's 1.9.1 is [its own release](https
 - **A softer Fiddle.** Less bow hiss and bridge, a gentle top cut.
 - **MIDI in for playing along:** CC 7 volume, 85 a leader's chord, 86 layers out, 87 the Lead for the keys alone, 88 to 92 a layer's voice and what the keys play, 93 the bodhrán's groove. While following, the screen shows SESH under the chord. The [manual](docs/MANUAL.md#sesh-a-session-of-fm-1s) has the details.
 
-Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. The SMK-37 Elite's 1.9 is [its own release](https://github.com/stephencummins/smk37-aisling/releases). Slip jigs (9/8) aren't possible: AISLING's bar is always sixteen sixteenths.
+Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. The SMK-37 Elite's 1.9 is [its own release](https://github.com/stephencummins/smk37-aisling/releases). In 1.9 a bar was always sixteen sixteenths, so slip jigs (9/8) waited for 1.11.
 
 ## What's new in 1.8.2
 
