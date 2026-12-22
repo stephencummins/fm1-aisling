@@ -2438,6 +2438,39 @@ static void test_tumbi_loop(void)
     printf("  tumbi loop: %u plucks in 4 s held on the Bouzouki, %u on the Tumbi\n", n[0], n[1]);
 }
 
+/* (koto) the Koto: the knob's name; stopped or playing, a tap one string, a key held the five of its chord, and no
+ * more; let go in the roll, it stops there. In bounds */
+static void test_koto(void)
+{
+    char nm[16];
+    int k;
+    en_param_text(P_SVOICE, EN_SV_KOTO, nm);
+    CHECK(!strcmp(nm, "Koto"), "test_koto: the knob's name %s", nm);
+    for (k = 0; k < 2; k++) {
+        uint32_t tap, part, held;
+        fresh();
+        shipped(0);
+        en_set(P_SEQ, 0);
+        en_set(P_SVOICE, EN_SV_KOTO);
+        en_keys(1);
+        en_play(k);
+        run(0.3f);
+        peak = 0.0f, bad = 0;
+        en_ks_struck = 0;
+        en_lead_key(0, 1), run(0.08f), en_lead_key(0, 0), run(1.0f);
+        tap = en_ks_struck, en_ks_struck = 0;
+        en_lead_key(0, 1), run(0.27f), en_lead_key(0, 0), run(1.0f);
+        part = en_ks_struck, en_ks_struck = 0;
+        en_lead_key(0, 1), run(3.0f), en_lead_key(0, 0), run(1.0f);
+        held = en_ks_struck;
+        CHECK(tap == 1u && part == 3u && held == 5u, "test_koto: %s, %u strings a tap, %u let go in the roll, %u held",
+              k ? "playing" : "stopped", tap, part, held);
+        CHECK(!bad && peak < 1.0f && peak > 0.02f, "test_koto: %d out of bounds (peak %.3f, %d bad)", k, (double)peak, bad);
+        printf("  koto %s: %u, %u, %u strings, peak %.2f\n", k ? "playing" : "stopped", tap, part, held, (double)peak);
+        en_keys(0);
+    }
+}
+
 /* (1.11) the algoza: the Flute with the Dhol on Sequence 2 sounds its second whistle; with the Darbuka, or on the
  * Chanter with the Dhol, never. In bounds. */
 extern uint32_t en_algoza_n;
@@ -2855,10 +2888,10 @@ int main(void)
             CHECK(!strcmp(t, "Patch"), "test_voices_listed: drone voice 6 %s (Patch)", t);
             en_param_text(P_LVOICE, 9, t);
             CHECK(!strcmp(t, "Patch"), "test_voices_listed: lead voice 9 %s (Patch)", t);
-            CHECK(en_param_info(P_SVOICE)->hi == 9 && en_param_info(P_S2VOICE)->hi == 17,   /* (SESH: the two grooves
+            CHECK(en_param_info(P_SVOICE)->hi == EN_SV_KOTO && en_param_info(P_S2VOICE)->hi == 17,   /* (SESH: the two grooves
                                                   * after Sequence 2's Patch; then the Darbuka and its two; the
                                                   * Dhol and its chaal) */
-                  "test_voices_listed: hi %d, %d (9, 17)", en_param_info(P_SVOICE)->hi, en_param_info(P_S2VOICE)->hi);
+                  "test_voices_listed: hi %d, %d (10, 17)", en_param_info(P_SVOICE)->hi, en_param_info(P_S2VOICE)->hi);
             en_param_text(P_S2VOICE, EN_S2_DHOL, t);
             CHECK(!strcmp(t, "Dhol"), "test_voices_listed: seq2 voice %d %s (Dhol)", EN_S2_DHOL, t);
             en_param_text(P_S2VOICE, EN_S2_DHOL + 1, t);
@@ -4519,6 +4552,7 @@ int main(void)
     test_kanun();
     test_algoza();
     test_tumbi_loop();
+    test_koto();
     test_density_drift();
     {
         uint32_t ons;

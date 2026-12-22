@@ -307,13 +307,15 @@ static char *itoa_s(int v, char *b)
 #define SV_DULC 8
 #define SV_BODH 9
 #define SV_PATCH 10                              /* (1.6) the player's own: an oscillator voice, after the strings */
+#define SV_KOTO 11                               /* (koto) a string, the Sequence's knob's last */
 #define SV_STRUNG(v) ((v) >= SV_PLUCK && (v) != SV_PATCH)   /* (a string or the drum) */
 #define SV_LINE(v) (SV_STRUNG(v) && (v) != SV_BODH)              /* (a string: ks_line) */
 static int sv_of(int l, int v)
 {
     if (l)
         return (unsigned)v < EN_NS2V ? v : v < EN_NS2K ? SV_BODH : 0;   /* (SESH: the grooves the Bodhran) */
-    return (unsigned)v < EN_NSV ? (v == EN_NSV - 1 ? SV_PATCH : v >= 5 ? v + 1 : v) : v == EN_SV_TUMBI ? SV_BOUZ : 0;
+    return (unsigned)v < EN_NSV ? (v == EN_NSV - 1 ? SV_PATCH : v >= 5 ? v + 1 : v) : v == EN_SV_TUMBI ? SV_BOUZ :
+           v == EN_SV_KOTO ? SV_KOTO : 0;
 }
 
 void en_param_text(int i, int v, char *b)
@@ -327,7 +329,7 @@ void en_param_text(int i, int v, char *b)
     else if (i == P_CVOICE)
         s = EN_CV_NAME[(unsigned)v < EN_NCV ? v : 0];
     else if (i == P_SVOICE)
-        s = v == EN_SV_TUMBI ? "Tumbi" : EN_SV_NAME[sv_of(0, v)];
+        s = v == EN_SV_TUMBI ? "Tumbi" : v == EN_SV_KOTO ? "Koto" : EN_SV_NAME[sv_of(0, v)];
     else if (i == P_LVOICE)
         s = EN_BV_NAME[(unsigned)v < EN_NBV ? v : 0];
     else if (i == P_S2VOICE)
@@ -1665,6 +1667,7 @@ static pluck_t pluck[NPLUCK];
 /* each pluck's MIDI channel (the status's low nibble): the Sequence's 2, Sequence 2's 4; (SESH) the keys' over them 5
  * and 6, so whoever listens can tell a hand from the pattern */
 #define PL_CH(v) ((v)->hand ? 4u + (v)->layer : (v)->layer ? 3u : 1u)
+#define PL_HAND_KOTO 5                           /* (koto) the Koto's: its chord's five strings, one left the pattern */
 #define PL_HAND_MAX 3                            /* (SESH) the keys' plucks in the pattern's voices at once, at most */
 
 /* (the voices batch, item 2) Pluck: a plucked string, Karplus-Strong. After fm1_open's third_party/synth/pluck.c
@@ -1853,12 +1856,17 @@ static void ks_strike(pluck_t *v, int16_t *line)
  * the pick), or a hammer (a narrow raised cosine near the end, little noise) and over it a clang, two inharmonic
  * partials (x2.76, x5.4: a struck bar's) dying in ~12 ms (render_ks2). Cutoff the burst's brightness, Decay how long
  * it rings (KS2_RING times the other voices' at 48, longer low, shorter high), Accent its level, as the Harp's */
-static const float KS2_S[2] = {0.42f, 0.27f}, KS2_RING[2] = {2.5f, 4.0f}, KS2_CENTS[2] = {2.0f, 1.25f},
-                   KS2_GAIN[2] = {1.42f, 0.8f},   /* (heard as loud as the Harp at 48, its first 186 ms in dB(A),
+static const float KS2_S[3] = {0.42f, 0.27f, 0.24f}, KS2_RING[3] = {2.5f, 4.0f, 24.0f}, KS2_CENTS[3] = {2.0f, 1.25f, 0.4f},
+                   KS2_GAIN[3] = {1.42f, 0.8f, 1.0f},   /* (heard as loud as the Harp at 48, its first 186 ms in dB(A),
                                                   * the tests: the Dulcimer's hammer bright, so less power) */
-                   KS2_ONE[2] = {1.3f, 3.2f},      /* (one string, low: heard as loud as the two) */
-                   KS2_TILT[2] = {1.8f, 2.6f};     /* (dB an octave, 36 .. 72: the Harp's dark, heard louder up
+                   KS2_ONE[3] = {1.3f, 3.2f, 1.3f},      /* (one string, low: heard as loud as the two) */
+                   KS2_TILT[3] = {1.8f, 2.6f, 1.8f};     /* (dB an octave, 36 .. 72: the Harp's dark, heard louder up
                                                   * high; theirs brighter, less so) */
+/* (koto) the Koto: one string, as its two directions of swing: across the bridge, bright and soon gone (KO_FAST of the
+ * other's ring), and along it, which rings on: the quick bloom then the long tail a plucked string has. Near enough in
+ * tune (KS2_CENTS) not to beat as a course does. An ivory pick's: the plectrum's burst, a small click over it */
+#define KO_FAST 0.3f
+#define KO_CLICK 0.1f
 #define KS2_BEAT 1.6f                            /* (1.9.1) the Bouzouki's course's beat, a second */
 #define KS2_B 0.7f                               /* (the second string's level) */
 #define KS2_CLANG 0.3f                           /* (the clang, of the burst's +-1) */
@@ -1938,12 +1946,12 @@ static void ks2_fill(int16_t *top, int nb, float b, int hammer)
 }
 static void ks2_strike(pluck_t *v, int16_t *line)
 {
-    const int k = v->voice - SV_BOUZ, h = KS_N / 2;
+    const int k = v->voice == SV_KOTO ? 2 : v->voice - SV_BOUZ, h = KS_N / 2, ham = k == 1;
     /* (1.9.1) the Bouzouki's course: its two strings as far apart as beat KS2_BEAT times a second, as a player's pair
      * does (a chorus of its own), at most 6 cents either side (a low note) and at least its old 2 (a high one); the
      * Dulcimer's unisons as they were */
     const float s = KS2_S[k],
-                c = k ? fm_exp2f(KS2_CENTS[1] * (1.0f / 1200.0f))
+                c = k ? fm_exp2f(KS2_CENTS[k] * (1.0f / 1200.0f))
                       : fm_clampf(fm_sqrtf(1.0f + KS2_BEAT / (v->dt * EN_SR)), 1.0011559f, 1.0034717f),
                 b = 1.0f - fm_expf(-FM_TWO_PI * fm_minf(v->cut * 11.3137085f * fx_swm, 0.45f * EN_SR) * (1.0f / EN_SR)),
                 ring = KS2_RING[k] * fm_exp2f(fm_clampf(48.0f - (float)v->note, -36.0f, 24.0f) * (1.0f / 24.0f));
@@ -1957,21 +1965,21 @@ static void ks2_strike(pluck_t *v, int16_t *line)
     v->ks_a2 = v->ks_x2 = v->ks_fr2 = v->ks_fb2 = 0.0f;
     v->ks_r2 = 0;
     if (two) {
-        v->ks_fb = ks2_string(v->dt / c, s, lad, h, &v->ks_r, &v->ks_fr);
+        v->ks_fb = ks2_string(v->dt / c, s, k == 2 ? lad / KO_FAST : lad, h, &v->ks_r, &v->ks_fr);
         v->ks_fb2 = ks2_string(v->dt * c, s, lad, h, &v->ks_r2, &v->ks_fr2);
-        ks2_fill(line + h, h - v->ks_r + 2, b, k);
-        ks2_fill(line + 2 * h, h - v->ks_r2 + 2, b, k);
+        ks2_fill(line + h, h - v->ks_r + 2, b, ham);
+        ks2_fill(line + 2 * h, h - v->ks_r2 + 2, b, ham);
         v->ks_a2 = (float)line[h + v->ks_r2 - 1];
         v->ks_x2 = v->ks_a2 + v->ks_fr2 * ((float)line[h + v->ks_r2 - 2] - v->ks_a2);
     } else {
         v->ks_fb = ks2_string(v->dt, s, lad, KS_N, &v->ks_r, &v->ks_fr);
-        ks2_fill(line + KS_N, KS_N - v->ks_r + 2, b, k);
+        ks2_fill(line + KS_N, KS_N - v->ks_r + 2, b, ham);
     }
     v->ks_a1 = (float)line[v->ks_r - 1];
     v->ks_x1 = v->ks_a1 + v->ks_fr * ((float)line[v->ks_r - 2] - v->ks_a1);
     v->ks_g = v->amp * (KS2_GAIN[k] / KS_Q) * (two ? 1.0f : KS2_ONE[k]) *
               fm_exp2f(KS2_TILT[k] * fm_clampf((float)v->note - 48.0f, -12.0f, 24.0f) * (1.0f / 72.2472f));
-    v->env = k ? KS2_CLANG * KS_Q * fm_clampf(v->cut * fx_swm * (1.0f / 1200.0f), 0.25f, 1.5f) : 0.0f;
+    v->env = k ? (ham ? KS2_CLANG : KO_CLICK) * KS_Q * fm_clampf(v->cut * fx_swm * (1.0f / 1200.0f), 0.25f, 1.5f) : 0.0f;
     v->edec = 0.9981f;                           /* (the clang's ~12 ms) */
     v->ph = v->ph2 = 0.0f;
     v->dt2 = fm_minf(5.4f * v->dt, 0.45f);
@@ -2148,12 +2156,13 @@ volatile uint8_t en_keys_layer;
  * brighter and louder */
 static void pluck_start(int l, int n, int vel, int rep, int hand, float tight)
 {
-    int i, best = -1, sv, nh = 0, top;
+    int i, best = -1, sv, nh = 0, top, hm;
     float lo = 9.0f, p;
     pluck_t *v;
     if (!(hand || br_now ? sq_hand_vol(l) > 0.0f : sq_audible(l)) || vel <= 0)
         return;
     sv = sv_of(l, par[l ? P_S2VOICE : P_SVOICE]);
+    hm = sv == SV_KOTO ? PL_HAND_KOTO : PL_HAND_MAX;
     top = hand && !SV_LINE(sv) ? NPLUCK : NPL_KS;
     if (hand)
         for (i = 0; i < NPL_KS; i++)
@@ -2179,8 +2188,8 @@ static void pluck_start(int l, int n, int vel, int rep, int hand, float tight)
                                                   * rings on under both patterns: the harper's tune over her own harp) */
         float a = pluck[i].on ? pluck[i].amp + (pluck[i].hand ? (!hand && SV_LINE(pluck[i].voice) ? 2.0f : -2.0f) : 0.0f)
                               : i >= NPL_KS ? -4.0f : -3.0f;
-        if (hand && (pluck[i].on ? !pluck[i].hand && !(top == NPL_KS && nh < PL_HAND_MAX)
-                                 : i < NPL_KS && nh >= PL_HAND_MAX))
+        if (hand && (pluck[i].on ? !pluck[i].hand && !(top == NPL_KS && nh < hm)
+                                 : i < NPL_KS && nh >= hm))
             continue;                            /* (a string's: the pattern's quietest too, as its own next note would) */
         if (a < lo)
             lo = a, best = i;
@@ -3113,6 +3122,17 @@ static void kr_hit(void)
 static int32_t kn_wait;
 static float kn_v;
 static int kn_kanun(void) { return keys_l == 1 && sv_of(0, par[P_SVOICE]) == SV_DULC && en_turkish(); }
+/* (koto) the Koto's chord: a key held past KO_HOLD s rolls the chord over its note, up the scale in thirds (KO_N more
+ * strings, KO_GAP s apart, each a little softer, the last let sing); let go sooner, the one string. On F in F major,
+ * F A C E G: Fmaj9. Let go in the roll: it stops there. ko_i: the strings rolled so far; ko_wait: the samples to the
+ * next (0: none due) */
+#define KO_N 4
+#define KO_HOLD 0.13f
+#define KO_GAP 0.095f
+static const float KO_VEL[KO_N] = {0.84f, 0.8f, 0.78f, 0.88f};
+static uint8_t ko_i;
+static int32_t ko_wait;
+static int ko_koto(void) { return keys_l == 1 && par[P_SVOICE] == EN_SV_KOTO; }
 static void kt_start(int d, int midi_in, int note, int vel)
 {
     const float st = kt_step(), at = en_playing ? (float)kt_since : 0.0f;   /* (stopped: the key is a beat) */
@@ -3121,12 +3141,13 @@ static void kt_start(int d, int midi_in, int note, int vel)
     kt_st = 1, kt_sw = en_playing ? 0 : (int32_t)step_len;
     kr_n = 1, kr_wait = (int32_t)(KR_HOLD * st) + 1;   /* (the drum's roll, if held: kr_drum) */
     kn_v = KN_FROM, kn_wait = (int32_t)(KN_HOLD * st) + 1;   /* (the kanun's tremolo, if held: kn_kanun) */
+    ko_i = 0, ko_wait = (int32_t)(KO_HOLD * EN_SR) + 1;   /* (the Koto's chord, if held: ko_koto) */
     if (at >= 3.0f * st)                         /* just before the beat */
         kt_skip = 1, kt_tutu(st * (4.0f / 3.0f) + fm_maxf(4.0f * st - at, 0.0f));
     else if (at <= 0.5f * st)                    /* on it, or just after */
         kt_tutu(st * (4.0f / 3.0f) - at);
 }
-static void kt_stop(void) { kt_deg = -1, kt_left = 0, kt_wait = kt_sw = 0, kr_wait = 0, kn_wait = 0; }
+static void kt_stop(void) { kt_deg = -1, kt_left = 0, kt_wait = kt_sw = 0, kr_wait = 0, kn_wait = 0, ko_wait = 0; }
 static void kt_pick(int full) { keys_pluck(kt_deg, kt_midi, full ? kt_vel : (kt_vel * 3 + 2) / 4); }
 static void kt_on_beat(void)
 {
@@ -3166,6 +3187,15 @@ static void kt_time(int32_t k)                   /* (the samples just rendered: 
             keys_hit(kt_deg, kt_midi, vel < 1 ? 1 : vel, -1.0f);
             kn_v = fm_maxf(kn_v * KN_FADE, KN_FLOOR);
             kn_wait = (int32_t)((float)EN_SR / TR_RATE) + 1;
+        }
+    }
+    if (ko_wait > 0 && (ko_wait -= k) <= 0) {   /* (the Koto's chord) */
+        ko_wait = 0;
+        if (kt_deg >= 0 && ko_koto()) {
+            const int vel = (int)((float)kt_vel * KO_VEL[ko_i] + 0.5f);
+            keys_pluck(kt_deg + 2 * (ko_i + 1), kt_midi, vel < 1 ? 1 : vel);
+            if (++ko_i < KO_N)
+                ko_wait = (int32_t)(KO_GAP * EN_SR) + 1;
         }
     }
     if (en_playing && kt_since < 1 << 20)
