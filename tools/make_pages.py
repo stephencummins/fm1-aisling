@@ -746,12 +746,14 @@ __NEWS__
 
 <section class="mg-feat band" id="lofm" aria-labelledby="lofmh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">LoFM</div>
-<div><p class="mg-kick">Also new · Lo-FM 0.4.0 · December 2026</p><h2 id="lofmh">The covers come to life</h2></div></div>
-<p class="mg-stand">Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi record player</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. The FM-1 holds a crate of thirty-two records, and you choose what goes in it. In 0.4.0 each record's cover moves as it plays.</p>
+<div><p class="mg-kick">Also new · Lo-FM 0.5.0 · December 2026</p><h2 id="lofmh">Three traditions, four new instruments</h2></div></div>
+<p class="mg-stand">Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi record player</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. The FM-1 holds a crate of thirty-two records, and you choose what goes in it. In 0.5.0 a darbuka, a dhol, a tumbi and a harmonium join the band.</p>
 <ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
-<li><b>Covers that move.</b> Windows flicker, stars twinkle, and rain, snow, bubbles or smoke drift over the picture, more of them as you turn DUST up. DUST right down now gives a clean record, with no hiss or crackle.</li>
-<li><b>A record in five.</b> FIVE FLIGHTS UP: the ride cymbal swings three beats and two, under an upright piano and a soprano saxophone.</li>
-<li><b>The record store.</b> Forty-seven records on five shelves, among them SNOW GNOMES for the winter, KEY OF KEYS for the piano, ELECTROJAZZ for late at night and, new, WIND CHIMES. Listen, pick, and put them on the FM-1 over USB.</li>
+<li><b>TURF SMOKE.</b> Six Irish records: slow airs, a jig and a reel taken slowly.</li>
+<li><b>TULIP GLASS.</b> Six Turkish records, most of them on the darbuka.</li>
+<li><b>MUSTARD FIELD.</b> Six records after Punjabi music, most of them on the dhol, some with the tumbi or the harmonium.</li>
+<li><b>Covers that move.</b> Windows flicker, stars twinkle, and rain, snow, bubbles or smoke drift over many of the pictures, more of them as you turn DUST up.</li>
+<li><b>The record store.</b> Sixty-five records on eight shelves, among them SNOW GNOMES for the winter, KEY OF KEYS for the piano and ELECTROJAZZ for late at night. Listen, pick, and put them on the FM-1 over USB.</li>
 <li><b>The record maker.</b> Write a record of your own as a few lines of text, or start one from the beat of a Yamaha style file.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="https://lofm.stephen8n.com/">See Lo-FM</a> <a class="btn" href="https://lofm.stephen8n.com/store/">The record store</a> <a class="btn" href="https://lofm.stephen8n.com/emu/">Play it in the browser</a></p>
