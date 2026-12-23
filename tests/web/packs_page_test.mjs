@@ -22,6 +22,7 @@ const FILES = {
   "/packs/": [page0, "text/html"],
   "/packs/index.json": [JSON.stringify([pack]), "application/json"],
   "/packs/packs.js": [web("packs/packs.js"), "text/javascript"],
+  "/packs/crate.js": [web("packs/crate.js"), "text/javascript"],
   "/packs/packfile.js": [web("packs/packfile.js"), "text/javascript"],
   "/packs/worklet.js": [web("packs/worklet.js"), "text/javascript"],
   "/editor/engine.js": [web("editor/engine.js"), "text/javascript"],
