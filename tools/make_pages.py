@@ -517,11 +517,12 @@ __NEWS__
 <section class="mg-feat band" id="v112" aria-labelledby="v112h">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">1.12</div>
 <div><p class="mg-kick">What's new · AISLING 1.12 · December 2026</p><h2 id="v112h">A year on the veranda</h2></div></div>
-<p class="mg-stand">AISLING plays <em>Japanese</em> music too: a koto, a shamisen and a big festival drum, and a new pack of eight pieces, Engawa.</p>
+<p class="mg-stand">AISLING plays <em>Japanese</em> music too: a koto, a shamisen, a bamboo flute and a big festival drum, and a new pack of eight pieces, Engawa.</p>
 <ul>
 <li><b>The Koto.</b> The long Japanese zither on the Sequence. Tap a key for one string, or hold it and the string bends, rolls and sweeps as a player's hands would.</li>
 <li><b>The Shamisen.</b> Three strings and a big plectrum: short, dry, with a slap.</li>
 <li><b>The Taiko.</b> A deep don and a dry ka on Sequence 2, and a festival beat, T. Matsuri.</li>
+<li><b>The Shakuhachi.</b> A bamboo flute on the Lead: each note slides up into place, breathy, then wavers as you hold it.</li>
 <li><b>Two five-note scales.</b> Miyako and Hirajoshi, on the Key page.</li>
 <li><b>The Engawa pack.</b> A year in eight pieces: Asagiri, Hanami, Fūrin, Matsuri, Yūdachi, Tsukimi, Kitakaze and Yuki.</li>
 <li><b>A crate of records.</b> Flick through the packs, each in its own colours, with a picture for every piece.</li>
