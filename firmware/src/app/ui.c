@@ -110,6 +110,9 @@ enum { K_LEDS = 200, K_CPU, K_NONE, K_SLOT, K_CQ, K_CX,    /* (the Chords page: 
        K_SAVE,                                               /* (Setup: a turn saves; it shows whether it's saved) */
        K_CHORUS,
        K_JRP, K_JRIN, K_DAY,
+#ifdef AISLING_MIC
+       K_MIC, K_MICLV,                                       /* (HOME a third time) the microphone: on, its level */
+#endif
        K_SCR };                                              /* (1.4.1) the screen, dark or light: saved, as Lights */
 #define NDAY 4                                   /* (1.4) the day: off, or a whole day in 20 minutes, 1 hour, 3 hours */
 static const char *const DAY_NAME[NDAY] = {"Off", "20 min", "1 hour", "3 hours"};
@@ -151,7 +154,11 @@ static const uint16_t VIEW_KNOB[NVIEWS][4] = {
     {P_ORN, P_GLIDE, P_VIB, P_LMEM},             /* (AISLING) Lead style (LFO, a third time): how it plays; Memory
                                                   * as on the Arc page */
     {K_JRP, K_JRIN, K_SCR, K_DAY},              /* (1.4) the Journey (GLO, a third time): its pieces; the day */
+#ifdef AISLING_MIC
+    {P_BAR, P_JUST, K_MIC, K_MICLV},
+#else
     {P_BAR, P_JUST, K_NONE, K_NONE},            /* (1.11) HOME a third time: the piece's bar, and Just */
+#endif
 };
 static const char *const KNOB_LABEL[NVIEWS][4] = {
     {"Filter", "Evolve", "Motion", "Drift"},
@@ -182,7 +189,11 @@ static const char *const KNOB_LABEL[NVIEWS][4] = {
     {"Width", "Time", "Rate", "Intro"},
     {"Ornament", "Glide", "Vibrato", "Memory"},
     {"Piece", "In set", "Screen", "Day"},
+#ifdef AISLING_MIC
+    {"Bar", "Just", "Mic", "Level"},
+#else
     {"Bar", "Just", "", ""},
+#endif
 };
 /* what each knob does, a line: on the rule above the knobs while it's being turned (in capitals; each fits the
  * rule's 228 px, and every view has its row: the host's expect helpfit) */
@@ -216,7 +227,11 @@ static const char *const KNOB_HELP[NVIEWS][4] = {   /* (BERLIN's, a row a view, 
     {"How far its filter wanders", "How long one move takes", "How often a new move starts", "Bars its filter takes to open"},
     {"Cuts, rolls, slides: how often", "How long it slides, note to note", "How deep the late vibrato", "How much the Lead keeps its ideas"},
     {"Which piece: the journey's list", "The journey plays it, or passes", "Dark, on black; or light, on white", "Dawn to night: light and weather"},
+#ifdef AISLING_MIC
+    {"4/4, or nine: slip jig, aksak", "Notes in tune with the drone", "A USB sound card's input", "How loud the microphone is"},
+#else
     {"4/4, or nine: slip jig, aksak", "Notes in tune with the drone", "", ""},
+#endif
 };
 
 /* (AISLING 1.8) the screen's colours: green, white and orange, with dark blue for the panels and rules. Off-white text,
@@ -564,6 +579,12 @@ static int knob_get(int k)
         return (proj.light + 1) % 3;
     if (k == K_CPU)
         return (int)plat_cpu_pct();
+#ifdef AISLING_MIC
+    if (k == K_MIC)
+        return plat_mic_on();
+    if (k == K_MICLV)
+        return en_mic_level;
+#endif
     if (k == K_SLOT)
         return ui.slot;
     if (k == K_CQ || k == K_CX) {
@@ -606,6 +627,12 @@ static void knob_range(int k, int *lo, int *hi)
         *hi = 50;
     } else {
         *lo = 0;
+#ifdef AISLING_MIC
+        if (k == K_MIC || k == K_MICLV) {
+            *hi = k == K_MIC ? 1 : 100;
+            return;
+        }
+#endif
         *hi = k == K_SCR ? 2 : k == K_DAY ? NDAY - 1 : k == K_JRP ? NPIECES - 1 : k == K_JRIN ? 1 : k == K_CHORUS ? 100 : k == K_PLAY ? 1 : k == K_MODE ? EN_NMODES - 1 : k == K_LEDS ? 2 : k == K_CPU ? 100 : k == K_SLOT ? EN_NPROG - 1 : k == K_CQ ? EN_NCQ - 1 : k == K_CX ? EN_NCX - 1
             : k == K_LANE ? EN_NDRUM - 1 : k == K_LCH ? 100 : 0;
     }
@@ -614,15 +641,38 @@ static const char *knob_name(int k)
 {
     if (k < P_NPARAMS)
         return en_param_info(k)->name;
+#ifdef AISLING_MIC
+    if (k == K_MIC || k == K_MICLV)
+        return k == K_MIC ? "Mic" : "Mic level";
+#endif
     return k == K_LEDS ? "Lights" : k == K_CPU ? "CPU" : k == K_SLOT ? "Slot" : k == K_CQ ? "Chord" : k == K_CX ? "Type"
          : k == K_LANE ? "Lane" : k == K_LCH ? "Chance" : k == K_FILTER ? "Filter" : k == K_DUB ? "Wet"
          : k == K_ENERGY ? "Energy" : k == K_SPACE ? "Duck" : k == K_MODE ? "Mode" : k == K_PLAY ? "Play" : k == K_SAVE ? "Save" : k == K_CHORUS ? "Chorus" : k == K_DAY ? "Day" : k == K_SCR ? "Screen" : k == K_JRP ? "Piece" : k == K_JRIN ? "In set" : "";
 }
+#ifdef AISLING_MIC
+/* the card's input at its top: turn the microphone down (shown for a second) */
+static int mic_loud(void)
+{
+    static uint32_t until;
+    if (plat_mic_state() == 5 && en_mic_peak > 0.97f)
+        until = plat_ms() + 1000u;
+    return plat_mic_state() == 5 && plat_ms() < until;
+}
+#endif
 static void knob_text(int k, char *b)
 {
     int v = knob_get(k);
     if (k < P_NPARAMS) {
         en_param_text(k, v, b);
+#ifdef AISLING_MIC
+    } else if (k == K_MIC) {                     /* what the port has found: On is a card's sound coming in */
+        static const char *const ST[6] = {"Off", "Search", "No card", "No card", "Waiting", "On"};
+        const char *n = mic_loud() ? "Loud!" : ST[plat_mic_state() % 6];
+        while ((*b++ = *n++))
+            ;
+    } else if (k == K_MICLV) {
+        itoa_u((uint32_t)v, b);
+#endif
     } else if (k == K_LEDS) {                    /* On: the keys, and the unlit buttons glow; Keys: no glow */
         const char *n = v == 2 ? "Keys" : v ? "On" : "Off";
         while ((*b++ = *n++))
@@ -716,6 +766,14 @@ static void knob_set(int k, int v)
         en_set(k, v);
         if (k == P_PMODE && (was & EN_PLOOP) && !(v & EN_PLOOP))
             en_prog_rotate();                    /* (from Loop, by hand: the slot playing up to slot 1) */
+#ifdef AISLING_MIC
+    } else if (k == K_MIC) {                     /* (never saved: every start is the computer's, so an install works) */
+        plat_mic(v);
+        return;
+    } else if (k == K_MICLV) {
+        en_mic_level = (uint8_t)v;
+        return;
+#endif
     } else if (k == K_LEDS) {
         proj.leds = (uint8_t)v;
     } else if (k == K_SCR) {                     /* (kpal follows it at the next frame: pal_sync) */
@@ -1720,6 +1778,10 @@ static void cc_in(int n, int v)
     }
     if (k == K_NONE || k == K_CPU || k == K_SAVE || k == K_LEDS || k == K_SCR || k == P_TUNE || k == P_MIDI)
         return;
+#ifdef AISLING_MIC
+    if (k == K_MIC)                              /* (a CC must not take the port from the computer) */
+        return;
+#endif
     knob_range(k, &lo, &hi);
     knob_set(k, lo + (v * (hi - lo) + 63) / 127);
     if (j >= 0) {                                /* (the page's knob: lit, its help, as a turn by hand) */
@@ -4347,6 +4409,10 @@ static void draw_knobs(void)
     int now_touch = plat_ms() < ui.touch_until, sel_on = ui.view == V_DUB && plat_ms() < ui.sel_until;
     for (i = 0; i < 4; i++)
         h = hash(h, (uint32_t)knob_get(VIEW_KNOB[ui.view][i]));
+#ifdef AISLING_MIC
+    if (ui.view == V_TUNE)
+        h = hash(h, (uint32_t)plat_mic_state() << 1 | (uint32_t)mic_loud());
+#endif
     if (sel_on)
         h = hash(h, 0x53454Cu ^ (uint32_t)(knob_get(K_ENERGY) + 64) << 24);
     h = hash(h, (uint32_t)now_touch | (uint32_t)(knob_dot(ui.view) + 1000) << 1);   /* (the filter's dot moving) */

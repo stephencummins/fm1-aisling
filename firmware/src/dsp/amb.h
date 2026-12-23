@@ -195,6 +195,13 @@ void en_perf(uint32_t flags);
  * echo's send and feedback; Energy: Density, Hits and Stabs; Space: the reverb, the cloud and the plate's size */
 enum { EN_MAC_FILTER, EN_MAC_DUB, EN_MAC_ENERGY, EN_MAC_SPACE, EN_NMAC };
 void en_macro(int i, int v);
+#ifdef AISLING_MIC
+/* a microphone (a USB sound card's input): 16-bit L R for the next en_render, 0 none. Its mean, in the middle: dry, and
+ * into the echo and the plate as a voice of the piece. en_mic_level 0..100 */
+extern const int16_t *en_mic_in;
+extern volatile uint8_t en_mic_level;
+extern volatile float en_mic_peak;               /* what comes in, 0..1 of full scale (falls in a third of a second) */
+#endif
 extern volatile int8_t en_mac[EN_NMAC];        /* the master actions as heard now (a piece change: all 0; Filter,
                                                 * Wet and Energy moving by themselves with Motion, the hand holding) */
 #define EN_MAC_BUSY (-128)

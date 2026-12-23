@@ -47,6 +47,14 @@ static void render_block(int32_t *o)                /* ALNK0: one half, measured
 #if FELUCCA_UAC
             en_usb_out = uac.feed ? ubuf : 0;       /* (made only while a computer is reading) */
 #endif
+#ifdef AISLING_MIC
+            en_mic_in = 0;
+            if (uh.on) {
+                en_usb_out = 0;                     /* a host: no computer reads, so ubuf is free for the card's sound */
+                spk_take((int16_t *)ubuf, REND_FRAMES);
+                en_mic_in = (const int16_t *)ubuf;
+            }
+#endif
             en_render(o + 2u * k, REND_FRAMES, (master_q12 * ui_gain_q12 >> 12) * ui_vol_q12 >> 12);   /* (1.1) the sleep fade (ui.c) */
 #if FELUCCA_UAC
             uac_tap(ubuf, REND_FRAMES);             /* the USB audio input: before MASTER, so at any volume */
@@ -136,6 +144,10 @@ void fm1_timer5_irq(void)
          * the consumer side of its ring, and usb_poll never runs nested, so the two never interleave */
         if (en_dbg.in_audio)
             uac_service();
+#endif
+#if FELUCCA_HOST
+        if (en_dbg.in_audio)                        /* (and a sound card's packets in, the port a host) */
+            usb_host_audio_poll();
 #endif
     }
     if (usb_due && !en_dbg.in_audio) {
@@ -341,6 +353,9 @@ static void fm1_main(void)
 
     for (;;) {
         fm1_wdt_feed();
+#if FELUCCA_HOST
+        usb_host_task(fm1_ms);                      /* the microphone: a sound card looked for, set up, or lost */
+#endif
         usb_retry(fm1_ms);
         if (fm1_ms > 30000u && bootguard.pending) {     /* a crash or hang in the first 30 s counts */
             bootguard.pending = 0;
