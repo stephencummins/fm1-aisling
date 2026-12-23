@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.11.1** (1.11 with the kanun better to play by hand at a session: [the notes](docs/RELEASE-1.11.1.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.12** (a koto, a shamisen, a taiko and the Engawa pack: [the notes](docs/RELEASE-1.12.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,19 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.12
+
+**Japanese music beside the Irish, Turkish and Punjabi: a koto, a shamisen and a taiko, two five-note scales, and the Engawa pack.**
+
+- **The Koto.** A new voice for the Sequence, the long Japanese zither. Tap a key for one string; hold a low one for a rolled chord that rings on, or a higher one to make the string waver, or bend up a semitone where the scale has one. Keep holding and it plays the koto's own figures: fading repeats, falling strings, a long sweep.
+- **The Shamisen.** The three-stringed lute, short and dry, with the slap of its big plectrum.
+- **The Taiko.** Sequence 2's festival drum: a deep *don* on the low keys, a dry *ka* on the rim on the top ones. **T. Matsuri** plays a festival beat every bar.
+- **Two five-note scales.** Miyako and Hirajoshi, on the Key page.
+- **The Engawa pack.** Eight pieces through a year, from morning mist (Asagiri) to snow at night (Yuki), on the [Packs page](https://aisling.stephen8n.com/packs/). It needs 1.12.
+- **A crate of records.** The Packs page has a new look: flick through the packs like records, each in its own colours, with a picture for every piece.
+
+Your saved pieces and your pack stay. [SESH](https://sesh.stephen8n.com/?room=japanese) has a Japanese pavilion for it, and Play, Stop and Record in every room. Engawa was made by an outsider to the music: corrections from Japanese musicians and listeners are very welcome. [The notes](docs/RELEASE-1.12.md).
 
 ## What's new in 1.11.1
 

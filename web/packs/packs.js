@@ -152,6 +152,8 @@
     $("mix-what").textContent = S.mix ? `${n === 1 ? "One place is" : `${n} places are`} changed here, and not yet on the FM-1.`
       : "The first eight are AISLING's own and stay. The other eight are the pack's, and yours to change: remove one here, add one from any pack below.";
   }
+  let crate = null;                                  // the records at the top of the page (crate.js)
+  function drawCrate() { if (crate) crate(); }
   function render() {
     const h = S.hello, d = S.dev, on = !!(S.link && h);
     $("dev").textContent = devText();
@@ -190,8 +192,9 @@
         b.setAttribute("aria-label", `${mine ? "Stop" : "Hear"} ${p.pieces[i].name}`);
       }
     }
+    drawCrate();
   }
-  const say = (p, text) => { p.ui.note.textContent = text; };
+  const say = (p, text) => { p.ui.note.textContent = text; if (S.playing || S.busy) drawCrate(); };
   const sayDev = (text) => { $("fm1-note").textContent = text; };
 
   async function connect() {
@@ -520,7 +523,7 @@
     render();
   }
   function card(p) {
-    const sec = el("section", "pk-pack");
+    const sec = el("section", p.mine ? "pk-pack" : `pk-pack look look-${p.id}`);   // (its own colours and frame: index.html)
     sec.setAttribute("aria-labelledby", `pk-${p.id}`);
     const h = el("h2", null, p.name), tag = el("span", "pk-tag");
     h.id = `pk-${p.id}`;
@@ -662,7 +665,8 @@
     S.level = site.reduce((m, p) => Math.max(m, p.level), 2);
     if (site.length) $("packs").replaceChildren(...site.map(card));
     for (const s of store.get(SHELF, []) || []) { try { add(unb64(s)); } catch (e) { /* (not a pack any more: left out) */ } }
-    $("need").textContent = site.length ? site[0].needs || "1.5" : "1.5";
+    $("need").textContent = (site.length && site.reduce((a, p) => (p.level < a.level ? p : a)).needs) || "1.5";
+    if (globalThis.AislingCrate) crate = globalThis.AislingCrate(S, { hear, stop });
     await fromLinks();
     render();
   }

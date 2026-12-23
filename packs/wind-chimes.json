@@ -7,7 +7,7 @@
   "about": "Eight pieces built around a wind chime: a held drone, a few slow notes, and the chime on the gable struck as the wind gusts. Short wooden knocks to long temple rings, a still evening to a storm coming in.",
   "pieces": [
     {
-      "name": "Gable End",
+      "name": "Gable End", "picture": "wind-chimes/gable-end.webp",
       "icon": "M4 4h16M7 4v8M10 4v12M14 4v10M17 4v14M12 4V2",
       "side": "light",
       "about": "D Mixolydian. A choir humming the chord, a harp now and then, and the chime at the end of the house in a steady breeze.",
@@ -21,7 +21,7 @@
       }
     },
     {
-      "name": "Porch Light",
+      "name": "Porch Light", "picture": "wind-chimes/porch-light.webp",
       "icon": "M12 3v4M9 7h6l-1 4h-4zM12 14v.01M5 21h14M7 14v4M17 14v6",
       "side": "dark",
       "about": "A minor. Low pipes held under everything, and a chime by the door that rings a long time in the still evening air, struck only when the wind finds it.",
@@ -35,7 +35,7 @@
       }
     },
     {
-      "name": "Bamboo",
+      "name": "Bamboo", "picture": "wind-chimes/bamboo.webp",
       "icon": "M6 3v18M11 3v14M16 3v16M6 8h0M11 9h0M16 7h0M4 3h14",
       "side": "light",
       "about": "G pentatonic. Dark, short knocks like hollow bamboo, clattering in quick gusts, and now and then a low, soft bass note under them.",
@@ -49,7 +49,7 @@
       }
     },
     {
-      "name": "Storm Coming",
+      "name": "Storm Coming", "picture": "wind-chimes/storm-coming.webp",
       "icon": "M4 14a4 4 0 0 1 4-4 5 5 0 0 1 9.5 1A3.5 3.5 0 0 1 17 18H7a3 3 0 0 1-3-4M11 18l-2 4M15 18l-2 4",
       "side": "dark",
       "about": "E Phrygian. Strings low and uneasy, a fiddle far off, and the chimes thrashing as the gusts build and drop away again.",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "name": "Temple Bell",
+      "name": "Temple Bell", "picture": "wind-chimes/temple-bell.webp",
       "icon": "M8 6h8l2 10H6zM12 6V3M5 16h14M12 16v3M10 21h4",
       "side": "light",
       "about": "B minor, six notes. An organ held very low, a huge room, and chimes that ring for a long, long time, struck only now and then.",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "name": "Harbour Wind",
+      "name": "Harbour Wind", "picture": "wind-chimes/harbour-wind.webp",
       "icon": "M3 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 4v10M12 4l5 7h-5M6 14h12",
       "side": "dark",
       "about": "C Dorian. A bouzouki loop, a soft voice now and then, the wind off the water and bright chimes on the boats.",
@@ -93,7 +93,7 @@
       }
     },
     {
-      "name": "Lullaby",
+      "name": "Lullaby", "picture": "wind-chimes/lullaby.webp",
       "icon": "M15 4a7 7 0 1 0 5 12 6 6 0 0 1-5-12M5 4h0M8 8h0",
       "side": "light",
       "about": "F major, slow. A flute singing low and quiet, a held choir, and a gentle chime in a light breeze.",
@@ -108,7 +108,7 @@
       }
     },
     {
-      "name": "Night Garden",
+      "name": "Night Garden", "picture": "wind-chimes/night-garden.webp",
       "icon": "M12 21v-7M12 14c-3 0-5-2-5-5 3 0 5 2 5 5M12 14c3 0 5-2 5-5-3 0-5 2-5 5M18 3h0M6 4h0M20 8h0",
       "side": "dark",
       "about": "E flat Lydian. Bright little chimes in the trees, ringing into a long echo, and far apart a low, soft bass note in the dark.",
