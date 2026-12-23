@@ -268,7 +268,7 @@ delay line a period long), whose Cutoff is how bright the string is struck and D
 highest octaves, from about C7, a string rings short whatever Decay is set to, as a real one does); or **Bouzouki**,
 picked pairs of strings a hair apart, beating slowly as a course does, darker and shorter than the Harp; or
 **Dulcimer**, hammered pairs, bright, with a short clang at the strike (both ring as the Harp does, Cutoff and Decay
-the same; the lowest notes, under about C2, on one string); or, after the Patch (1.11), **Tumbi**, the bright single string of Punjabi folk, struck hard and short, picking each accented note three times, TU-tu-tu, as a tumbi player's finger does. The
+the same; the lowest notes, under about C2, on one string); or, after the Patch (1.11), **Tumbi**, the bright single string of Punjabi folk, struck hard and short, picking each accented note three times, TU-tu-tu, as a tumbi player's finger does; or (1.12) **Koto**, the long Japanese zither, whose player's left hand pushes the string down so a ringing note bends up: on the keys a tap is one string; a key held in the first octave is a rolled chord of five low strings, which ring on under what you play next; a higher key held is one string, pushed up to the scale's next note and wavering until you let go, and held for more than a second it plays the koto's own figures, one after another: one full pick and four quick ones fading, three strings falling onto the note, a sweep down ten strings, and the one string struck again and again, faster and faster. Its pattern does the same every two bars or so, and a note left ringing bends or wavers. Or **Shamisen**, the three-stringed lute played with a big plectrum: short and dry, with the plectrum's slap on its skin and a buzz on its low notes; a key held wavers, then plays the same figures, without the sweep. The
 root step is accented and the others quieter (Accent, on the Pattern page). Density decides how many of the steps sound, the least important dropping out first. In Carolan it also drifts, a slow wander about the knob's value, so the harps fill out and thin over a minute or two (Motion sets how far and 0 holds it; so does a knob right up or right down). Now and then
 (Evolve, Motion) a step changes, a note moves, an octave jumps, the sequence comes round early; it follows the Drone's chord
 (Transpose, on the Key page). Its cutoff wanders slowly over minutes, around the Cutoff you set (its Move page, below; its Width is the
@@ -294,7 +294,7 @@ round *dum* in the middle of the skin, a bright *tek* at the rim and a lighter *
 top few tek, the very top ka), and **D. Düyek** and **D. Sofyan**, the Darbuka playing a groove of its own: Düyek is
 *dum tek . tek dum . tek .* over the bar, Sofyan *dum* held for two beats then *te ke*, once a bar, each bar picked afresh with ka filled in
 between as a player does, and a run into the bar line at a phrase's end. Unlike the Bodhran's it is loud, level with
-the tune. After them (1.11) come **Dhol**, the barrel drum of Punjabi folk and bhangra, its deep bass skin under the bent stick (on the keys: low keys) and its bright treble skin under the cane (the top keys), and **Dh. Chaal**, the Dhol playing the chaal every bar: eight swung strokes, the treble on all eight and the bass on 1, 6 and 7, under what the piece's pattern adds. While the Dhol plays, the screen shows a dhol on its strap in the harp's place. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
+the tune. After them (1.11) come **Dhol**, the barrel drum of Punjabi folk and bhangra, its deep bass skin under the bent stick (on the keys: low keys) and its bright treble skin under the cane (the top keys), and **Dh. Chaal**, the Dhol playing the chaal every bar: eight swung strokes, the treble on all eight and the bass on 1, 6 and 7, under what the piece's pattern adds. While the Dhol plays, the screen shows a dhol on its strap in the harp's place. Last (1.12) come **Taiko**, a Japanese festival drum: a deep, round *don* in the middle of the skin (on the keys: low keys) and a dry *ka* of the stick on the rim (the top keys); and **T. Matsuri**, the Taiko playing a festival beat every bar, of a general kind rather than any one festival's, under what the piece's pattern adds. Chance thins it at random. Its **Intro** (Move page) opens its filter, from closed, over that many bars: in Blasket
 it comes out of the drone after the Sequence. Motion changes its steps and octave jumps but never its length:
 an 8 against a 7 stays 8 against 7. And with **Motion**, at a change of section, Sequence 2 may move an octave up
 or down from where its Octave knob is set (at the range's ends, the other way), and back at the next change of
@@ -572,7 +572,7 @@ major, Phrygian, Lydian: the most common first; then the two six-note scales, th
 music: **Hicaz**, **Harm min** (the harmonic minor), and **Rast** and **Uşşak**, which have a major's and a minor's
 notes tuned as those makams are: Rast's third and seventh a little low, Uşşak's second well under the piano's, a
 third of a tone below a whole step. Hicaz is tuned only slightly, so its chords stay sweet; every other mode is
-exactly as before), Transpose: how the sequences follow the chord. **Parallel**
+exactly as before; and since 1.12 two five-note scales of Japanese music, **Miyako** (C Db F G Ab) and **Hirajoshi** (C D Eb G Ab)), Transpose: how the sequences follow the chord. **Parallel**
 moves the whole shape by the chord's interval, as an analog sequencer transposed by a keyboard (it may leave
 the scale), **Diatonic** moves it by scale steps (it stays in the scale) and **Bed** doesn't move it (the
 chord changes under it). The screen shows the key large, its notes, and the scale on a keyboard of two octaves from C3: the notes
@@ -808,8 +808,8 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
 - **In, the instrument (for playing along):** on any channel, CC 88 sets the Lead's voice, 89 the Sequence's, 90
   Sequence 2's and 92 the Drone's, by its place on the layer's ALGORITHM, counting from 0: the Lead 0 Odyssey,
   1 Mini, 2 Flute, 3 Theremin, 4 Synthi, 5 Chanter, 6 Fiddle, 7 Voice, 8 Slide, 9 Patch; the Sequence 0 2600,
-  1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch, 9 Tumbi; Sequence 2 0 2600, 1 Moog, 2 Synthi,
-  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig, 13 Darbuka, 14 D. Düyek, 15 D. Sofyan, 16 Dhol, 17 Dh. Chaal; the
+  1 Moog, 2 Synthi, 3 Pulse, 4 Glass, 5 Harp, 6 Bouzouki, 7 Dulcimer, 8 Patch, 9 Tumbi, 10 Koto, 11 Shamisen; Sequence 2 0 2600, 1 Moog, 2 Synthi,
+  3 Pulse, 4 Glass, 5 Sub, 6 Harp, 7 Bouzouki, 8 Dulcimer, 9 Bodhran, 10 Patch, 11 Bodh Reel, 12 Bodh Jig, 13 Darbuka, 14 D. Düyek, 15 D. Sofyan, 16 Dhol, 17 Dh. Chaal, 18 Taiko, 19 T. Matsuri; the
   Drone 0 Organ, 1 Strings,
   2 Pipes, 3 Harmonium, 4 Glass, 5 Choir, 6 Patch. 127 gives the layer back the piece's own voice; any other
   value past the list is ignored. The voice holds through a change of piece, and the piece keeps its own: the
@@ -824,7 +824,7 @@ clock from a Korg nanoKEY Fold, over a plain stereo cable. Type B hasn't been tr
   On the Bodhran the key chooses the stroke: the low keys open and deep, getting tighter, higher and brighter up the
   keys, so a run up them is a flourish; the top few keys tap the frame's edge and the very top one is a swish. From 1.11 a key held on the Bodhran or the Darbuka rolls, as a player's fingers do, until it is let go: two strokes a sixteenth (on the Darbuka the key's stroke and the other hand's lighter ka in turn), quietly under the music, swelling a little as it goes, starting after a sixteenth and a half held, so a tap is still one stroke. CC 93
   gives Sequence 2's drum its groove (as Bodh Reel, Bodh Jig, D. Düyek and D. Sofyan do on the knob): 0 to 31 none
-  (its pattern), 32 to 63 a jig's, 64 to 79 Düyek's, 80 to 95 Sofyan's, 96 to 111 the chaal, 112 and up a reel's (an AISLING before the
+  (its pattern), 32 to 63 a jig's, 64 to 79 Düyek's, 80 to 95 Sofyan's, 96 to 107 the chaal, 108 to 111 the matsuri (1.12), 112 and up a reel's (an AISLING before the
   Darbuka plays a reel for 64 and up; 1.10's for 96 and up, the chaal too); either drum plays any of them; not saved. The keys' hits have two voices of their own and
   never take one of the pattern's; a string (Harp, Bouzouki, Dulcimer) has no spare, so with six notes ringing a
   key's pluck cuts the quietest short, as the pattern's own next note would. From 1.9.1 the patterns take

@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* The Koto alone, stopped, on the keys, to a WAV: koto_render OUT.wav chord|solo|harp|dulcimer|koto|one:NOTE
+/* The Koto alone, stopped, on the keys, to a WAV: koto_render OUT.wav chord|solo|harp|dulcimer|koto|one:NOTE|held:KEY|sheld:KEY|long:KEY|slong:KEY|air|sair
  *   chord: the F key held (F A C E G, rolled), twice; solo: the chord, a few taps, the chord
  *   harp, dulcimer, koto: the same five notes on that voice, for the ear to compare; one:N a single note, for tuning
+ *   held:KEY a key held 1 s, then 4 s, sheld the same on the Shamisen; air, sair: a little tune on the keys, low strings,
+ *   pushes and flourishes (air for the Koto, sair the Shamisen)
  *   cc -O2 -ffp-contract=off -D_GNU_SOURCE -DEN_HOST -Ifirmware/src/dsp -o build/host/koto_render host/koto_render.c \
  *      firmware/src/dsp/amb.c -lm */
 #include <stdio.h>
@@ -47,14 +49,28 @@ int main(int c, char **v)
         if (i != P_TUNE && i != P_MIDI)
             en_set(i, par[i]);
     en_set(P_ROOT, 5), en_set(P_MODE, MODE_IONIAN), en_pool(0xAB5u);
-    en_set(P_SVOICE, !strcmp(m, "harp") ? 5 : !strcmp(m, "dulcimer") ? 7 : EN_SV_KOTO);
+    en_set(P_SVOICE, !strcmp(m, "harp") ? 5 : !strcmp(m, "dulcimer") ? 7 : *m == 's' && strcmp(m, "solo") ? EN_SV_SHAM : EN_SV_KOTO);
     en_set(P_SEQOCT, 0);
     en_keys(1);
     run(0.2);
     for (i = 3; i + 1 < c; i += 2)               /* (then PARAM VALUE pairs, by number) */
         en_set(atoi(v[i]), atoi(v[i + 1]));
     run(0.2);
-    if (!strncmp(m, "one:", 4))
+    if (strstr(m, "long:"))                      /* D Hirajoshi, one key held 11 s: the figures in turn */
+        en_set(P_ROOT, 2), en_set(P_MODE, MODE_HIRAJOSHI), en_pool(0x18Du), en_set(P_TEMPO, 66), run(0.1),
+            key(atoi(strchr(m, ':') + 1), 11.0, 4.0);
+    else if (strstr(m, "held:"))
+        i = atoi(strchr(m, ':') + 1), key(i, 1.0, 1.5), key(i, 4.0, 2.5);
+    else if (strstr(m, "air")) {
+        /* D Hirajoshi (0 2 3 7 8), nobody's tune: key, held, after */
+        static const float A[][3] = {{0, 0.7f, 0.1f}, {7, 0.9f, 0.1f}, {8, 0.1f, 0.3f}, {7, 0.1f, 0.3f}, {6, 1.0f, 0.2f},
+            {2, 0.1f, 0.3f}, {0, 0.1f, 0.5f}, {8, 0.1f, 0.3f}, {9, 0.1f, 0.3f}, {10, 3.6f, 0.4f}, {0, 0.1f, 0.4f},
+            {9, 0.1f, 0.2f}, {8, 0.1f, 0.2f}, {7, 0.9f, 0.2f}, {1, 0.1f, 0.3f}, {6, 0.1f, 0.3f}, {5, 3.4f, 0.4f},
+            {0, 0.8f, 3.0f}};
+        en_set(P_ROOT, 2), en_set(P_MODE, MODE_HIRAJOSHI), en_pool(0x18Du), en_set(P_TEMPO, 66), run(0.1);
+        for (i = 0; i < (int)(sizeof A / sizeof *A); i++)
+            key((int)A[i][0], A[i][1], A[i][2]);
+    } else if (!strncmp(m, "one:", 4))
         en_note(1, atoi(m + 4), 100), run(4.0);
     else if (!strcmp(m, "chord"))
         key(0, 3.0, 3.0), key(0, 3.0, 5.0);
