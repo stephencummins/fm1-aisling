@@ -523,7 +523,7 @@ __NEWS__
 <li><b>The Shamisen.</b> Three strings and a big plectrum: short, dry, with a slap.</li>
 <li><b>The Taiko.</b> A deep don and a dry ka on Sequence 2, and a festival beat, T. Matsuri.</li>
 <li><b>Two five-note scales.</b> Miyako and Hirajoshi, on the Key page.</li>
-<li><b>The Engawa pack.</b> A year in eight pieces: Asagiri, Hanami, Furin, Matsuri, Yudachi, Tsukimi, Kitakaze and Yuki.</li>
+<li><b>The Engawa pack.</b> A year in eight pieces: Asagiri, Hanami, Fūrin, Matsuri, Yūdachi, Tsukimi, Kitakaze and Yuki.</li>
 <li><b>A crate of records.</b> Flick through the packs, each in its own colours, with a picture for every piece.</li>
 </ul>
 <p class="mg-go"><a class="btn go big" href="install/">Install __VERSION__</a> <a class="btn" href="packs/#engawa">Hear Engawa</a> <a class="btn" href="https://sesh.stephen8n.com/?room=japanese">The pavilion at SESH</a></p>
