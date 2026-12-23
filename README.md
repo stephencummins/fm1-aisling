@@ -70,6 +70,15 @@ AMB-1. It doesn't read what they saved (it starts with its own eight recipes), a
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
 
+## What's new in 1.11.1
+
+**The kanun better to play by hand at a session.**
+
+- **A key held on the kanun trembles.** In a Turkish piece, a key held on the Dulcimer (the kanun's stand-in) is picked again and again, about thirteen times a second, as a kanun player's fingers do on a long note, until it is let go. A quick tap is one pick. With the keys on a Sequence, as the SESH page sets them.
+- **A hand on the Sequence is in front of its pattern.** Notes played on the keys are about 4 dB louder than the pattern on the same voice, so a lead that is its own instrument at a session (the harp, the tumbi, the kanun) is heard over its own accompaniment.
+
+Nothing saved changes. Tried on an SMK-37 Elite leading a session in SESH's tea house on 21 December 2026; [the notes](docs/RELEASE-1.11.1.md).
+
 ## What's new in 1.11
 
 **Three traditions: AISLING's Irish music, now with Turkish and Punjabi. A darbuka and the makams, a dhol and a tumbi, a bar of nine, and two new packs, Bosphorus and Mela.**

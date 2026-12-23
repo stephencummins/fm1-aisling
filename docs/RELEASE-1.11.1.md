@@ -19,5 +19,5 @@ Nothing saved changes, and every piece plays as it did in 1.11.
 
 Installed on an SMK-37 Elite on 21 December 2026, its saved pieces and its pack unchanged. It led a session in SESH's
 tea house as the kanun, with two FM-1s on 1.11 as the ney and the darbuka: the held key's tremolo and the keys' level
-were heard on it and found right. This FM-1 package has not been installed on an FM-1: the change is the Elite's, line for line, and the
-FM-1's tests pass with it.
+were heard on it and found right. The FM-1's package was installed on the two FM-1s the same evening, their saved pieces and their pack unchanged;
+the tremolo and the keys' level have not yet been played on an FM-1.
