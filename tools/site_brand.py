@@ -21,7 +21,8 @@ PRODUCTS = [["fm1", "FM-1", "fm1/", "AISLING on the M-VAVE FM-1: the instrument,
             ["smk37", "SMK-37", "smk37/", "AISLING on the M-VAVE SMK-37 Elite: 37 keys, pads and faders"],
             ["voxbox", "VOXBOX", "voxbox/", "VOXBOX: a touch screen beside the FM-1, a kit you put together"]]
 # in the same menu, after the four parts: what AISLING's parts do together (a page of its own, not a part)
-TOOLS = [["sesh", "SESH", "https://sesh.stephen8n.com/", "SESH: FM-1s and an SMK-37 that play together as a session band, in a pub in the browser"]]
+TOOLS = [["sesh", "SESH", "https://sesh.stephen8n.com/", "SESH: FM-1s and an SMK-37 that play together as a session band, in a pub in the browser"],
+         ["gnomes", "GNOMES", "https://gnomes.stephen8n.com/", "The gnomes: small music tools in the browser, on tabs. Mic Gnome sets up an fx-mic to sing through"]]
 # after the four parts in the switch: the other firmwares from the same hand (for the FM-1, and DROVER for VIBE FM), each with a site of its own
 SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "Lo-FM: another FM-1 firmware, a lofi record player with a crate of records and a record store"],
             ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Zodiac: another FM-1 firmware, twelve signs that play themselves"],

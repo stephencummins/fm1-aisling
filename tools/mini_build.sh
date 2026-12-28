@@ -17,6 +17,6 @@ ssh "$MINI" "export PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH; cd ~/$MINI_DIR
 mkdir -p build
 name=amb.fwsc
 case "$1" in --release) name="aisling-$2.fwsc" ;; esac
-case " $* " in *" --mic "*) case "$name" in amb.fwsc) name=aisling-dev-mic.fwsc ;; *) name="${name%.fwsc}-mic.fwsc" ;; esac ;; esac
+case " $* " in *" --no-mic "*) case "$name" in amb.fwsc) name=aisling-dev-no-mic.fwsc ;; *) name="${name%.fwsc}-no-mic.fwsc" ;; esac ;; esac
 scp -q "$MINI:$MINI_DIR/build/$name" "build/$name"
 echo "mini_build: build/$name"

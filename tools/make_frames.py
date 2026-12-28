@@ -66,6 +66,11 @@ def main():
                          f'<path fill="#87451f" d="M{x + 3} 17h{w - 6}v2h{6 - w}z"/><circle cx="{x + 6}" cy="14" r="1.8" fill="#173f35"/><circle cx="{x + w - 6}" cy="14" r="1.8" fill="#173f35"/>')
     drawn("wind-chimes.svg", 28, 160, '<path stroke="#e8dcc0" stroke-width="1.6" d="M0 14h160"/>' + tube(8, 62) + tube(82, 40) + tube(134, 20),
           '<circle cx="14" cy="14" r="7" fill="none" stroke="#e0a071" stroke-width="3"/>', "#1f5a4b")
+    # Addis: the yellow daisies of the September new year (Adey Abeba's), a bud between each pair, on deep teal
+    petal = lambda x, y, r, w, n: "".join(f'<ellipse cx="{x}" cy="{y - r}" rx="{w}" ry="{r * .62:.1f}" fill="#f2b632" transform="rotate({360 / n * i:g} {x} {y})"/>' for i in range(n))
+    daisy = lambda x: petal(x, 15, 7, 2.7, 8) + f'<circle cx="{x}" cy="15" r="3.6" fill="#8a4a1c"/>'
+    bud = lambda x: f'<circle cx="{x}" cy="15" r="3.2" fill="#c8502f"/><circle cx="{x}" cy="15" r="1.2" fill="#f6e7c8"/>'
+    drawn("addis.svg", 30, 120, '<path fill="#f6e7c8" d="M0 0h120v1.4H0zM0 28.6h120V30H0z"/>' + "".join(daisy(x) for x in (20, 60, 100)) + "".join(bud(x) for x in (0, 40, 80, 120)), daisy(15), "#134e52")
     for f in sorted(OUT.iterdir()):
         print(f"{f.name} {f.stat().st_size} B")
 

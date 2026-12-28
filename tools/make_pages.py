@@ -41,7 +41,7 @@ files go to GitHub Pages too (https://stephencummins.github.io/fm1-aisling/), wh
                               "In short" (each control drawn as it looks) and pieces table; to print, those on one
                               sheet, then a page for each flow
   firmware/aisling-VERSION.fwsc   the package the installer writes; also the download
-  firmware/aislingfx-1.1.fwsc     FX-1's, for fx1/install/: the release's asset, byte for byte (FX1_SHA256), from
+  firmware/aislingfx-1.2.fwsc     FX-1's, for fx1/install/: the release's asset, byte for byte (FX1_SHA256), from
                                   build/ or given with --fx1 FILE (or FX1_PKG=FILE)
 
   tools/make_pages.py build/aisling-0.1.fwsc 0.1 OUT_DIR [--smk37 DIR] [--fx1 FILE]
@@ -67,9 +67,9 @@ from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, TOOLS, stamp  # noqa: E402
 from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the package format)
 
 REPO = "https://github.com/stephencummins/fm1-aisling"
-FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "1.1"           # its release
-FX1_SHA256 = "41ae37d3d478737c73df32b87de1661d3cb7efd8883319f5b26c2baa011e0d1c"           # aislingfx-1.1.fwsc, its asset
-SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.12"  # the Elite's
+FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "1.2"           # its release
+FX1_SHA256 = "4c3f37d8466f15b4edbe3d97094270cd3ef2807ae686dfaa22251a951a3eabd3"           # aislingfx-1.2.fwsc, its asset
+SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.13"  # the Elite's
 BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>'
 
 LANDING = """<!doctype html>
@@ -514,6 +514,28 @@ __NEWS__
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
 </section>
 
+<section class="mg-feat band" id="v113" aria-labelledby="v113h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.13</div>
+<div><p class="mg-kick">What's new · AISLING 1.13 · December 2026</p><h2 id="v113h">Late night in Addis</h2></div></div>
+<p class="mg-stand">Sing over it: AISLING takes a <em>microphone</em>. It plays music from <em>Addis Ababa</em> too, with a vibraphone, congas and a new pack of eight pieces. And there are gnomes in the quilt.</p>
+<ul>
+<li><b>A microphone.</b> A voice or an instrument over the piece, through its echo and reverb. It plugs into a USB sound card, and the card, with a charger, into the FM-1. <a href="manual/#a-microphone">How to connect it</a>. If yours is Teenage Engineering's fx-mic, <a href="https://gnomes.stephen8n.com/mic/">Mic Gnome</a> makes its effects.</li>
+<li><b>The Vibes.</b> A vibraphone on the Lead and on the Sequence. The notes ring on over each other, with the slow sway of its motor.</li>
+<li><b>The Tumbao.</b> A pair of congas on Sequence 2, and a plucked bass going round under them.</li>
+<li><b>A xylophone on the screen.</b> While the congas play it takes the harp's place, a bar for each layer.</li>
+<li><b>Two Ethiopian scales.</b> Bati and Anchihoye, on the Key page.</li>
+<li><b>The Addis pack.</b> Four pieces by day, Rain on Tin, Buna, Adey Abeba and Merkato, and four by night: Entoto, Abay, Last Taxi and “Piassa, Late”.</li>
+<li><b>Gnomes in the quilt.</b> Leave the Aisling page alone for 20 seconds and see who turns up. The <a href="https://gnomes.stephen8n.com/">other gnomes</a> are small music tools in the browser.</li>
+</ul>
+<figure class="shot" style="margin:1rem 0 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px">
+<img src="img/screen-xylophone.png" width="240" height="240" loading="lazy" alt="The main screen in Merkato: a xylophone with five coloured bars and two mallets, and the chord Bm9" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-quilt.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, about half of them gnomes in pointed hats" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1;padding:0 8px 8px">The xylophone and the gnomes, from the emulator.</figcaption>
+</figure>
+<p class="mg-go"><a class="btn go big" href="install/">Install __VERSION__</a> <a class="btn" href="packs/#addis">Hear Addis</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.13 too, without the microphone, on <a href="smk37/">its own page</a>. Addis was made by an outsider to the music, every tune is new, and its scales came at second hand: corrections from Ethiopian musicians and listeners are very welcome.</p>
+</section>
+
 <section class="mg-feat band" id="v112" aria-labelledby="v112h">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">1.12</div>
 <div><p class="mg-kick">What's new · AISLING 1.12 · December 2026</p><h2 id="v112h">A year on the veranda</h2></div></div>
@@ -527,7 +549,7 @@ __NEWS__
 <li><b>The Engawa pack.</b> A year in eight pieces: Asagiri, Hanami, Fūrin, Matsuri, Yūdachi, Tsukimi, Kitakaze and Yuki.</li>
 <li><b>A crate of records.</b> Flick through the packs, each in its own colours, with a picture for every piece.</li>
 </ul>
-<p class="mg-go"><a class="btn go big" href="install/">Install __VERSION__</a> <a class="btn" href="packs/#engawa">Hear Engawa</a> <a class="btn" href="https://sesh.stephen8n.com/?room=japanese">The pavilion at SESH</a></p>
+<p class="mg-go"><a class="btn" href="packs/#engawa">Hear Engawa</a> <a class="btn" href="https://sesh.stephen8n.com/?room=japanese">The pavilion at SESH</a></p>
 <p class="mg-small">An engawa is the veranda along the side of a Japanese house. Your saved pieces and your pack stay. The SMK-37 Elite has 1.12 too, on <a href="smk37/">its own page</a>. Engawa was made by an outsider to the music, and every tune is new: corrections from Japanese musicians and listeners are very welcome.</p>
 </section>
 
@@ -615,7 +637,7 @@ __NEWS__
 <img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: a harp with five coloured strings, their names beside it, and the chord DM7 among orbiting dots" style="width:100%;height:auto;border-radius:8px">
 <img src="img/screen-launch.png" width="240" height="240" loading="lazy" alt="The launch screen: the harp over AISLING, by CU_STE, and a small green triskele" style="width:100%;height:auto;border-radius:8px">
 <img src="img/screen-seqsound.png" width="240" height="240" loading="lazy" alt="A sound page: the harp, the chord in orange, and DARKER -0.6 OCT under it" style="width:100%;height:auto;border-radius:8px">
-<img src="img/screen-quilt.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, patchwork with knots and ringed crosses among it" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-quilt-knots.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, patchwork with knots and ringed crosses among it" style="width:100%;height:auto;border-radius:8px">
 <figcaption class="mg-small" style="grid-column:1/-1">The main screen, the launch screen, a sound page and the quilt, from the emulator.</figcaption>
 </figure>
 </div>
@@ -865,8 +887,8 @@ PART_CARDS = (
      "ones. Install it from Chrome or Edge, or try it here without an FM-1.",
      (("install", "install/", True), ("try it", "emu/", False), ("manual", "manual/", False), ("controls", "fm1/controls/", False))),
     ("fx1", "v__FX1__ · released", True,
-     "An FM-1 as an effects box: a computer's sound in over USB, through AISLING's filter, echo and reverb and its "
-     "effects, out of the FM-1's socket and back to the computer.",
+     "An FM-1 as an effects box: a computer's sound, or a microphone on a USB sound card, in over USB, through AISLING's filter, echo and reverb and its "
+     "effects, out of the FM-1's socket.",
      (("install", "fx1/install/", True), ("download", FX1_REPO + "/releases/tag/v__FX1__", False),
       ("manual", "fx1/manual/", False), ("controls", "fx1/controls/", False))),
     ("smk37", "v__SMK37__ · released · Elite only", True,
@@ -1032,22 +1054,22 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <main class="bench">
 <div class="strip">
 <p class="lab"><b>aisling fx-1</b> · an M-VAVE FM-1 as a USB effects box</p>
-<p class="lab">v1.1 · __BY__</p>
+<p class="lab">v1.2 · __BY__</p>
 </div>
 
 <div class="mg-cover">
 <div class="mg-words">
 <div>
 <h1>Aisling <span>FX-1</span></h1>
-<p class="mg-gloss">AISLING with its voices taken out and a computer's sound let in.</p>
+<p class="mg-gloss">AISLING with its voices taken out and your own sound let in.</p>
 </div>
-<p class="mg-deck">An FM-1 as a USB effects box: a guitar, or anything your computer plays, in over the cable and out through AISLING's filter, echo and reverb.</p>
+<p class="mg-deck">An FM-1 as a USB effects box: a guitar, anything your computer plays, or now a microphone with no computer at all, out through AISLING's filter, echo and reverb.</p>
 </div>
 <div class="mg-pic"><img src="../img/fx1-photo.webp" width="984" height="590" alt="An FM-1 in a printed skin, running AISLING FX-1"></div>
 </div>
 
 <nav class="mg-jump" aria-label="On this page">
-<a href="#guitar"><i>01</i>Guitar</a><a href="#controls"><i>02</i>Controls</a><a href="#install"><i>03</i>Install</a><a href="#manual"><i>04</i>Manual</a>
+<a href="#guitar"><i>01</i>Guitar</a><a href="#mic"><i>02</i>Microphone</a><a href="#controls"><i>03</i>Controls</a><a href="#install"><i>04</i>Install</a><a href="#manual"><i>05</i>Manual</a>
 </nav>
 
 <section class="mg-feat" id="guitar" aria-labelledby="guitarh">
@@ -1076,11 +1098,36 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 </ol>
 <p class="mg-small">Tried by its author: a guitar through an iRig 2, and through the first iRig, into a MacBook's headphone
 socket, Ableton Live 12 on macOS 27, out to the FM-1. The sound goes through the computer, so there is a short delay
-between the string and the speaker; it has not been measured. A bass and a microphone go the same way and have not been tried.</p>
+between the string and the speaker; it has not been measured. A bass goes the same way and has not been tried.</p>
+</section>
+
+<section class="mg-feat" id="mic" aria-labelledby="mich">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">02</div>
+<div><p class="mg-kick">New in 1.2</p><h2 id="mich">A microphone, and no computer</h2></div></div>
+<p class="mg-stand">Plug a microphone or an instrument into a USB sound card, and <em>the card into the FM-1</em>. The effects are the same ones.</p>
+<ol class="chain" aria-label="The microphone's way through">
+  <li><b>Microphone</b>or an instrument</li>
+  <li class="by">its lead</li>
+  <li><b>USB sound card</b>an ordinary one, with an input</li>
+  <li class="by">USB</li>
+  <li><b>Charge splitter</b>USB-C, with a charger on its other leg</li>
+  <li class="by">USB-C</li>
+  <li class="fx"><b>FM-1</b>running FX-1, Input on Card</li>
+  <li class="by">3.5&nbsp;mm</li>
+  <li><b>Headphones</b>or a speaker or an amp</li>
+</ol>
+<ol class="mg-steps">
+  <li>Connect it as above. The FM-1 gives the card <b>no power</b>, so the splitter and its charger (or a powered hub) are needed.</li>
+  <li>Press GLO and turn KNOB 1, <b>Input</b>, to <b>Card</b>. The screen says PLAYING, with the card's name.</li>
+  <li>Use headphones, or keep the speaker away from the microphone, so it doesn't howl.</li>
+  <li>To use a computer again, or to update the FM-1, turn it off and on: it always starts on <b>Mac/PC</b>.</li>
+</ol>
+<p class="mg-small">Tried by its author with a microphone and one sound card. Others are untried, and the delay has not been measured. The
+card must be USB audio class 1, 16-bit, at 44.1 or 48&nbsp;kHz: most small ones are.</p>
 </section>
 
 <section class="mg-feat" id="controls" aria-labelledby="controlsh">
-<div class="mg-head"><div class="mg-num" aria-hidden="true">02</div>
+<div class="mg-head"><div class="mg-num" aria-hidden="true">03</div>
 <div><p class="mg-kick">The controls</p><h2 id="controlsh">Every knob, button and key</h2></div></div>
 <a class="mg-draw" href="controls/" title="The controls page">__PANEL__</a>
 <p class="mg-stand" style="margin-top:18px">At HOME the knobs are <em>the Filter, the Echo, the Reverb and the Dry</em>. In PERFORM the keys are effects while held.</p>
@@ -1088,11 +1135,11 @@ between the string and the speaker; it has not been measured. A bass and a micro
 </section>
 
 <section class="mg-feat" id="install" aria-labelledby="installh">
-<div class="mg-head"><div class="mg-num" aria-hidden="true">03</div>
+<div class="mg-head"><div class="mg-num" aria-hidden="true">04</div>
 <div><p class="mg-kick">Install</p><h2 id="installh">Put it on your FM-1</h2></div></div>
 <ol class="mg-steps">
   <li>Put FX-1 on the FM-1 from its <a href="install/">install page</a>, in Chrome or Edge, over AISLING, another
-      firmware or the stock one (or download <code>aislingfx-1.1.fwsc</code> from the release and install it with
+      firmware or the stock one (or download <code>aislingfx-1.2.fwsc</code> from the release and install it with
       <code>tools/fm1_install.py</code>).</li>
   <li>Connect the FM-1 to the computer with a USB data cable. It shows up as a sound device, <b>AISLING FX-1</b>.</li>
   <li>Make it the computer's sound output, or a track's in your music software, and play something. The screen says
@@ -1101,12 +1148,12 @@ between the string and the speaker; it has not been measured. A bass and a micro
       the keys are effects while held.</li>
   <li>To record what comes out, choose the FM-1 as the computer's input as well.</li>
 </ol>
-<p class="mg-go"><a class="btn go big" href="install/">Install v1.1</a></p>
-<p class="mg-small"><a href="__FX1_REPO__/releases/tag/v1.1">Download 1.1</a> · Going back: <a href="../install/">install AISLING</a>, or the stock firmware.</p>
+<p class="mg-go"><a class="btn go big" href="install/">Install v1.2</a></p>
+<p class="mg-small"><a href="__FX1_REPO__/releases/tag/v1.2">Download 1.2</a> · Going back: <a href="../install/">install AISLING</a>, or the stock firmware.</p>
 </section>
 
 <section class="mg-feat" id="manual" aria-labelledby="manualh">
-<div class="mg-head"><div class="mg-num" aria-hidden="true">04</div>
+<div class="mg-head"><div class="mg-num" aria-hidden="true">05</div>
 <div><p class="mg-kick">The manual</p><h2 id="manualh">Setting it up</h2></div></div>
 <div class="mg-split">
 <div>
@@ -1118,12 +1165,15 @@ __SHOTS__
 </section>
 
 <section class="mg-fold" aria-label="More about AISLING FX-1">
-<details><summary>1.1, released <small>where it has run</small></summary><div class="mg-in">
-<p><strong>1.1, released.</strong> It is 1.0 with a light screen to choose (the Journey page's Screen) and the knob
-strip tidied; the sound is 1.0's. It installs from Chrome or Edge on its <a href="install/">install page</a>, and its
-package, <code>aislingfx-1.1.fwsc</code>, is on <a href="__FX1_REPO__/releases/tag/v1.1">the 1.1 release</a> for the
-command-line installer. 1.0 and 1.1 have each gone on one FM-1 from the command line (1.1's screen looked right, and the computer's
-sound played through its effects). The install page has not been used with FX-1: it does the same as AISLING's. The way back is the usual one: <a href="../install/">install AISLING</a>, or the stock firmware.</p>
+<details><summary>1.2, released <small>what's new, and where it has run</small></summary><div class="mg-in">
+<p><strong>1.2, released.</strong> New: the sound card input, AISLING's new look (the torc knobs, and a large dial while one
+turns), and a quilt of gnomes after 20 seconds left alone with sound coming in. The effects are 1.1's. It installs from Chrome
+or Edge on its <a href="install/">install page</a>, and its package, <code>aislingfx-1.2.fwsc</code>, is on
+<a href="__FX1_REPO__/releases/tag/v1.2">the 1.2 release</a> for the command-line installer. It has run on an FM-1 with
+a Mac's sound; the microphone was tried on a test build of the same code. The install page has not been used with FX-1: it does the same as AISLING's.</p>
+<p><strong>Going back.</strong> <a href="../install/">Install AISLING</a>, or the stock firmware. 1.2 reads what 1.1 saved, but
+an FX-1 before 1.2, or an AISLING before 1.11, can't read what 1.2 saves and starts on its own pieces. Back up first if you
+may go back.</p>
 </div></details>
 <details><summary>Tried, and not yet <small>what works, what's untested</small></summary><div class="mg-in">
 <ul class="plain">
@@ -1135,7 +1185,9 @@ sound played through its effects). The install page has not been used with FX-1:
   <li>In the simulator, every control and key measured: 17 of PERFORM's 27 effects change a computer's sound, and four
       of the black keys' eleven (the rest were made for AISLING's own voices). The manual and the controls drawing
       say which.</li>
-  <li>Not yet: how late the sound comes out (the latency), a long session on the FM-1, and putting FX-1
+  <li>1.2, on the newer FM-1: a computer's sound with no dropout, a microphone through a USB sound card, and its
+      settings carried over.</li>
+  <li>Not yet: other sound cards, how late the sound comes out (the latency), a long session on the FM-1, and putting FX-1
       on from the install page.</li>
   <li>To know: FX-1 doesn't save by itself (hold GLO to save), and saves where AISLING does, as AISLING's piece;
       Setup's sleep timer, if set, quiets the socket while the computer still plays.</li>
@@ -1485,7 +1537,10 @@ def fx1_landing():
 FX1_SHOTS = (("fx1-screen.png", "AISLING FX-1's screen while the computer's sound plays: PLAYING, the level in, left and "
                                 "right, and the stream's counts"),
              ("fx1-idle.png", "The screen with a computer that hasn't opened the stream: NOTHING SENT YET"),
-             ("fx1-perform.png", "PERFORM: the keys' effects on the computer's sound"))
+             ("fx1-card.png", "The screen with a USB sound card as the input: PLAYING, and the card's name"),
+             ("fx1-dial.png", "A knob turning: its value large on a dial, with a line of help"),
+             ("fx1-perform.png", "PERFORM: the keys' effects on the sound"),
+             ("fx1-quilt.png", "Left alone with sound playing: the quilt of gnomes"))
 
 
 def manual_images(md, dest):

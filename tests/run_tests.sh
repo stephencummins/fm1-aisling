@@ -30,7 +30,7 @@ run uart-dma sh -c "$CC -O2 -w -Ifirmware/src -Ifirmware/hal -o $OUT/uart_dma_te
 run uart-dma-control sh -c "$CC -O2 -w -DLEGACY_CONTROL -Ifirmware/src -Ifirmware/hal -o $OUT/uart_dma_legacy tests/host/uart_dma_test.c && ! $OUT/uart_dma_legacy"
 run usb-desc sh -c "$CC -O2 -w -DT_CDC=0 -Ifirmware/src -Ifirmware/hal -o $OUT/usb_desc_test tests/host/usb_desc_test.c -lm && $OUT/usb_desc_test"
 run usb-desc-cdc sh -c "$CC -O2 -w -DT_CDC=1 -Ifirmware/src -Ifirmware/hal -o $OUT/usb_desc_cdc tests/host/usb_desc_test.c -lm && $OUT/usb_desc_cdc"
-# AISLING's microphone (tools/build.py --mic), the port as a host: usb.c built over a pretend SIE (the registers an array, sie_rd / sie_wr the test's)
+# AISLING's microphone, the port as a host: usb.c built over a pretend SIE (the registers an array, sie_rd / sie_wr the test's)
 run usb-host sh -c "mkdir -p $OUT/uh/src $OUT/uh/hal && cp firmware/src/usb_host.c firmware/src/usb_host_desc.h $OUT/uh/src && \
     sed -e 's/^static void sie_wr(/static void hw_sie_wr(/' -e 's/^static uint32_t sie_rd(/static uint32_t hw_sie_rd(/' \
         firmware/src/usb.c >$OUT/uh/src/usb.c && cp firmware/hal/fm1_cc.h $OUT/uh/hal && \

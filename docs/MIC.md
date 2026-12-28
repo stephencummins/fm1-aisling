@@ -1,7 +1,7 @@
-# A microphone in AISLING (test build)
+# A microphone in AISLING
 
-`tools/build.py --mic` (or `sh tools/mini_build.sh --mic`) builds AISLING 1.12 with a microphone input: a voice, through a
-USB sound card, over the piece and into its echo and plate. Without `--mic` the package is 1.12's, byte for byte.
+From 1.13, the FM-1's AISLING has a microphone input: a voice, through a USB sound card, over the piece and into its echo and
+plate. `tools/build.py --no-mic` leaves it out. The SMK-37 has no microphone input.
 
 1. The microphone's line out into the sound card's **input**; start with the microphone turned down.
 2. The card and a charger into a USB-C charge splitter, the splitter into the FM-1 (it gives the card no power itself).
@@ -13,5 +13,5 @@ USB sound card, over the piece and into its echo and plate. Without `--mic` the 
 - Mic is Off at every start and never saved, so the port is the computer's and installing works as usual. While it is on,
   the FM-1 is not on USB to a computer: no USB MIDI, clock or recording, and no SESH page.
 - The grid's effects (Repeat, Tape stop...) act on the piece, not the voice; Wash, the echo and the plate take it.
-- **Not yet run on an FM-1.** To find out there: a real card and splitter, the delay on the voice, the charger's noise, and
-  the processor's load in the heavy pieces (Skellig, Kitakaze), which are near the top already.
+- Works on an FM-1 with one sound card, a charge splitter and a charger, with no crackles (28 Dec 2026). Not known: other
+  cards, and the delay on the voice, which has not been measured.
