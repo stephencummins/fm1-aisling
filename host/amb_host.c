@@ -178,6 +178,50 @@ uint32_t plat_xruns(void) { return 0; }
 uint32_t plat_cpu_peak(void) { return cpu_pct; }
 int32_t plat_battery(void) { return getenv("AMB_BATT") ? atoi(getenv("AMB_BATT")) : -1; }   /* (to see it drawn) */
 int plat_usb_power(void) { return getenv("AMB_USB") != 0; }
+#ifdef AISLING_MIC
+/* AMB_CARD: what is on the port: 0 nothing (looking), 1 a sound card (found after 1 s), 2 something else. The singer:
+ * AMB_MIC, a raw 16-bit L R 44.1 kHz file, round and round; else a steady 440 Hz at -12 dBFS */
+static int mic_want;
+static uint32_t mic_ms;
+void plat_mic(int on) { if (on && !mic_want) mic_ms = now_ms; mic_want = on; }
+int plat_mic_on(void) { return mic_want; }
+int plat_mic_state(void)
+{
+    int c = getenv("AMB_CARD") ? atoi(getenv("AMB_CARD")) : 1;
+    return !mic_want ? 0 : now_ms - mic_ms < 1000u || !c ? 1 : c == 1 ? 5 : 2;
+}
+static const int16_t *mic_block(void)
+{
+    static int16_t b[512], *file;
+    static long nf, at;
+    static double ph;
+    int i;
+    if (!mic_want)
+        return 0;
+    if (!file && getenv("AMB_MIC")) {
+        FILE *f = fopen(getenv("AMB_MIC"), "rb");
+        if (f) {
+            fseek(f, 0, SEEK_END);
+            nf = ftell(f) / 4;
+            rewind(f);
+            file = malloc((size_t)nf * 4u + 4u);
+            nf = (long)fread(file, 4, (size_t)nf, f);
+            fclose(f);
+        }
+    }
+    for (i = 0; i < 256; i++) {
+        int on = plat_mic_state() == 5;
+        ph += 440.0 / 44100.0;
+        b[2 * i] = b[2 * i + 1] = !on ? 0 : (int16_t)(8231.0 * sin(6.283185307179586 * ph));
+        if (on && nf) {
+            b[2 * i] = file[2 * at];
+            b[2 * i + 1] = file[2 * at + 1];
+            at = (at + 1) % nf;
+        }
+    }
+    return b;
+}
+#endif
 
 /* -------------------------------------------------------------- app --- */
 #include "../firmware/src/app/app.h"
@@ -511,6 +555,9 @@ static void run_ms(uint32_t ms)
         now_ms++;
         while (audio_due_ms <= (double)now_ms) {      /* 256-frame blocks, as the device renders them */
             double t0 = now_ns(), dt;
+#ifdef AISLING_MIC
+            en_mic_in = mic_block();
+#endif
             en_render(blk, 256, (master * ui_gain_q12 >> 12) * ui_vol_q12 >> 12);   /* (1.1) the sleep timer's fade, as the device */
             seq_apart += en_loop_pos[0] != en_loop_pos[1];
 #ifdef EN_WEB
@@ -933,6 +980,14 @@ static int expect(const char *what, const char *val)
         got = ui.lock;
     else if (!strcmp(what, "octring"))            /* the level ring showing: its layer + 1 (0: none) */
         got = oct_ring_on(plat_ms());
+#ifdef AISLING_MIC
+    else if (!strcmp(what, "micstate"))
+        got = plat_mic_state();
+    else if (!strcmp(what, "miclevel"))
+        got = en_mic_level;
+    else if (!strcmp(what, "micpeak"))            /* per cent of full scale */
+        got = (int)(en_mic_peak * 100.0f);
+#endif
     else if (!strcmp(what, "dirty"))
         got = ui.dirty;
     else if (!strcmp(what, "store_writes"))

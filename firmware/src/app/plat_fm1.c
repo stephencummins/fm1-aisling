@@ -122,5 +122,10 @@ uint32_t plat_cpu_pct(void) { return audio_cpu_pct; }
 uint32_t plat_cpu_peak(void) { return audio_cpu_peak; }
 static int32_t batt_raw = -1;
 int32_t plat_battery(void) { return batt_raw; }
+#ifdef AISLING_MIC
+void plat_mic(int on) { usb_host_switch((uint32_t)on); }
+int plat_mic_on(void) { return uh.want; }
+int plat_mic_state(void) { return !uh.want ? 0 : uh.run && spk.go ? 5 : uh.st == UH_OFF ? 1 : (int)uh.st; }
+#endif
 int plat_usb_power(void) { return usb.config && !usb.suspended; }
 uint32_t plat_xruns(void) { return audio_xruns; }

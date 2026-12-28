@@ -13,3 +13,9 @@ $CC -O2 -ffp-contract=off -std=c99 -Wall -Wextra -Wno-unused-function -Wno-unuse
     firmware/src/dsp/amb.c \
     firmware/src/run4ctl/run4ctl.c firmware/src/run4ctl/r4p.c -lm
 echo "host: build/host/amb_host"
+# the microphone: AMB_CARD, AMB_MIC (host/amb_host.c)
+$CC -O2 -ffp-contract=off -std=c99 -Wall -Wextra -Wno-unused-function -Wno-unused-parameter -DAISLING_MIC=1 \
+    -DEN_HOST -Ifirmware/src -Ifirmware/src/dsp -Ibuild/gen -o build/host/amb_host_mic host/amb_host.c \
+    firmware/src/dsp/amb.c \
+    firmware/src/run4ctl/run4ctl.c firmware/src/run4ctl/r4p.c -lm
+echo "host: build/host/amb_host_mic"

@@ -25,6 +25,12 @@ enum { EN_SELECT, EN_ALGO, EN_PRESET, EN_K1, EN_K2, EN_K3, EN_K4, NE };
 #define NKEYS 27                       /* F3 .. G5 */
 
 uint32_t plat_ms(void);
+#ifdef AISLING_MIC
+void plat_mic(int on);                           /* the USB port a host for a sound card (1), or the computer's (0); never saved */
+int plat_mic_on(void);
+int plat_mic_state(void);                        /* 0 off, 1 looking, 2 no sound card, 3 too slow a device, 4 found, no
+                                                  * sound yet, 5 playing */
+#endif
 uint32_t plat_buttons(void);           /* held: bit B_* */
 uint32_t plat_keys(void);              /* held: bit k = key k (0 = F3) */
 int32_t plat_enc(int role);            /* detents since the last call, + = clockwise; EN_* */

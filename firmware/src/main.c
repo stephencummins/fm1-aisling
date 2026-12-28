@@ -36,6 +36,11 @@ static inline int32_t clamp(int32_t v, int32_t lo, int32_t hi) { return v < lo ?
 #define EN_UAC 1                  /* USB audio input: the master output, recordable over the cable */
 #endif
 #define FELUCCA_UAC EN_UAC
+#ifdef AISLING_MIC                /* a microphone: the port a host for a USB sound card, on request (HOME, third page) */
+#define FELUCCA_SPK 1
+#define FELUCCA_SPKD 0
+#define FELUCCA_HOST 1
+#endif
 #ifndef FELUCCA_ID
 #define FELUCCA_ID "FM-1_700"     /* package identity (tools/build.py) */
 #endif

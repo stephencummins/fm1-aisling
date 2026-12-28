@@ -20,6 +20,28 @@
 #ifndef FELUCCA_UAC
 #define FELUCCA_UAC 0
 #endif
+/* FELUCCA_SPK=1 (AISLING FX) adds a USB audio output for the host: sound from the computer, isochronous OUT on
+ * endpoint 3 (the endpoint the chip maker's SDK uses for its USB speaker), into a ring the audio ISR reads
+ * through a resampler (spk_take). It needs FELUCCA_UAC and takes CDC's endpoint. */
+#ifndef FELUCCA_SPK
+#define FELUCCA_SPK 0
+#endif
+/* FELUCCA_HOST=1 (AISLING FX, with FELUCCA_SPK): on request the port is a host instead, and a USB sound card's input
+ * takes the computer's place (usb_host.c). */
+#ifndef FELUCCA_HOST
+#define FELUCCA_HOST 0
+#endif
+/* FELUCCA_SPKD: the computer's half of FELUCCA_SPK (the descriptors, EP3). 0 with FELUCCA_HOST (AISLING's microphone):
+ * to a computer the FM-1 is what it always was, and only a sound card's input plays */
+#ifndef FELUCCA_SPKD
+#define FELUCCA_SPKD FELUCCA_SPK
+#endif
+#if FELUCCA_HOST && !FELUCCA_SPK
+#error "FELUCCA_HOST needs FELUCCA_SPK"
+#endif
+#if FELUCCA_SPK && (FELUCCA_CDC || !FELUCCA_UAC)
+#error "FELUCCA_SPK needs FELUCCA_UAC, and endpoint 3 from FELUCCA_CDC"
+#endif
 enum { S_FADDR = 0, S_POWER = 1, S_INTRTX1 = 2, S_INTRTX2 = 3, S_INTRRX1 = 4, S_INTRRX2 = 5, S_INTRUSB = 6,
        S_INTRTX1E = 7, S_INTRTX2E = 8, S_INTRRX1E = 9, S_INTRRX2E = 10, S_INTRUSBE = 11, S_FRAME1 = 12,
        S_FRAME2 = 13, S_INDEX = 14,
@@ -96,6 +118,70 @@ static struct {
 } uac;
 #endif
 
+#if FELUCCA_SPK
+/* USB audio from the host (AISLING FX). The host sends 44 or 45 frames a 1 ms frame by its clock (adaptive: we
+ * follow it); the audio ISR takes two 256-frame blocks back to back every 11.6 ms by the I2S clock (~44,145 Hz).
+ * The same cubic resampler as uac_tap, the other way: its step is the input frames taken per output frame, and
+ * the fill just before each take, the lowest over SP_WIN takes, is steered to SP_MID. The lowest falls just
+ * before a half's second take, which must still find its 256 frames and the packets' jitter. */
+#define SP_N 2048u               /* ring, frames (16-bit L | R << 16); a power of two */
+#define SP_PRIME 632u            /* the fill a (re)start waits for, and starts from (anything older is let go):
+                                  * SP_MID before a half's second take. A start that falls on a second take sits
+                                  * 256 high until the steering brings it down: the ring has the room */
+#define SP_MID 376               /* the window's lowest fill before a take, steered here: 256 and 120 spare */
+#define SP_WIN 32u               /* takes per window */
+#define SP_MAXF 46u              /* frames in the largest packet we announce */
+#define SP_MAXP (SP_MAXF * 4u)
+#define SPK_AS_IF 3u
+#if FELUCCA_SPKD
+static uint32_t sp_ring[SP_N];
+#else                            /* a host is no device: the recording's ring, which nothing uses meanwhile (uac.feed
+                                  * needs usb.config; a stream to a computer primes it again) */
+_Static_assert(SP_N == UA_N, "one ring for both");
+#define sp_ring ua_ring
+#endif
+static volatile uint32_t sp_w, sp_r;
+#if FELUCCA_SPKD
+#define SP_RXMEM
+#elif !defined(SP_RXMEM)         /* (the host test: nothing) */
+#define SP_RXMEM , section(".pool")
+#endif
+static uint8_t ep3rx[1024 + 4] __attribute__((aligned(4) SP_RXMEM));   /* (the largest packet full speed allows: a host
+                                                                * that sent more than we announce overruns nothing) */
+static struct {
+    volatile uint8_t alt;        /* streaming interface setting: 1 = the host plays */
+    volatile uint8_t go;         /* the ring was primed: the audio ISR reads it (0: silence) */
+    uint8_t e0_rx;               /* SET_CUR sampling frequency: data stage pending */
+    volatile uint8_t fresh;      /* a new stream: the next start forgets the last one's learned drift */
+    volatile uint32_t fill_min;  /* the lowest fill over the last window (just before a take) */
+    uint32_t win_min, win_n;
+    float rs_step, rs_trim;      /* the resampler: input frames per output frame; its learned drift */
+    float rs_pos;                /* the next output's place after rs_h's second frame */
+    float rs_h[8];               /* the last four input frames, L R interleaved, oldest first */
+    uint32_t starts, pkts, frames, odd;          /* packets taken, their frames; packets not whole frames */
+    uint32_t underruns, overruns;                /* the ring ran dry at a take (silence, primed again); full (dropped) */
+    uint32_t fill_lo, fill_hi, windows;
+#if FELUCCA_HOST
+    volatile uint8_t card;       /* a sound card on the host port streams into the ring (usb_host.c) */
+    uint8_t r48;                 /* it runs at 48 kHz: from what it said, then from what comes */
+    uint32_t meas_n, meas_f;     /* the measuring: takes so far, spk.frames at the first */
+#endif
+} spk;
+#if FELUCCA_HOST
+#define SPK_ON() (spk.card || (spk.alt && usb.config))
+#define SPK_48 (spk.card && spk.r48)
+#define SPK_BASE (SPK_48 ? 48000.0f / 44100.0f : 1.0f)  /* input frames per output frame, before the steering */
+#define SPK_MID (SPK_48 ? 409 : SP_MID)                 /* (a take is 279 frames of 48 kHz: the same time to spare) */
+#define SPK_PRIME (SPK_48 ? 688u : SP_PRIME)
+#define SP_MEAS 64u                                     /* takes per measurement, 0.37 s */
+#else
+#define SPK_ON() (spk.alt && usb.config)
+#define SPK_BASE 1.0f
+#define SPK_MID SP_MID
+#define SPK_PRIME SP_PRIME
+#endif
+#endif
+
 static struct {
     uint8_t up, config, pend_addr, has_pend_addr, e0_tx, e0_zlp;
     const uint8_t *e0_src;
@@ -152,8 +238,8 @@ static void midi_out_event(uint32_t pkt)            /* from the audio ISR */
  * millisecond of attaching, and no audio device appears. macOS 14 and 15 not tried. */
 #define CDC_IF (2 + FELUCCA_UAC)
 #define UAC_AS_IF 2u
-#define CFG_LEN (101 + 74 * FELUCCA_CDC + 74 * FELUCCA_UAC)
-#define USB_NIF (2 + FELUCCA_UAC + 2 * FELUCCA_CDC)
+#define CFG_LEN (101 + 74 * FELUCCA_CDC + 74 * FELUCCA_UAC + 74 * FELUCCA_SPKD)
+#define USB_NIF (2 + FELUCCA_UAC + 2 * FELUCCA_CDC + FELUCCA_SPKD)
 #if FELUCCA_CDC
 static const uint8_t DEV_DESC[18] = {18, 1, 0x00, 0x02, 0xEF, 0x02, 0x01, 64, 0x09, 0x12, 0x01, 0x00,
                                      0x01 + 0x18 * FELUCCA_UAC, 0x03, 1, 2, 0, 1};   /* misc/IAD */
@@ -165,13 +251,19 @@ static const uint8_t CFG_DESC[] = {
 #define FELUCCA_USB_PID 0x0001   /* the update loader is 0x0002 */
 #endif
 static const uint8_t DEV_DESC[18] = {18, 1, 0x10, 0x01, 0, 0, 0, 64, 0x09, 0x12, FELUCCA_USB_PID & 0xFF,
-                                     FELUCCA_USB_PID >> 8, 0x00 + 0x18 * FELUCCA_UAC, 0x03,
+                                     FELUCCA_USB_PID >> 8, 0x00 + 0x18 * FELUCCA_UAC + 0x20 * FELUCCA_SPKD, 0x03,
                                      1, 2, 0, 1};
 static const uint8_t CFG_DESC[] = {
     9, 2, CFG_LEN & 0xFF, CFG_LEN >> 8, USB_NIF, 1, 0, 0x80, 50,
 #endif
     9, 4, 0, 0, 0, 1, 1, 0, 0,
-#if FELUCCA_UAC
+#if FELUCCA_SPKD
+    11, 0x24, 1, 0x00, 0x01, 53, 0, 3, UAC_AS_IF, SPK_AS_IF, 1,   /* AC header 1.00: both audio streams, then MIDI */
+    12, 0x24, 2, 3, 0x01, 0x01, 0, 2, 0x03, 0x00, 0, 0, /* input terminal 3: USB streaming (from the host), L R */
+    9, 0x24, 3, 4, 0x03, 0x06, 0, 3, 0,                 /* output terminal 4: line out, from 3 */
+    12, 0x24, 2, 1, 0x03, 0x06, 0, 2, 0x03, 0x00, 0, 0, /* input terminal 1: line, 2 ch (L R) */
+    9, 0x24, 3, 2, 0x01, 0x01, 0, 1, 0,                 /* output terminal 2: USB streaming, from 1 */
+#elif FELUCCA_UAC
     10, 0x24, 1, 0x00, 0x01, 31, 0, 2, UAC_AS_IF, 1,    /* AC header 1.00: audio streaming, then MIDI */
     12, 0x24, 2, 1, 0x03, 0x06, 0, 2, 0x03, 0x00, 0, 0, /* input terminal 1: line, 2 ch (L R) */
     9, 0x24, 3, 2, 0x01, 0x01, 0, 1, 0,                 /* output terminal 2: USB streaming, from 1 */
@@ -195,6 +287,14 @@ static const uint8_t CFG_DESC[] = {
     11, 0x24, 2, 1, 2, 2, 16, 1, UAC_RATE & 0xFF, (UAC_RATE >> 8) & 0xFF, UAC_RATE >> 16,
                                                         /* type I: 2 ch, 16 bit, one rate */
     9, 5, 0x84, 0x05, UAC_MAXP & 0xFF, UAC_MAXP >> 8, 1, 0, 0,   /* EP4 IN isochronous async, 1 ms */
+    7, 0x25, 1, 0x01, 0, 0, 0,                          /* CS endpoint: sampling frequency control */
+#endif
+#if FELUCCA_SPKD
+    9, 4, SPK_AS_IF, 0, 0, 1, 2, 0, 0,                  /* IF3 audio streaming (from the host), alt 0: no bandwidth */
+    9, 4, SPK_AS_IF, 1, 1, 1, 2, 0, 0,                  /* alt 1: the stream */
+    7, 0x24, 1, 3, 1, 0x01, 0x00,                       /* AS general: terminal 3, delay 1, PCM */
+    11, 0x24, 2, 1, 2, 2, 16, 1, UAC_RATE & 0xFF, (UAC_RATE >> 8) & 0xFF, UAC_RATE >> 16,
+    9, 5, 0x03, 0x09, SP_MAXP & 0xFF, SP_MAXP >> 8, 1, 0, 0,     /* EP3 OUT isochronous adaptive, 1 ms */
     7, 0x25, 1, 0x01, 0, 0, 0,                          /* CS endpoint: sampling frequency control */
 #endif
 #if FELUCCA_CDC
@@ -222,7 +322,12 @@ static const uint8_t STR1[] = {12, 3, 'D', 0, 'U', 0, 'B', 0, '-', 0, '1', 0};  
 static const uint8_t STR2[] = {30, 3, 'F', 0, 'e', 0, 'l', 0, 'u', 0, 'c', 0, 'c', 0, 'a', 0, ' ', 0, 'U', 0, 'p', 0,
                                'd', 0, 'a', 0, 't', 0, 'e', 0};
 #else
+#if FELUCCA_SPKD                                         /* AISLING FX-1 FM-1 ("FM-1": what the tools look for) */
+static const uint8_t STR2[] = {36, 3, 'A', 0, 'I', 0, 'S', 0, 'L', 0, 'I', 0, 'N', 0, 'G', 0, ' ', 0, 'F', 0, 'X', 0,
+                               '-', 0, '1', 0, ' ', 0, 'F', 0, 'M', 0, '-', 0, '1', 0};
+#else
 static const uint8_t STR2[] = {22, 3, 'D', 0, 'U', 0, 'B', 0, '-', 0, '1', 0, ' ', 0, 'F', 0, 'M', 0, '-', 0, '1', 0};   /* DUB-1 FM-1 */
+#endif
 #endif
 
 static int get_desc(uint32_t wvalue, const uint8_t **d, uint16_t *l)
@@ -317,6 +422,30 @@ static void uac_stream(uint32_t alt)                    /* SET_INTERFACE, config
 }
 #endif
 
+#if FELUCCA_SPK
+#if FELUCCA_SPKD
+static void spk_ep3_reset(void)                         /* drop a waiting packet; isochronous mode */
+{
+    sie_wr(S_INDEX, 3);
+    sie_wr(S_RXCSR1, 0x90);                             /* ClrDataTog + FlushFIFO (as the bulk endpoints) */
+    sie_wr(S_RXCSR2, 0x40);                             /* ISO */
+}
+#endif
+
+static void spk_stream(uint32_t alt)                    /* SET_INTERFACE, configuration, bus reset */
+{
+    spk.go = 0;                                         /* the audio ISR plays silence and primes again */
+    RING_PUBLISH();
+    spk.alt = (uint8_t)alt;
+    if (alt) {
+        spk.fresh = 1;
+        spk.starts++;
+        spk.fill_lo = 0xFFFFFFFFu;
+        spk.fill_hi = 0;
+    }
+}
+#endif
+
 static void ep1_config(void)
 {
     fm1_usb_ep_txbuf(1, ep1tx);
@@ -356,6 +485,14 @@ static void ep1_config(void)
     uac_ep4_reset();
     fm1_usb_ep_enable(1u << 4);
     uac_stream(0);
+#endif
+#if FELUCCA_SPKD
+    fm1_usb_ep_rxbuf(3, ep3rx);
+    sie_wr(S_INDEX, 3);
+    sie_wr(S_RXMAXP, 0xFF);
+    spk_ep3_reset();
+    fm1_usb_ep_enable(1u << 3);
+    spk_stream(0);
 #endif
 }
 
@@ -411,6 +548,9 @@ static void ep0_service(void)
 #if FELUCCA_UAC
         uac.e0_rx = 0;
 #endif
+#if FELUCCA_SPKD
+        spk.e0_rx = 0;
+#endif
         return;
     }
     if (csr & 0x10u) {                                  /* SetupEnd: the host abandoned the transfer */
@@ -421,6 +561,9 @@ static void ep0_service(void)
 #endif
 #if FELUCCA_UAC
         uac.e0_rx = 0;
+#endif
+#if FELUCCA_SPKD
+        spk.e0_rx = 0;
 #endif
     }
     if (usb.e0_tx) {
@@ -443,6 +586,12 @@ static void ep0_service(void)
 #if FELUCCA_UAC
     if (uac.e0_rx) {                                    /* SET_CUR sampling frequency: 44100 is all we */
         uac.e0_rx = 0;                                  /* have, whatever the host asks for */
+        goto ack;
+    }
+#endif
+#if FELUCCA_SPKD
+    if (spk.e0_rx) {
+        spk.e0_rx = 0;
         goto ack;
     }
 #endif
@@ -479,6 +628,10 @@ static void ep0_service(void)
         if (usb.config != 1u)
             uac_stream(0);
 #endif
+#if FELUCCA_SPKD
+        if (usb.config != 1u)
+            spk_stream(0);
+#endif
         goto ack;
     case 0x8008:
         e0_send(&usb.config, 1, wlength);
@@ -496,6 +649,13 @@ static void ep0_service(void)
             goto ack;
         }
 #endif
+#if FELUCCA_SPKD
+        if (s[4] == SPK_AS_IF && wvalue <= 1u && usb.config) {
+            spk_ep3_reset();
+            spk_stream(wvalue);
+            goto ack;
+        }
+#endif
         if (wvalue == 0)
             goto ack;
         goto stall;
@@ -505,6 +665,14 @@ static void ep0_service(void)
             static uint8_t alt;
             alt = uac.alt;
             e0_send(&alt, 1, wlength);
+            return;
+        }
+#endif
+#if FELUCCA_SPKD
+        if (s[4] == SPK_AS_IF) {
+            static uint8_t salt;
+            salt = spk.alt;
+            e0_send(&salt, 1, wlength);
             return;
         }
 #endif
@@ -519,6 +687,10 @@ static void ep0_service(void)
 #if FELUCCA_UAC
         if (wvalue == 0 && s[4] == 0x84u)
             goto ack;                                   /* isochronous: no halt, no toggle */
+#endif
+#if FELUCCA_SPKD
+        if (wvalue == 0 && s[4] == 0x03u)
+            goto ack;
 #endif
         if (wvalue != 0 || ep > last)
             goto stall;                                 /* not an endpoint we have */
@@ -551,6 +723,16 @@ static void ep0_service(void)
 #endif
 #if FELUCCA_UAC
     case 0x2201:                                        /* SET_CUR, endpoint: sampling frequency */
+#if FELUCCA_SPKD
+        if (s[4] == 0x03u && s[3] == 1u) {
+            if (!wlength)
+                goto ack;
+            spk.e0_rx = 1;
+            sie_wr(S_INDEX, 0);
+            sie_wr(S_CSR0, 0x40);
+            return;
+        }
+#endif
         if (s[4] != 0x84u || s[3] != 1u)
             goto stall;
         if (wlength) {
@@ -564,7 +746,7 @@ static void ep0_service(void)
     case 0xA282:
     case 0xA283: {
         static const uint8_t RATE[3] = {UAC_RATE & 0xFF, (UAC_RATE >> 8) & 0xFF, UAC_RATE >> 16};
-        if (s[4] != 0x84u || s[3] != 1u)
+        if ((s[4] != 0x84u && !(FELUCCA_SPKD && s[4] == 0x03u)) || s[3] != 1u)
             goto stall;
         e0_send(RATE, 3, wlength);
         return;
@@ -959,9 +1141,163 @@ static void uac_service(void)
 }
 #endif
 
+#if FELUCCA_SPK
+/* ---- sound from the host (AISLING FX): TIMER5 produces (spk_service), the audio ISR consumes (spk_take) ---- */
+#if FELUCCA_SPKD
+/* TIMER5, 2 kHz, also nested in the render: a packet a 1 ms frame, taken as soon as it is seen (RxPktRdy read
+ * directly: INTRRX is read, and so cleared, by usb_poll only). A full ring drops the packet. */
+static void spk_service(void)
+{
+    uint32_t csr, n, i, w;
+    if (!usb.up || !usb.config || !spk.alt)
+        return;
+    sie_wr(S_INDEX, 3);
+    csr = sie_rd(S_RXCSR1);
+    if (!(csr & 1u))
+        return;
+    n = sie_rd(S_RXCOUNT1) | (sie_rd(S_RXCOUNT2) << 8);
+    if (n > 1024u)
+        n = 1024u;
+    if (n & 3u)
+        spk.odd++;
+    n >>= 2;
+    fm1_usb_rx_sync();
+    w = sp_w;
+    if (SP_N - (w - sp_r) < n)
+        spk.overruns++;
+    else {
+        for (i = 0; i < n; i++)
+            sp_ring[(w + i) & (SP_N - 1u)] = (uint32_t)ep3rx[4u * i] | (uint32_t)ep3rx[4u * i + 1u] << 8 |
+                                             (uint32_t)ep3rx[4u * i + 2u] << 16 | (uint32_t)ep3rx[4u * i + 3u] << 24;
+        RING_PUBLISH();
+        sp_w = w + n;
+        spk.pkts++;
+        spk.frames += n;
+    }
+    csr = (csr & ~0x64u) | 0x10u;                       /* (as ep1_rx: the packet let go) */
+    sie_wr(S_RXCSR1, csr);
+    sie_wr(S_RXCSR2, 0x40);
+}
+
+#endif
+static void spk_window(uint32_t fill)                   /* the fill just before a take; see uac_window */
+{
+    if (fill < spk.win_min)
+        spk.win_min = fill;
+    if (++spk.win_n < SP_WIN)
+        return;
+    spk.fill_min = spk.win_min;
+    if (spk.win_min < spk.fill_lo)
+        spk.fill_lo = spk.win_min;
+    if (spk.win_min > spk.fill_hi)
+        spk.fill_hi = spk.win_min;
+    {   /* fill too high: take the input faster (more frames in per frame out), and the other way */
+        float err = (float)((int32_t)spk.win_min - SPK_MID);
+        spk.rs_trim += err * 1.0e-6f;
+        spk.rs_trim = spk.rs_trim > 8.0e-3f ? 8.0e-3f : spk.rs_trim < -8.0e-3f ? -8.0e-3f : spk.rs_trim;
+        spk.rs_step = SPK_BASE + spk.rs_trim + err * 1.0e-5f;
+    }
+    spk.windows++;
+    spk.win_min = 0xFFFFFFFFu;
+    spk.win_n = 0;
+}
+
+/* audio ISR: the next n frames of the host's sound into d (16-bit, L R), at the I2S clock. Silence until the
+ * ring holds SP_PRIME; a ring run dry (the host stopped, or a long hiccup) is silence and a new start. */
+static __attribute__((noinline)) void spk_take(int16_t *d, uint32_t n)
+{
+    uint32_t r = sp_r, w, i;
+    float *h = spk.rs_h, pos;
+    RING_PUBLISH();
+    w = sp_w;
+#if FELUCCA_HOST
+    /* a sound card may run at another rate than it was asked for: what comes in 64 takes, 44.1 or 48 kHz (neither, a
+     * stream with holes in it: no verdict) */
+    if (spk.card && spk.meas_n++ == 0)
+        spk.meas_f = spk.frames;
+    else if (spk.card && spk.meas_n > SP_MEAS) {
+        float q = (float)(spk.frames - spk.meas_f) / (float)(SP_MEAS * n);
+        spk.meas_n = 0;
+        if (spk.r48 ? q > 0.97f && q < 1.03f : q > 1.06f && q < 1.12f) {
+            spk.r48 ^= 1u;
+            spk.fresh = 1;
+            spk.go = 0;
+        }
+    }
+#endif
+    if (!SPK_ON())
+        spk.go = 0;
+    else if (!spk.go && w - r >= SPK_PRIME) {
+        r = w - SPK_PRIME;
+        for (i = 0; i < 8u; i++)
+            h[i] = 0.0f;
+        if (spk.fresh) {
+            spk.fresh = 0;
+            spk.rs_trim = -1.0e-3f;                     /* the FM-1's I2S: ~44,145 Hz against the host's 44,100 */
+        }
+        spk.rs_step = SPK_BASE + spk.rs_trim;           /* (a start after a dry ring keeps what was learned) */
+        spk.rs_pos = 0.0f;
+        spk.win_min = 0xFFFFFFFFu;
+        spk.win_n = 0;
+        spk.go = 1;
+    }
+#if FELUCCA_HOST
+    if (spk.go && w - r < (SPK_48 ? n + n / 10u : n) + 2u) {   /* (n * step + 1 at most) */
+#else
+    if (spk.go && w - r < n + 2u) {                     /* (n * step + 1 at most) */
+#endif
+        spk.underruns++;
+        spk.go = 0;
+        if (spk.rs_trim > -7.0e-3f)                     /* taken too fast: slower from the next start */
+            spk.rs_trim -= 1.0e-3f;
+    }
+    if (!spk.go) {
+        if (!SPK_ON())
+            sp_r = w;                                   /* what a stopped stream left is not played later */
+        for (i = 0; i < 2u * n; i++)
+            d[i] = 0;
+        return;
+    }
+    spk_window(w - r);
+    pos = spk.rs_pos;
+    for (i = 0; i < n; i++) {
+        float t, y[2];
+        int c;
+        while (pos >= 1.0f) {                           /* the next frame in */
+            uint32_t v = sp_ring[r++ & (SP_N - 1u)];
+            h[0] = h[2]; h[2] = h[4]; h[4] = h[6]; h[6] = (float)(int16_t)(v & 0xFFFFu);
+            h[1] = h[3]; h[3] = h[5]; h[5] = h[7]; h[7] = (float)(int16_t)(v >> 16);
+            pos -= 1.0f;
+        }
+        t = pos;
+        for (c = 0; c < 2; c++) {                       /* between h[2..3] and h[4..5]: cubic Hermite */
+            float xm = h[c], x0 = h[2 + c], x1 = h[4 + c], x2 = h[6 + c];
+            float c1 = 0.5f * (x1 - xm), c2 = xm - 2.5f * x0 + 2.0f * x1 - 0.5f * x2;
+            float c3 = 0.5f * (x2 - xm) + 1.5f * (x0 - x1);
+            y[c] = ((c3 * t + c2) * t + c1) * t + x0;
+        }
+        d[2u * i] = (int16_t)uac_s16((int32_t)(y[0] + (y[0] >= 0.0f ? 0.5f : -0.5f)));
+        d[2u * i + 1u] = (int16_t)uac_s16((int32_t)(y[1] + (y[1] >= 0.0f ? 0.5f : -0.5f)));
+        pos += spk.rs_step;
+    }
+    spk.rs_pos = pos;
+    RING_PUBLISH();
+    sp_r = r;
+}
+#endif
+
+#if FELUCCA_HOST
+static int uh_poll_host(void);                          /* the port is a host: its poll; 0 = a device */
+static int uh_is_host(void);
+static void uh_stop(void);
+#endif
 static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
 {
     uint32_t iu, it, ir;
+#if FELUCCA_HOST
+    if (uh_poll_host())
+        return;
+#endif
     if (!usb.up)
         return;
     if (fm1_usb_sof_take()) {                           /* SOF pending: not a reliable "host is there", */
@@ -1023,6 +1359,10 @@ static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
         uac.e0_rx = 0;
         uac_stream(0);
 #endif
+#if FELUCCA_SPKD
+        spk.e0_rx = 0;
+        spk_stream(0);
+#endif
         fm1_usb_ep0_buf(ep0buf);
         sie_wr(S_INTRUSBE, 0x07);
         sie_wr(S_INTRTX1E, 0x01);
@@ -1046,6 +1386,9 @@ static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
 #endif
 #if FELUCCA_UAC
     uac_service();
+#endif
+#if FELUCCA_SPKD
+    spk_service();
 #endif
 }
 
@@ -1071,6 +1414,10 @@ static void usb_start(void)                             /* boot, or main-loop re
 static void usb_retry(uint32_t now_ms)
 {
     static uint32_t t;
+#if FELUCCA_HOST
+    if (uh_is_host())
+        return;
+#endif
     if (usb.up || usb.detached || now_ms - t < 1000u)
         return;
     t = now_ms;
@@ -1082,5 +1429,11 @@ static void usb_detach(void)
 {
     usb.detached = 1;
     usb.up = 0;
+#if FELUCCA_HOST
+    uh_stop();                                          /* TIMER5 leaves the SIE alone */
+#endif
     fm1_usb_off();
 }
+#if FELUCCA_HOST
+#include "usb_host.c"
+#endif

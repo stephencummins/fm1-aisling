@@ -30,6 +30,13 @@ run uart-dma sh -c "$CC -O2 -w -Ifirmware/src -Ifirmware/hal -o $OUT/uart_dma_te
 run uart-dma-control sh -c "$CC -O2 -w -DLEGACY_CONTROL -Ifirmware/src -Ifirmware/hal -o $OUT/uart_dma_legacy tests/host/uart_dma_test.c && ! $OUT/uart_dma_legacy"
 run usb-desc sh -c "$CC -O2 -w -DT_CDC=0 -Ifirmware/src -Ifirmware/hal -o $OUT/usb_desc_test tests/host/usb_desc_test.c -lm && $OUT/usb_desc_test"
 run usb-desc-cdc sh -c "$CC -O2 -w -DT_CDC=1 -Ifirmware/src -Ifirmware/hal -o $OUT/usb_desc_cdc tests/host/usb_desc_test.c -lm && $OUT/usb_desc_cdc"
+# AISLING's microphone, the port as a host: usb.c built over a pretend SIE (the registers an array, sie_rd / sie_wr the test's)
+run usb-host sh -c "mkdir -p $OUT/uh/src $OUT/uh/hal && cp firmware/src/usb_host.c firmware/src/usb_host_desc.h $OUT/uh/src && \
+    sed -e 's/^static void sie_wr(/static void hw_sie_wr(/' -e 's/^static uint32_t sie_rd(/static uint32_t hw_sie_rd(/' \
+        firmware/src/usb.c >$OUT/uh/src/usb.c && cp firmware/hal/fm1_cc.h $OUT/uh/hal && \
+    sed -e 's/(volatile uint32_t \*)/(volatile uint32_t *)fake_reg(/' -e 's/^\(#define.*fake_reg([^/]*)\)/\1)/' -e 's/__asm__ volatile([^;]*;//' \
+        firmware/hal/fm1_usb.h >$OUT/uh/hal/fm1_usb.h && \
+    $CC -O2 -w -DFELUCCA_SPKD=0 -DSP_RXMEM= -I$OUT/uh/src -o $OUT/usb_host_test tests/host/usb_host_test.c -lm && $OUT/usb_host_test"
 run amb sh -c "$CC -O2 -ffp-contract=off -std=c99 -Wall -Wextra -Wdouble-promotion -Werror -DEN_HOST -Ifirmware/src/dsp \
     -o $OUT/amb_test tests/host/amb_test.c firmware/src/dsp/amb.c -lm && $OUT/amb_test"
 run usbtap sh -c "$CC -O2 -ffp-contract=off -std=c99 -Wall -Wextra -Wdouble-promotion -Werror -DEN_HOST -Ifirmware/src/dsp \
@@ -68,6 +75,12 @@ for s in tests/scenarios/*.amb; do
     n=$(basename "$s" .amb)
     mkdir -p "build/scenarios/$n"
     run "scenario-$n" build/host/amb_host "$s" "build/scenarios/$n"
+done
+mkdir -p build/scenarios/mic
+run scenario-mic build/host/amb_host_mic tests/scenarios-mic/mic.amb build/scenarios/mic
+for s in home pagedots chords; do   # (the same firmware, with the microphone built in and off)
+    mkdir -p "build/scenarios/mic-$s"
+    [ -f "tests/scenarios/$s.amb" ] && run "scenario-mic-$s" build/host/amb_host_mic "tests/scenarios/$s.amb" "build/scenarios/mic-$s"
 done
 [ $FAIL -eq 0 ] && echo "all tests passed" || echo "TESTS FAILED"
 exit $FAIL

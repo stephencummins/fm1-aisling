@@ -55,6 +55,7 @@ SDK_SHA256 = {
 
 PRODUCT = "FM-1_353000000"          # package identity; release builds are FM-1_353XXYYZZ (see main)
 VERSION = None                      # FELUCCA_VERSION for release builds (default: firmware/src/ui.c)
+MIC = True                          # a microphone in, by a USB sound card (HOME, third page); --no-mic leaves it out
 QUIET = False                       # a test build that makes no sound (--release X.Y-quiet)
 
 
@@ -211,6 +212,8 @@ def build_app():
         if v in ("0", "1"):
             flags.append(f"-D{flag}={v}")
     flags.append(f'-DFELUCCA_ID="{PRODUCT}"')
+    if MIC:
+        flags.append("-DAISLING_MIC=1")
     if VERSION:
         flags.append(f'-DEN_VERSION="{VERSION}"')
     if QUIET:
@@ -351,11 +354,13 @@ def mmio_check():
 
 
 def main():
-    global PRODUCT, VERSION, QUIET
+    global PRODUCT, VERSION, QUIET, MIC
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", metavar="X.Y[.Z]", help="release build: identity FM-1_353XXYYZZ, version string X.Y[.Z]")
     ap.add_argument("--sdk", type=Path, help="JieLi AC79 SDK checkout (default: $AC79_SDK)")
+    ap.add_argument("--no-mic", action="store_true", help="leave out the microphone input (by a USB sound card, through the echo and plate)")
     a = ap.parse_args()
+    MIC = not a.no_mic
     name = "amb.fwsc"
     if a.release:
         # identity FM-1_353 (AISLING's: Ireland's dialling code; NACHTFAHRT's is 197) + major, minor, patch as two
@@ -370,6 +375,8 @@ def main():
         VERSION = a.release.upper()
         QUIET = (m[4] or "").lower() == "-quiet"    # (the suffix sets it, so a quiet build can't be mislabelled)
         name = f"aisling-{a.release}.fwsc"
+    if not MIC:
+        name = "aisling-%s-no-mic.fwsc" % (a.release or "dev")
     fm1pkg_make.SDK = a.sdk
     for rel, sha in SDK_SHA256.items():          # fail early without the SDK
         if hashlib.sha256(fm1pkg_make.sdk_file(rel)).hexdigest() != sha:

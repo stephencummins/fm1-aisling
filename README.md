@@ -38,7 +38,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.12** (a koto, a shamisen, a taiko and the Engawa pack: [the notes](docs/RELEASE-1.12.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.13** (a vibraphone, congas, the Addis pack and gnomes in the quilt: [the notes](docs/RELEASE-1.13.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -69,6 +69,19 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.13
+
+**A microphone, music from Addis Ababa, and gnomes in the quilt.**
+
+- **A microphone.** Sing or play over the piece, through its echo and reverb: a microphone into a USB sound card, the card into the FM-1. The card needs its own power (a USB-C charge splitter and a charger).
+- **The Vibes.** A vibraphone, on the Lead and on the Sequence. Its notes ring on over each other, with the slow sway of the motor.
+- **The Tumbao.** Sequence 2's congas, with a plucked bass going round under them. While they play, the screen shows a xylophone in the harp's place.
+- **Two Ethiopian scales.** Bati and Anchihoye, on the Key page.
+- **The Addis pack.** Eight pieces, from rain on a tin roof (Rain on Tin) to the ride home at three in the morning (Last Taxi), on the [Packs page](https://aisling.stephen8n.com/packs/). It needs 1.13.
+- **Gnomes in the quilt.** Leave the Aisling page alone for 20 seconds: about half the blocks are gnomes now.
+
+Your saved pieces and your pack stay. Addis was made by an outsider to the music, and its scales came at second hand: corrections from Ethiopian musicians and listeners are very welcome. [The notes](docs/RELEASE-1.13.md).
 
 ## What's new in 1.12
 
