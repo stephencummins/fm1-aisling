@@ -1,0 +1,25 @@
+# The microphone (tools/build.py --mic): HOME's third page. Off at the start; the level is not the project's
+wait 2500
+tap HOME
+wait 200
+tap HOME
+wait 1200
+expect view 28
+expect micstate 0
+expect miclevel 50
+wait 1000
+expect micpeak 0
+turn K3 1
+wait 200
+expect micstate 1
+wait 1500
+expect micstate 5
+expect micpeak 25
+expect dirty 0
+turn K4 5
+expect miclevel 55
+expect dirty 0
+turn K3 -1
+wait 1500
+expect micstate 0
+expect micpeak 0

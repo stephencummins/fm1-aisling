@@ -65,3 +65,15 @@ not affiliated with, endorsed by or supported by any of them.
 ## Radio
 
 NACHTFAHRT, like DUB-1 and AMB-1, never enables the Bluetooth / Wi-Fi radio of the hardware.
+
+## The USB host (AISLING's microphone, by a USB sound card)
+
+`firmware/src/usb_host.c` and `firmware/src/usb_host_desc.h` are built on other people's work, with thanks:
+
+- **felucca-bsp**, `chip/usb_host.c` and `chip/fm1_usb.h` (hugelton/felucca-bsp at 7a9d4da), MPL-2.0, © 2026 Leo
+  Kuroshita (Hügelton Instruments), Kerem Kilic (Ellic Studio) and Adrien Tibi (Recursive Field Instruments); itself
+  ported from **Melodee**.
+- **MURMUR** (substatica), GPL-3.0-only: the audio interface input, its descriptor parser and its rate request.
+- **JIANT FM** V10.53 to V10.6c (Juan Ignacio Antonucci), GPL-3.0-only, on which MURMUR's part is based.
+
+The combined files are under GPL-3.0-only, as the rest of AISLING is.

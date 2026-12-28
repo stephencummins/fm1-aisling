@@ -9144,6 +9144,44 @@ static void layer_act(void)
         en_layer_act[i] = fm_maxf(fm_clampf(a[i], 0.0f, 1.0f), en_layer_act[i] * 0.97f);
 }
 
+#ifdef AISLING_MIC
+const int16_t *en_mic_in;
+volatile uint8_t en_mic_level = 50;
+volatile float en_mic_peak;
+static const int16_t *mic_at;
+static float mic_g, mic_hp, mic_hx;
+#define MIC_GAIN (3.0f / 32768.0f)               /* full scale in, the level at 100: at 50 a voice at -20 dBFS sits level with Skellig */
+#define MIC_SEND 0.5f                            /* of it into the echo and the plate, before the piece's own amounts */
+static void render_mic(uint32_t n)
+{
+    float pk = 0.0f;
+    const float to = (float)en_mic_level * 0.01f;
+    uint32_t j;
+    if (!mic_at) {
+        mic_g = 0.0f;
+        mic_hp = mic_hx = 0.0f;
+        en_mic_peak *= 0.96f;
+        return;
+    }
+    for (j = 0; j < n; j++) {
+        const float x = 0.5f * ((float)mic_at[2u * j] + (float)mic_at[2u * j + 1u]);
+        float y;
+        pk = fm_maxf(pk, fm_fabsf(x));
+        mic_hp = x - mic_hx + 0.9886f * mic_hp;  /* a one-pole high-pass at 80 Hz: the hand on it, breath, the card's DC */
+        mic_hx = x;
+        mic_g += (to - mic_g) * 0.002f;          /* (eased: on, off or turned, no click) */
+        y = mic_hp * MIC_GAIN * mic_g;
+        mixl[j] += y;
+        mixr[j] += y;
+        rsend[j] += y * MIC_SEND;
+        esend[j] += y * MIC_SEND;
+    }
+    mic_at += 2u * n;
+    pk *= 1.0f / 32768.0f;
+    en_mic_peak = pk > en_mic_peak * 0.96f ? pk : en_mic_peak * 0.96f;
+}
+#endif
+
 static void render_chunk(int32_t *out, uint32_t n, float gain)
 {
     uint32_t j;
@@ -9184,6 +9222,9 @@ static void render_chunk(int32_t *out, uint32_t n, float gain)
     layer_act();
     if (fxm & 0xFFFFu || tw_env > 1e-4f || fx_ph > 0.005f)   /* (the grid's sixteen) */
         render_fx(n);
+#ifdef AISLING_MIC
+    render_mic(n);                               /* (after the grid's effects: Repeat and Tape stop leave the singer be) */
+#endif
     eg += (1.0f - eg) * fx_wash;                 /* Wash: everything into the echo */
     eg += fx_nova * fm_minf(eg, fm_maxf(1.0f - eg, 0.0f));   /* (AISLING) Macalla: twice as much in (all of it at
                                                   * most; none, if none), so the next repeats, a second off, come back
@@ -9328,6 +9369,9 @@ void en_render(int32_t *out, uint32_t n, uint32_t gain_q12)
 {
     const float gain = (float)gain_q12 * (1.0f / 4096.0f) * 2.0f;
     usb_at = en_usb_out;
+#ifdef AISLING_MIC
+    mic_at = en_mic_in;
+#endif
     if (en_load > 75u)                           /* (the last block ran heavy: shed for half a second; the classics
                                                   * pass: from 75, was 80, and shedding more) */
         shed_left = (int32_t)(0.5f * EN_SR);
