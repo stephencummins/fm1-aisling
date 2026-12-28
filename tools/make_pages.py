@@ -70,7 +70,9 @@ REPO = "https://github.com/stephencummins/fm1-aisling"
 FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "1.2"           # its release
 FX1_SHA256 = "4c3f37d8466f15b4edbe3d97094270cd3ef2807ae686dfaa22251a951a3eabd3"           # aislingfx-1.2.fwsc, its asset
 SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.13"  # the Elite's
-BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>'
+# the maker's mark: a gnome, its hat in AISLING's green, the way to the gnomes' page
+GNOME = ('<a class="gnome" href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser" style="border:0;text-decoration:none"><svg width="15" height="19" viewBox="5 2 22 27" role="img" aria-label="The gnomes" style="margin:-4px 0 -4px 7px;vertical-align:-4px"><path d="M7.4 19.4A8.6 8.6 0 0 1 24.6 19.4A8.6 8.6 0 0 1 18.6 27.6L16 24.6L13.4 27.6A8.6 8.6 0 0 1 7.4 19.4z" fill="#fff" stroke="#a99f8e"/><path d="M5.4 18.6L14.5 4.2Q16 2.7 17.5 4.2L26.6 18.6z" fill="#14603f"/><circle cx="16" cy="18.4" r="3.5" fill="#ff4b00"/></svg></a>')
+BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>' + GNOME
 
 LANDING = """<!doctype html>
 <html lang="en">
@@ -1570,6 +1572,40 @@ def check_visualiser_bar():
             raise SystemExit(f"web/visualiser/index.html: its {cls} differs from tools/site_brand.py's:\n  {found}\n  {want}")
 
 
+# where a page's gnome goes: after the last label of its header strip, or, on the pages without one, after this text
+GNOME_STRIP = re.compile(r'<(?:div class="strip"|div id="strip"|header)>.*?</(?:div|header)>', re.S)
+GNOME_AT = {"404.html": r'<p class="kick">[^<]*', "editor/index.html": r'<div class="ed-cover">.*?<p>[^<]*',
+            "packs/index.html": r'<div class="pk-cover">.*?<p>[^<]*'}
+GNOME_NOT = {"screen/index.html", "emu/visualiser.html"}      # a page that only sends you on; the emulator's drawer
+
+
+def put_gnomes(out):
+    """The gnome, once on every page: those that say who made them have it already, by BY."""
+    for f in sorted(out.rglob("*.html")):
+        rel = f.relative_to(out).as_posix()
+        page = f.read_text(encoding="utf-8")
+        if rel in GNOME_NOT:
+            continue
+        if 'class="gnome"' not in page:
+            gnome = GNOME.replace("<a ", '<a target="_blank" rel="noopener" ', 1) if rel.startswith("visualiser/") else GNOME
+            m = re.search(GNOME_AT[rel], page, re.S) if rel in GNOME_AT else GNOME_STRIP.search(page)
+            if not m:
+                raise SystemExit(f"{rel}: nowhere for the gnome (GNOME_AT)")
+            at = m.end()
+            if rel not in GNOME_AT:
+                ends = [e.start() for e in re.finditer(r'</(?:p|h1)>', m.group(0))]
+                if not ends:
+                    raise SystemExit(f"{rel}: no label in its strip for the gnome")
+                at = m.start() + ends[-1]
+            word = re.search(r'[^\s<>]*$', page[:at]).start()          # it never starts a line: it stays with the last word
+            if word < at:
+                gnome = f'<span style="white-space:nowrap">{page[word:at]}{gnome}</span>'
+            page = page[:word] + gnome + page[at:]
+            f.write_text(page, encoding="utf-8")
+        if page.count('class="gnome"') != 1:
+            raise SystemExit(f"{rel}: {page.count('class=' + chr(34) + 'gnome' + chr(34))} gnomes, not one")
+
+
 def write_sitemap(out):
     """sitemap.xml, every page a search engine may list (not those marked noindex), and robots.txt, which names it"""
     pages = [p for p in sorted(out.rglob("index.html")) if not re.search(r'name="robots"[^>]*noindex', p.read_text(encoding="utf-8"))]
@@ -1774,6 +1810,7 @@ def main(pkg, version, out, smk37=None, fx1=None):
     # the screen reader's words files (fm1-reader): every one ever made, for the devices that point at them
     shutil.copytree(SRC / "web" / "words", out / "words")
     (out / ".nojekyll").write_text("")
+    put_gnomes(out)
     write_sitemap(out)
     print(f"site: {out}: index.html, fm1/ (and controls/), fx1/ (controls/, manual/, install/ ({fx1_product})), "
           f"smk37/ {'(from ' + str(smk37) + ')' if smk37 else '(not here: ' + SMK37_AWAY + ')'}, install/ ({product}), "
