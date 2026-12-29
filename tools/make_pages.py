@@ -71,7 +71,7 @@ from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the pa
 REPO = "https://github.com/stephencummins/fm1-aisling"
 FX1_REPO, FX1_VERSION = "https://github.com/stephencummins/fx1-aisling", "2.0"           # its release
 FX1_SHA256 = "17db516f34595d3cd9ed27c83502ea060424b23881b5ff6030c13f5c924be2e9"           # aislingfx-2.0.fwsc, its asset
-SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.13"  # the Elite's
+SMK37_REPO, SMK37_VERSION = "https://github.com/stephencummins/smk37-aisling", "1.13.1"  # the Elite's
 # the maker's mark: a gnome, its hat in AISLING's green, the way to the gnomes' page
 GNOME = ('<a class="gnome" href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser" style="border:0;text-decoration:none"><svg width="15" height="19" viewBox="5 2 22 27" role="img" aria-label="The gnomes" style="margin:-4px 0 -4px 7px;vertical-align:-4px"><path d="M7.4 19.4A8.6 8.6 0 0 1 24.6 19.4A8.6 8.6 0 0 1 18.6 27.6L16 24.6L13.4 27.6A8.6 8.6 0 0 1 7.4 19.4z" fill="#fff" stroke="#a99f8e"/><path d="M5.4 18.6L14.5 4.2Q16 2.7 17.5 4.2L26.6 18.6z" fill="#14603f"/><circle cx="16" cy="18.4" r="3.5" fill="#ff4b00"/></svg></a>')
 BY = 'by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a>' + GNOME
@@ -82,7 +82,7 @@ LANDING = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AISLING · generative ambient for the FM-1</title>
-<meta name="description" content="A generative ambient instrument for the M-VAVE FM-1 that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, Punjab, Japan and Addis Ababa. Let it play for hours, or play along on the keys.">
+<meta name="description" content="A generative ambient instrument for the M-VAVE FM-1 that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, the Punjab, Tokyo and Addis Ababa. Let it play for hours, or play along on the keys.">
 <meta property="og:title" content="AISLING · generative ambient for the FM-1">
 <meta property="og:description" content="A generative ambient instrument for the M-VAVE FM-1 that starts in Ireland. Install it from the browser, try it without one, and watch it paint an Irish landscape.">
 <meta property="og:url" content="__SITE__fm1/">
@@ -396,7 +396,7 @@ CHOOSER = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>{ const q = new URLSearchParams(location.search); if (['embed', 'clean', 'scene', 'ground', 'palette', 'demo'].some((k) => q.has(k))) location.replace('visualiser/' + location.search + location.hash) }</script>
 <title>AISLING · generative ambient for the FM-1 and the SMK-37</title>
-<meta name="description" content="AISLING is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, Punjab, Japan and Addis Ababa. It runs on the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1 makes an FM-1 an effects box for a computer's sound.">
+<meta name="description" content="AISLING is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, the Punjab, Tokyo and Addis Ababa. It runs on the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1 makes an FM-1 an effects box for a computer's sound.">
 <meta property="og:title" content="AISLING · generative ambient for the FM-1 and the SMK-37">
 <meta property="og:description" content="A generative ambient instrument that starts in Ireland, for the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1, an FM-1 as a USB effects box.">
 <meta property="og:url" content="__SITE__">
@@ -516,6 +516,23 @@ __NEWS__
 <p class="mg-go" style="margin:18px 0 8px"><a class="btn go big" href="https://store.stephen8n.com/">Look around the store</a></p>
 <p class="mg-small">Or wear one: <a href="https://store.stephen8n.com/shirt/">the FM-1 t-shirt drawing</a> is free to download and print.</p>
 <p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
+</section>
+
+<section class="mg-feat band" id="v1131" aria-labelledby="v1131h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.13.1</div>
+<div><p class="mg-kick">What's new · AISLING 1.13.1 · December 2026</p><h2 id="v1131h">A new look</h2></div></div>
+<p class="mg-stand">The squares behind this website are behind AISLING's screen now, and the pieces that play a <em>koto</em> show one.</p>
+<ul>
+<li><b>Squares behind the pages.</b> Faint ones, in each pack's own colours. Every piece lays them out differently.</li>
+<li><b>A koto on the screen.</b> It takes the harp's place in all eight pieces of the <a href="packs/#engawa">Engawa pack</a>, with a string for each layer.</li>
+</ul>
+<figure class="shot" style="margin:1rem 0 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px">
+<img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen in Carolan: the harp over faint squares of heather and green" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-koto.png" width="240" height="240" loading="lazy" alt="The main screen in an Engawa piece: a koto stood on end with five coloured strings, over faint squares of pink, green and lilac on a light screen" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1;padding:0 8px 8px">Carolan, and Hanami from the Engawa pack, from the emulator.</figcaption>
+</figure>
+<p class="mg-go"><a class="btn go big" href="install/">Install __VERSION__</a></p>
+<p class="mg-small">Nothing in the sound has changed. Your saved pieces and your pack stay. The SMK-37 Elite has 1.13.1 too, on <a href="smk37/">its own page</a>.</p>
 </section>
 
 <section class="mg-feat band" id="v113" aria-labelledby="v113h">

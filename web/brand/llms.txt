@@ -1,6 +1,6 @@
 # AISLING
 
-> AISLING (said ASH-ling) is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, in the old modes, and travels to Istanbul, Punjab, Japan and Addis Ababa. It is free firmware for the M-VAVE FM-1 and the M-VAVE SMK-37 Elite, by CÚ_STE (Stephen Cummins).
+> AISLING (said ASH-ling) is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, in the old modes, and travels to Istanbul, the Punjab, Tokyo and Addis Ababa. It is free firmware for the M-VAVE FM-1 and the M-VAVE SMK-37 Elite, by CÚ_STE (Stephen Cummins).
 
 - It plays itself from the moment it is switched on, and you can play along. Eight pieces.
 - No hardware is needed to try it: the browser emulator runs the same code as the FM-1.
