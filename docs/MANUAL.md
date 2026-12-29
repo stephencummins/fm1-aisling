@@ -1,7 +1,8 @@
 # AISLING
 
-AISLING turns the M-VAVE FM-1 into a generative Irish ambient instrument: harps over a held drone, and a flute, a
-fiddle or a voice leading, in the old modes, with the weather of the west coast behind them. It plays
+AISLING turns the M-VAVE FM-1 into a generative ambient instrument. It starts in Ireland, with harps over a held
+drone, and a flute, a fiddle or a voice leading, in the old modes, with the weather of the west coast behind them; its
+sound packs travel on to Istanbul, Punjab, Japan and Addis Ababa. It plays
 itself from the moment it's switched on. A harp's ostinato runs over the drone, often in a jig's threes, its notes
 repeated by the echo; a second harp, a step shorter and an octave down, drifts against it like the harper's other
 hand; the Lead plays long phrases far back in the reverb; surf, wind, rain, a turf fire or a curlew pass behind. The chords

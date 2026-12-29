@@ -65,7 +65,7 @@ sys.path.insert(0, str(SRC / "tools"))
 import pedal_pics
 import pedals
 import site_brand  # noqa: E402
-from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, TOOLS, stamp  # noqa: E402
+from site_brand import NAV, PRODUCTS, SITE, stamp, switch  # noqa: E402
 from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the package format)
 
 REPO = "https://github.com/stephencummins/fm1-aisling"
@@ -81,10 +81,10 @@ LANDING = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AISLING · Irish ambient for the FM-1</title>
-<meta name="description" content="A generative Irish ambient instrument for the M-VAVE FM-1: harps and a flute over a held drone, in the old modes, with the weather of the west coast behind them. Let it play for hours, or play the flute with it on the keys.">
-<meta property="og:title" content="AISLING · Irish ambient for the FM-1">
-<meta property="og:description" content="A generative Irish ambient instrument for the M-VAVE FM-1. Install it from the browser, try it without one, and watch it paint an Irish landscape.">
+<title>AISLING · generative ambient for the FM-1</title>
+<meta name="description" content="A generative ambient instrument for the M-VAVE FM-1 that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, Punjab, Japan and Addis Ababa. Let it play for hours, or play along on the keys.">
+<meta property="og:title" content="AISLING · generative ambient for the FM-1">
+<meta property="og:description" content="A generative ambient instrument for the M-VAVE FM-1 that starts in Ireland. Install it from the browser, try it without one, and watch it paint an Irish landscape.">
 <meta property="og:url" content="__SITE__fm1/">
 <meta property="og:image" content="__SITE__img/visualiser.jpg">
 <meta property="og:image:width" content="1200">
@@ -117,7 +117,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <!--AISLING-BAR-->
 <main class="bench">
 <div class="strip">
-<p class="lab"><b>aisling</b> · Irish ambient for the M-VAVE FM-1</p>
+<p class="lab"><b>aisling</b> · generative ambient for the M-VAVE FM-1</p>
 <p class="lab">v__VERSION__ · __BY__</p>
 </div>
 
@@ -127,7 +127,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <h1>Aisling</h1>
 <p class="mg-gloss">Said ASH-ling: Irish for a dream or a vision, and a pun on <i>AI Synth Link</i>.</p>
 </div>
-<p class="mg-deck">Irish ambient for the FM-1. Harps and a flute over a held drone. Let it play for hours, or play the flute with it.</p>
+<p class="mg-deck">Ambient music for the FM-1 that starts in Ireland, with harps and a flute over a held drone, and travels from there. Let it play for hours, or play the flute with it.</p>
 </div>
 <div class="mg-pic px"><img src="img/card.png" width="240" height="240" alt="A gold 8-bit harp on green"></div>
 </div>
@@ -395,10 +395,10 @@ CHOOSER = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>{ const q = new URLSearchParams(location.search); if (['embed', 'clean', 'scene', 'ground', 'palette', 'demo'].some((k) => q.has(k))) location.replace('visualiser/' + location.search + location.hash) }</script>
-<title>AISLING · Irish ambient for the FM-1 and the SMK-37</title>
-<meta name="description" content="AISLING is a generative Irish ambient instrument: harps and a flute over a held drone, in the old modes. It runs on the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1 makes an FM-1 an effects box for a computer's sound.">
-<meta property="og:title" content="AISLING · Irish ambient for the FM-1 and the SMK-37">
-<meta property="og:description" content="A generative Irish ambient instrument for the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1, an FM-1 as a USB effects box.">
+<title>AISLING · generative ambient for the FM-1 and the SMK-37</title>
+<meta name="description" content="AISLING is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, Punjab, Japan and Addis Ababa. It runs on the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1 makes an FM-1 an effects box for a computer's sound.">
+<meta property="og:title" content="AISLING · generative ambient for the FM-1 and the SMK-37">
+<meta property="og:description" content="A generative ambient instrument that starts in Ireland, for the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1, an FM-1 as a USB effects box.">
 <meta property="og:url" content="__SITE__">
 <meta property="og:image" content="__SITE__img/visualiser.jpg">
 <meta property="og:image:width" content="1200">
@@ -486,7 +486,7 @@ __HERO_CSS__</style>
 __HERO__
 <div class="bench">
 <div class="strip">
-<p class="lab"><b>aisling</b> · generative Irish ambient for M-VAVE's FM-1 and SMK-37 Elite</p>
+<p class="lab"><b>aisling</b> · generative ambient, from Ireland outwards, for M-VAVE's FM-1 and SMK-37 Elite</p>
 <p class="lab">__BY__</p>
 </div>
 
@@ -1557,10 +1557,10 @@ def cheat_sheet(version):
 
 def check_visualiser_bar():
     """The visualiser carries its own copy of the bar, because it fetches nothing. Stop if it no longer says what the
-    switch (PRODUCTS) and the FM-1's NAV say (a new page in NAV, say): it would be published with one page missing.
+    switch (site_brand.switch) and the FM-1's NAV say (a new page in NAV, say): it would be published with one page missing.
     (Before site_brand.away: its copy points at the parts' places here, and main moves the SMK-37's if it must.)"""
     page = (SRC / "web" / "visualiser" / "index.html").read_text(encoding="utf-8")
-    for cls, items in (("sitebar-kit", PRODUCTS + TOOLS + SIBLINGS), ("sitebar-nav", NAV)):
+    for cls, items in (("sitebar-kit", switch()), ("sitebar-nav", NAV)):
         nav = re.search(rf'<nav class="{cls}".*?</nav>', page, re.S)
         found = re.findall(r'href="([^"]+)"[^>]*>([^<]+)(?:<small>[^<]*</small>)?</a>', nav.group(0)) if nav else []
         want = [(href if href.startswith("https:") else SITE + href, label) for _, label, href, _ in items]

@@ -1,7 +1,7 @@
 {
   "name": "AISLING",
   "short_name": "AISLING",
-  "description": "A generative Irish ambient instrument: the firmware of the M-VAVE FM-1, running here.",
+  "description": "A generative ambient instrument that starts in Ireland: the firmware of the M-VAVE FM-1, running here.",
   "start_url": "./?app",
   "scope": "./",
   "display": "standalone",

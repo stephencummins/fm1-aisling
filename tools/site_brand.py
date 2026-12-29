@@ -8,7 +8,7 @@ its home at SITE as its canonical address. The visualiser fetches nothing, so it
 (tools/make_brand.py) and of this bar: a change here goes there too, and tools/make_pages.py stops if they differ.
 
 AISLING runs on three things and has a box of its own beside them (VOXBOX, the touch screen), so the site has four
-parts, PRODUCTS, and its root chooses between them. The bar has a switch between the four (the page's own filled), then the page's part's nav: NAVS[part]. The root belongs to none of
+parts, PRODUCTS, and its root chooses between them. The bar has a switch (AISLING's menu, FX-1, SESH, the gnomes, the other firmwares; the page's own filled), then the page's part's nav: NAVS[part]. The root belongs to none of
 them and has the nav every part shares, COMMON. The FM-1's pages are where they always were (emu/, install/, manual/ ...)
 so the links already out there still work; only its landing page moved, to fm1/."""
 
@@ -18,17 +18,26 @@ NAME, BY = "AISLING", "by CÚ_STE"
 SITE = "https://aisling.stephen8n.com/"
 REPO = "https://github.com/stephencummins/fm1-aisling"
 # the four parts: (key, label, where it starts, relative to the site's root unless a whole URL, what it is)
-PRODUCTS = [["fm1", "FM-1", "fm1/", "AISLING on the M-VAVE FM-1: the instrument, to install"],
-            ["fx1", "FX-1", "fx1/", "AISLING FX-1: an FM-1 as a USB effects box for a computer's sound"],
-            ["smk37", "SMK-37", "smk37/", "AISLING on the M-VAVE SMK-37 Elite: 37 keys, pads and faders"],
-            ["voxbox", "VOXBOX", "voxbox/", "VOXBOX: a touch screen beside the FM-1, a kit you put together"]]
-# in the same menu, after the four parts: what AISLING's parts do together (a page of its own, not a part)
-TOOLS = [["sesh", "SESH", "https://sesh.stephen8n.com/", "SESH: FM-1s and an SMK-37 that play together as a session band, in a pub in the browser"],
-         ["gnomes", "GNOMES", "https://gnomes.stephen8n.com/", "The gnomes: small music tools in the browser, on tabs. Mic Gnome sets up an fx-mic to sing through"]]
-# after the four parts in the switch: the other firmwares from the same hand (for the FM-1, and DROVER for VIBE FM), each with a site of its own
-SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "Lo-FM: another FM-1 firmware, a lofi record player with a crate of records and a record store"],
-            ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Zodiac: another FM-1 firmware, twelve signs that play themselves"],
-            ["drover", "DROVER", "https://drover.stephen8n.com/", "DROVER: a firmware for VIBE FM, a generative sequencer that drives the rest of your rig"]]
+PRODUCTS = [["fm1", "FM-1", "fm1/", "AISLING on the M-VAVE FM-1"],
+            ["fx1", "FX-1", "fx1/", "AISLING FX-1: an FM-1 as an effects box"],
+            ["smk37", "SMK-37", "smk37/", "AISLING on the M-VAVE SMK-37 Elite"],
+            ["voxbox", "VOXBOX", "voxbox/", "A touch screen beside the FM-1, a kit"]]
+# on the bar itself, after AISLING's menu and FX-1: sites of their own
+TOOLS = [["sesh", "SESH", "https://sesh.stephen8n.com/", "SESH: FM-1s and an SMK-37 playing together as a session band"],
+         ["gnomes", "GNOMES", "https://gnomes.stephen8n.com/", "The gnomes: small music tools in the browser"]]
+# last in the switch, in a menu (OTHERS): the other firmwares from the same hand, each with a site of its own
+SIBLINGS = [["lofm", "LO-FM", "https://lofm.stephen8n.com/", "A lofi record player for the FM-1"],
+            ["zodiac", "ZODIAC", "https://zodiac.stephen8n.com/", "Twelve signs that play themselves, for the FM-1"],
+            ["drover", "DROVER", "https://drover.stephen8n.com/", "A generative sequencer, for VIBE FM"]]
+OTHERS = "OTHERS"
+ALONE = "fx1"                                # the part with a place of its own in the switch, not under AISLING's name
+
+
+def switch():
+    """Everything in the switch, in its order: AISLING's menu, FX-1, SESH, the gnomes, then the others' menu."""
+    return [p for p in PRODUCTS if p[0] != ALONE] + [p for p in PRODUCTS if p[0] == ALONE] + TOOLS + SIBLINGS
+
+
 # (the page's key, its label, where it goes: relative to the site's root unless it's a whole URL, what it is)
 STORE = ("store", "store", "https://store.stephen8n.com/", "Skins and decals for the FM-1, printed and die-cut, and the gear that goes with it")
 DIY = ("diy", "make a skin", "https://store.stephen8n.com/diy/", "How to make your own skin for the FM-1 at home: what to buy, and how to print and cut it")
@@ -200,19 +209,24 @@ def head(root, current=None, product="fm1"):
 
 
 def bar(root, current=None, product="fm1"):
-    """The bar itself: the home mark (the root, where the four parts are chosen), the switch (AISLING, its four parts
-    in a menu under it, then the other firmwares), then the part's nav.
+    """The bar itself: the home mark (the root, where the four parts are chosen), the switch (AISLING with its parts
+    in a menu, FX-1, SESH, the gnomes, and the other firmwares in a menu), then the part's nav.
     `current` is the page's key in that nav; a part's first page has none, and is its switch's."""
-    # AISLING's own parts hang under its name, a menu in the switch; the siblings follow it, each a word
-    parts = []
+    # AISLING's parts hang under its name, but for FX-1, which has a place of its own
+    parts, alone = [], ""
     for key, label, h, what in PRODUCTS:
         now = (' aria-current="page"' if current is None else ' aria-current="true"') if key == product else ""
-        parts.append(f'<a href="{href(root, h)}"{now}>{label}<small>{what}</small></a>')
-    parts += [f'<a href="{h}">{label}<small>{what}</small></a>' for _, label, h, what in TOOLS]
-    part = next((label for key, label, _, _ in PRODUCTS if key == product), None)
-    kit = [f'<details class="sitebar-group sitebar-parts" name="sitebar"><summary>{NAME}' + (f"<b>{part}</b>" if part else "")
+        if key == ALONE:
+            alone = f'<a href="{href(root, h)}" title="{what}"{now}>{label}</a>'
+        else:
+            parts.append(f'<a href="{href(root, h)}"{now}>{label}<small>{what}</small></a>')
+    part = next((label for key, label, _, _ in PRODUCTS if key == product and key != ALONE), None)
+    here = "" if product == ALONE else " here"
+    kit = [f'<details class="sitebar-group sitebar-parts{here}" name="sitebar"><summary>{NAME}' + (f"<b>{part}</b>" if part else "")
            + f'</summary><div class="sitebar-menu">{"".join(parts)}</div></details>']
-    kit += [f'<a href="{h}" title="{what}">{label}</a>' for _, label, h, what in SIBLINGS]
+    kit += [alone] + [f'<a href="{h}" title="{what}">{label}</a>' for _, label, h, what in TOOLS]
+    kit.append(f'<details class="sitebar-group sitebar-parts" name="sitebar"><summary>{OTHERS}</summary><div class="sitebar-menu">'
+               + "".join(f'<a href="{h}">{label}<small>{what}</small></a>' for _, label, h, what in SIBLINGS) + '</div></details>')
     links = nav_html(product, current, lambda n, now, said: nav_link(n, now, said, href(root, n[2])))
     home = root or "./"
     now = ' aria-current="page"' if product is None else ""
