@@ -1,4 +1,4 @@
-# AISLING 1.14
+# AISLING 1.13.1
 
 The website's squares behind every page, in each pack's colours, and a koto on the screen. For the FM-1 and the SMK-37 Elite.
 
@@ -18,7 +18,9 @@ The website's squares behind every page, in each pack's colours, and a koto on t
 
 ## Tried
 
-A test build of this code was installed on one FM-1. On 29 December 2026 the first eight pieces and the eight Addis pieces were each played for about
-35 seconds, first alone, then with random chords and effects: no dropouts. The processor averaged 73% in the busiest piece, with a peak
-of 112%. The Cloud effect was recorded over USB with no dropouts. The other packs' screens, the koto among them, were looked at in the simulator.
-A long session has not been tried, nor have the microphone and SESH with 1.14.
+1.13.1 was installed on one FM-1 on 29 December 2026. All 16 pieces there (the first eight and the eight Addis pieces) played
+for about 12 seconds each, first alone, then with random chords: no dropouts. A test build of the same code had played them for
+22-35 seconds each, with effects too: no dropouts, a processor average of 73% in the busiest piece and a peak of 112%. The Cloud
+effect was recorded over USB with no dropouts. In SESH, 1.13.1 led an SMK-37 Elite and followed one, about a minute in all, with
+no dropouts. The koto was seen on an instrument; the other packs' screens were looked at in the simulator.
+A long session has not been tried, nor has the microphone with 1.13.1.

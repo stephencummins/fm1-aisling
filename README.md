@@ -15,7 +15,7 @@ By CU_STE · [www.stephen8n.com](https://www.stephen8n.com)
 
 AISLING turns the M-VAVE FM-1 into a generative ambient instrument. It starts in Ireland, with harps over a held
 drone, and a flute, a fiddle or a voice leading, in the old modes, with the weather of the west coast behind them; its
-sound packs travel on to Istanbul, Punjab, Japan and Addis Ababa. It plays
+sound packs travel on to Istanbul, the Punjab, Tokyo and Addis Ababa. It plays
 itself from the moment it's switched on, and it never ends. You can play with it: the white keys give you the Lead,
 always in the piece's scale, and it answers you. (AISLING is said ASH-ling. It's Irish for a dream or a vision, and a pun on *AI Synth Link*;
 [Saying the names](docs/MANUAL.md#saying-the-names) has the rest.)
@@ -39,7 +39,7 @@ remembers and answers) and changes what it plays:
   **Fras** (FRASS, a burst of rain);
 - a harp on the main screen and the launch screen, its strings the layers' meters, and a green triskele before each page's name.
 
-**Status: 1.13** (a vibraphone, congas, the Addis pack and gnomes in the quilt: [the notes](docs/RELEASE-1.13.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
+**Status: 1.13.1** (1.13 with squares behind the pages and a koto on the screen: [the notes](docs/RELEASE-1.13.1.md). 1.13 brought a vibraphone, congas, the Addis pack and gnomes in the quilt: [the notes](docs/RELEASE-1.13.md); see [the releases](https://github.com/stephencummins/fm1-aisling/releases)).
 It runs on the FM-1, installed from the [web installer](https://aisling.stephen8n.com/install/), and
 in the [browser emulator](https://aisling.stephen8n.com/emu/), from the same code.
 
@@ -70,6 +70,15 @@ tried. The [manual](docs/MANUAL.md#11-midi) has the details.
 AMB-1. It doesn't read what they saved (it starts with its own eight recipes), and its first save, a few seconds
 after you change something, replaces theirs; they ignore AISLING's in the same way and replace it when they save.
 Installing another firmware may lose what AISLING saved. AISLING uses no samples.
+
+## What's new in 1.13.1
+
+**A new look: the website's squares behind the pages, and a koto on the screen.**
+
+- **Squares behind the pages.** The patchwork from AISLING's website, faint behind the screen's pages. Each pack has its own colours, and every piece lays its squares out differently.
+- **A koto on the screen.** It takes the harp's place in a piece whose Sequence is the Koto or the Shamisen: all eight of the Engawa pack.
+
+Nothing in the sound has changed. Your saved pieces and your pack stay. [The notes](docs/RELEASE-1.13.1.md).
 
 ## What's new in 1.13
 
