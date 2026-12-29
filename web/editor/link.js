@@ -94,6 +94,14 @@
       const input = [...access.inputs.values()].find(fm1), output = [...access.outputs.values()].find(fm1);
       return input && output ? { input, output } : null;
     }
+    static allPorts(access) {                        // every one of them, its input with its own output, for a page that wants one in particular
+      const fm1 = (p) => /FM-1|DUB-1/i.test(p.name || ""), outs = [...access.outputs.values()].filter(fm1), all = [];
+      for (const input of [...access.inputs.values()].filter(fm1)) {
+        const i = outs.findIndex((o) => o.name === input.name);
+        if (i >= 0) all.push({ input, output: outs.splice(i, 1)[0] });
+      }
+      return all;
+    }
 
     constructor(input, output, h) {
       this.input = input;

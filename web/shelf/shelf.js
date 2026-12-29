@@ -79,18 +79,29 @@
     S.busy = false; draw(); say(t);
   }
 
+  let looking = false;
   async function connect() {
+    if (looking) return;
+    looking = true;
+    try { await seek(); } finally { looking = false; }
+  }
+  async function seek() {
     if (S.link) { S.link.close(); S.link = S.dev = null; draw(); say("Disconnected."); return; }
     if (!navigator.requestMIDIAccess) { say("Connecting needs Chrome or Edge on a computer. You can still listen here."); return; }
     say("Looking for an FX-1. The browser may ask to allow MIDI.");
     let access;
     try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch (e) { say("MIDI wasn't allowed, so nothing is connected. You can allow it from the padlock by the address."); return; }
-    const ports = AislingLink.findPorts(access);
-    if (!ports) { say("No FX-1 found. Plug it into this computer by USB, with its Input set to Mac/PC, then connect again."); return; }
-    const link = new AislingLink(ports.input, ports.output, { onGone: () => { if (S.link === link) { S.link = S.dev = null; S.busy = false; draw(); say("The FX-1 has gone: the cable, or it stopped answering."); } } });
-    const h = await link.open();
-    if (!h) { link.close(); say("It doesn't answer. Close other pages that are connected to it, then try again."); return; }
-    if (!h.shelf) { link.close(); say("This one has no shelf: it needs FX-1 2.0."); return; }
+    const found = AislingLink.allPorts(access);
+    if (!found.length) { say("No FX-1 found. Plug it into this computer by USB, with its Input set to Mac/PC, then connect again."); return; }
+    let link = null, other = 0;                      // several FM-1s may be plugged in: the first with a shelf is the one
+    for (const ports of found) {
+      const l = new AislingLink(ports.input, ports.output, { onGone: () => { if (S.link === l) { S.link = S.dev = null; S.busy = false; draw(); say("The FX-1 has gone: the cable, or it stopped answering."); } } });
+      const h = await l.open();
+      if (h && h.shelf) { link = l; break; }
+      if (h) other++;
+      l.close();
+    }
+    if (!link) { say(other ? "Nothing connected here is running FX-1 2.0, which this page needs." : "It doesn't answer. Close other pages that are connected to it, then try again."); return; }
     S.link = link; S.busy = true; draw();
     S.dev = await read();
     S.busy = false;
