@@ -192,8 +192,8 @@ def page(title, desc, path, colours, body, site, by, version, root):
 <p class="lab">{by}</p>
 </div>
 {body}
-<div class="pane notice" role="note"><p>The pedals are in the <b>next FX-1</b>. The one you can install today, {version}, doesn't have them yet.
-They have been played on one FM-1. <a href="{root}fx1/">About FX-1</a></p></div>
+<div class="pane notice" role="note"><p>The pedals are in <b>FX-1 {version}</b>. They have been played on one FM-1.
+<a href="{root}fx1/install/">Install it</a> or <a href="{root}fx1/">read about FX-1</a>.</p></div>
 </main>
 </body>
 </html>
@@ -273,7 +273,7 @@ def carousel(base="pedals/"):
         '<button class="car-go next" type="button" aria-label="The next pedal">&rarr;</button>'
         '<div class="car-pick">' + "".join(f'<button type="button" {col(p)} aria-label="{p[0]}"><img src="{base}img/{n}.webp" width="240" height="240" alt=""></button>'
                                            for n, p in enumerate(PEDALS)) +
-        '</div><div class="car-bar"><span>Eight pedals, coming in 2.0</span><button class="car-stop" type="button">Pause</button></div></div>' + CAR_JS)
+        '</div><div class="car-bar"><span>Eight pedals</span><button class="car-stop" type="button">Pause</button></div></div>' + CAR_JS)
 
 
 def pedal_page(n, site, by, version):
