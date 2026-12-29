@@ -4,7 +4,7 @@
 
 - It plays itself from the moment it is switched on, and you can play along. Eight pieces.
 - No hardware is needed to try it: the browser emulator runs the same code as the FM-1.
-- Four parts: AISLING on the FM-1; AISLING FX-1, which makes an FM-1 a USB effects box for a computer's sound; AISLING on the SMK-37 Elite (the Elite only, not the SMK-37 Pro, on M-VAVE's firmware V016; installed from a computer, with no web installer yet); and VOXBOX, a touch screen kit beside the FM-1.
+- Four parts: AISLING on the FM-1; AISLING FX-1, which makes an FM-1 a box of eight effects pedals for a guitar, a microphone or a computer's sound; AISLING on the SMK-37 Elite (the Elite only, not the SMK-37 Pro, on M-VAVE's firmware V016; installed from a computer, with no web installer yet); and VOXBOX, a touch screen kit beside the FM-1.
 - Installing other firmware is at your own risk. An FM-1 holds one firmware at a time. The support page covers backing up, switching and recovery.
 - GPL-3.0, a fork of NACHTFAHRT, built on Felucca. Not affiliated with M-VAVE.
 
@@ -34,7 +34,7 @@
 
 ## AISLING FX-1
 
-- [FX-1 page](https://aisling.stephen8n.com/fx1/): a computer's sound, or a guitar by way of the computer, through AISLING's filter, echo, reverb and effects
+- [FX-1 page](https://aisling.stephen8n.com/fx1/): eight effects pedals (reverb, freeze, modulation, drive, tape echo, synth, stutter, panpipes), one at a time or up to four in a chain
 - [Install](https://aisling.stephen8n.com/fx1/install/)
 - [Manual](https://aisling.stephen8n.com/fx1/manual/)
 - [Controls](https://aisling.stephen8n.com/fx1/controls/)
