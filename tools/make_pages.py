@@ -62,6 +62,8 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SRC / "web"))
 sys.path.insert(0, str(SRC / "tools"))
+import pedal_pics
+import pedals
 import site_brand  # noqa: E402
 from site_brand import NAV, PRODUCTS, SIBLINGS, SITE, TOOLS, stamp  # noqa: E402
 from make_site import product_of, strip_module  # noqa: E402  (Felucca's: the package format)
@@ -1018,9 +1020,9 @@ FX1_LANDING = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AISLING FX-1 · an FM-1 as a USB effects box</title>
-<meta name="description" content="AISLING FX-1 makes an M-VAVE FM-1 an effects box for a computer: its sound in over USB, through AISLING's filter, echo, reverb and effects, out of the FM-1's socket. A guitar goes through it by way of the computer. 1.1, released.">
+<meta name="description" content="AISLING FX-1 makes an M-VAVE FM-1 an effects box for a computer: its sound in over USB, through AISLING's filter, echo, reverb and effects, out of the FM-1's socket. A guitar goes through it by way of the computer. 1.2, released.">
 <meta property="og:title" content="AISLING FX-1 · an FM-1 as a USB effects box">
-<meta property="og:description" content="An M-VAVE FM-1 as an effects box for a computer's sound, over USB. 1.1, released.">
+<meta property="og:description" content="An M-VAVE FM-1 as an effects box for a computer's sound, over USB. 1.2, released.">
 <meta property="og:url" content="__SITE__fx1/">
 <style>
 /* FX-1's page's own. The rest is the site's (web/brand/site.css): its magazine parts, mg-* */
@@ -1033,21 +1035,11 @@ ul.plain { list-style: square; padding-left: 1.2rem; margin: 0 0 10px; }
 ul.plain li { margin: 0 0 6px; }
 ul.plain li::marker { color: var(--brand-green); }
 p.small { color: var(--brand-muted); font-size: 12.5px; }
-/* the guitar's way through: boxes in a row with the lead between each named, a column on a phone */
-.chain { list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 0 0 20px; padding: 0; }
-.chain li { flex: 1 1 120px; display: flex; flex-direction: column; justify-content: center; padding: 12px 12px 13px; border: 1px solid var(--brand-rule);
-            background: var(--brand-ground); font-size: 12.5px; line-height: 1.4; }
-.chain li b { display: block; margin: 0 0 3px; font: 600 19px/1.15 var(--brand-display); letter-spacing: .02em; }
-.chain li.fx { background: var(--brand-green); border-color: var(--brand-green); color: var(--brand-ground); }
-.chain li.by { flex: 0 0 auto; justify-content: center; align-items: center; padding: 0 8px; border: 0; background: none; color: var(--brand-muted);
-               font: 400 11px/1.3 var(--brand-mono); text-align: center; }
-.chain li.by::after { content: "→"; font-size: 18px; line-height: 1; color: var(--brand-rust); }
-@media (max-width: 47.99rem) {
-  .chain { flex-direction: column; }
-  .chain li { flex: 0 0 auto; }
-  .chain li.by { flex-direction: row; gap: 8px; padding: 6px 0; }
-  .chain li.by::after { content: "↓"; }
-}
+/* the diagrams (tools/pedal_pics.py) */__PICS_CSS____CAR_CSS__
+.shots6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 18px; }
+.shots6 figure { margin: 0; } .shots6 img { display: block; box-sizing: border-box; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--brand-rule); }
+.shots6 figcaption { margin: 7px 0 0; font-size: 12.5px; line-height: 1.4; } .shots6 b { display: block; font: 600 19px/1.2 var(--brand-display); }
+@media (max-width: 47.99rem) { .shots6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 </style>
 <!--AISLING-HEAD-->
 </head>
@@ -1059,7 +1051,7 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 <p class="lab">v1.2 · __BY__</p>
 </div>
 
-<div class="mg-cover">
+<div class="mg-cover car-on">
 <div class="mg-words">
 <div>
 <h1>Aisling <span>FX-1</span></h1>
@@ -1067,65 +1059,50 @@ p.small { color: var(--brand-muted); font-size: 12.5px; }
 </div>
 <p class="mg-deck">An FM-1 as a USB effects box: a guitar, anything your computer plays, or now a microphone with no computer at all, out through AISLING's filter, echo and reverb.</p>
 </div>
-<div class="mg-pic"><img src="../img/fx1-photo.webp" width="984" height="590" alt="An FM-1 in a printed skin, running AISLING FX-1"></div>
+__CAROUSEL__
 </div>
 
 <nav class="mg-jump" aria-label="On this page">
-<a href="#guitar"><i>01</i>Guitar</a><a href="#mic"><i>02</i>Microphone</a><a href="#controls"><i>03</i>Controls</a><a href="#install"><i>04</i>Install</a><a href="#manual"><i>05</i>Manual</a>
+<a href="#guitar"><i>01</i>Guitar</a><a href="#mic"><i>02</i>Microphone</a><a href="#controls"><i>03</i>Controls</a><a href="#install"><i>04</i>Install</a><a href="#manual"><i>05</i>The screen</a><a href="pedals/"><i>next</i>The pedals</a>
 </nav>
 
 <section class="mg-feat" id="guitar" aria-labelledby="guitarh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">01</div>
 <div><p class="mg-kick">What it is for</p><h2 id="guitarh">A guitar through the FM-1</h2></div></div>
-<p class="mg-stand">Plug a guitar into the computer, and the computer into the FM-1: you play through <em>the Filter, the Echo and the Reverb</em>, with a hand free for the knobs.</p>
-<ol class="chain" aria-label="The guitar's way through">
-  <li><b>Guitar</b>or a bass, or a microphone</li>
-  <li class="by">guitar lead</li>
-  <li><b>Interface</b>an iRig, or any sound interface with a guitar input</li>
-  <li class="by">its lead</li>
-  <li><b>Computer</b>music software, with the track's monitor on</li>
-  <li class="by">USB</li>
-  <li class="fx"><b>FM-1</b>running FX-1: the knobs and keys are the effects</li>
-  <li class="by">3.5&nbsp;mm</li>
-  <li><b>Headphones</b>or a speaker or an amp</li>
+<p class="mg-stand">Guitar into the computer, computer into the FM-1. Play through <em>the Filter, the Echo and the Reverb</em>.</p>
+<p class="mg-small">Don't plug the guitar into the FM-1 itself: its socket is an output only.</p>
+__CHAIN_GTR__
+<h3 class="sub">Set up your music software</h3>
+<ol class="mg-steps dos">
+  <li>__WIN_SOUND__Sound in from the guitar, out to the FM-1.</li>
+  <li>__WIN_TRACK__An audio track that lets you hear the guitar.</li>
+  <li><div class="four"><span><i></i>Filter</span><span class="up"><i></i>Echo</span><span class="up"><i></i>Reverb</span><span><i></i>Dry</span></div>At HOME, turn up knobs 2 and 3, and play.</li>
+  <li><div class="duo"><span class="cap">SEL</span>+<span class="key"></span></div>Press SEL, then hold a key: an effect, for as long as you hold it.</li>
 </ol>
-<ol class="mg-steps">
-  <li>Plug the guitar into the interface and the interface into the computer. The guitar never goes into the FM-1:
-      <b>its socket is an output only</b>.</li>
-  <li>In your music software, choose the interface as the sound input and <b>AISLING FX-1</b> as the sound output, at
-      44.1&nbsp;kHz, with the smallest buffer that plays cleanly (64 samples here).</li>
-  <li>Make an audio track that listens to the guitar and turn its monitor on (in Ableton Live, Monitor: <b>In</b>).</li>
-  <li>Listen at the FM-1's socket and play. Turn the Echo and the Reverb up at HOME; in PERFORM (SEL) hold a key for
-      an effect.</li>
-</ol>
-<p class="mg-small">Tried by its author: a guitar through an iRig 2, and through the first iRig, into a MacBook's headphone
-socket, Ableton Live 12 on macOS 27, out to the FM-1. The sound goes through the computer, so there is a short delay
-between the string and the speaker; it has not been measured. A bass goes the same way and has not been tried.</p>
+<details class="fine"><summary>What has been tried, and the delay</summary><ul>
+  <li>Tried by its author: a guitar through an iRig 2, and through the first iRig, into a MacBook's headphone socket, with Ableton Live 12 on macOS 27. A bass goes the same way and has not been tried.</li>
+  <li>The sound goes through the computer, so there is a short delay between the string and the speaker. It has not been measured. Use the smallest buffer that plays cleanly: 64 samples here.</li>
+</ul></details>
 </section>
 
 <section class="mg-feat" id="mic" aria-labelledby="mich">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">02</div>
 <div><p class="mg-kick">New in 1.2</p><h2 id="mich">A microphone, and no computer</h2></div></div>
-<p class="mg-stand">Plug a microphone or an instrument into a USB sound card, and <em>the card into the FM-1</em>. The effects are the same ones.</p>
-<ol class="chain" aria-label="The microphone's way through">
-  <li><b>Microphone</b>or an instrument</li>
-  <li class="by">its lead</li>
-  <li><b>USB sound card</b>an ordinary one, with an input</li>
-  <li class="by">USB</li>
-  <li><b>Charge splitter</b>USB-C, with a charger on its other leg</li>
-  <li class="by">USB-C</li>
-  <li class="fx"><b>FM-1</b>running FX-1, Input on Card</li>
-  <li class="by">3.5&nbsp;mm</li>
-  <li><b>Headphones</b>or a speaker or an amp</li>
+<p class="mg-stand">Microphone into a USB sound card, and <em>the card into the FM-1</em>. The effects are the same ones.</p>
+__CHAIN_MIC__
+<h3 class="sub">Tell the FM-1 to listen to the card</h3>
+<ol class="press">
+  <li><span class="cap">GLO</span>press</li>
+  <li><span class="cap k">1</span><span>turn <b>Input</b> to <b>Card</b></span></li>
+  <li><span class="cap keys">PLAYING</span>the screen says so: you're on</li>
 </ol>
-<ol class="mg-steps">
-  <li>Connect it as above. The FM-1 gives the card <b>no power</b>, so the splitter and its charger (or a powered hub) are needed.</li>
-  <li>Press GLO and turn KNOB 1, <b>Input</b>, to <b>Card</b>. The screen says PLAYING, with the card's name.</li>
+<details class="fine"><summary>Howling, power and going back to a computer</summary><ul>
   <li>Use headphones, or keep the speaker away from the microphone, so it doesn't howl.</li>
-  <li>To use a computer again, or to update the FM-1, turn it off and on: it always starts on <b>Mac/PC</b>.</li>
-</ol>
-<p class="mg-small">Tried by its author with a microphone and one sound card. Others are untried, and the delay has not been measured. The
-card must be USB audio class 1, 16-bit, at 44.1 or 48&nbsp;kHz: most small ones are.</p>
+  <li>The FM-1 gives the card no power, so the splitter and its charger, or a powered hub, are needed.</li>
+  <li>To use a computer again, or to update the FM-1, turn it off and on: it always starts on Mac/PC.</li>
+  <li>The card must be USB audio class 1, 16-bit, at 44.1 or 48&nbsp;kHz: most small ones are.</li>
+  <li>Tried by its author with a microphone and one sound card. Others are untried, and the delay has not been measured.</li>
+</ul></details>
 </section>
 
 <section class="mg-feat" id="controls" aria-labelledby="controlsh">
@@ -1139,31 +1116,26 @@ card must be USB audio class 1, 16-bit, at 44.1 or 48&nbsp;kHz: most small ones 
 <section class="mg-feat" id="install" aria-labelledby="installh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">04</div>
 <div><p class="mg-kick">Install</p><h2 id="installh">Put it on your FM-1</h2></div></div>
-<ol class="mg-steps">
-  <li>Put FX-1 on the FM-1 from its <a href="install/">install page</a>, in Chrome or Edge, over AISLING, another
-      firmware or the stock one (or download <code>aislingfx-1.2.fwsc</code> from the release and install it with
-      <code>tools/fm1_install.py</code>).</li>
-  <li>Connect the FM-1 to the computer with a USB data cable. It shows up as a sound device, <b>AISLING FX-1</b>.</li>
-  <li>Make it the computer's sound output, or a track's in your music software, and play something. The screen says
-      PLAYING and its meters move.</li>
-  <li>Listen at the FM-1's socket. At HOME the knobs are the Filter, the Echo, the Reverb and the Dry; in PERFORM (SEL)
-      the keys are effects while held.</li>
-  <li>To record what comes out, choose the FM-1 as the computer's input as well.</li>
+<ol class="mg-steps dos">
+  <li>__I_GET__Open the <a href="install/">install page</a> in Chrome or Edge.</li>
+  <li>__I_CABLE__Join them with a USB data cable, not a charge-only one.</li>
+  <li>__WIN_OUT__Choose it as the computer's sound output, and play something.</li>
+  <li><img src="../img/fx1-screen.png" width="240" height="240" alt="The screen says PLAYING, and its meters move">PLAYING, and the meters move. Listen at the FM-1's socket.</li>
 </ol>
 <p class="mg-go"><a class="btn go big" href="install/">Install v1.2</a></p>
-<p class="mg-small"><a href="__FX1_REPO__/releases/tag/v1.2">Download 1.2</a> · Going back: <a href="../install/">install AISLING</a>, or the stock firmware.</p>
+<details class="fine"><summary>By hand, recording, and going back</summary><ul>
+  <li>By hand: <a href="__FX1_REPO__/releases/tag/v1.2">download 1.2</a> (<code>aislingfx-1.2.fwsc</code>) and install it with <code>tools/fm1_install.py</code>.</li>
+  <li>It goes on over AISLING, another firmware or the stock one.</li>
+  <li>To record what comes out, choose the FM-1 as the computer's input as well.</li>
+  <li>Going back: <a href="../install/">install AISLING</a>, or the stock firmware.</li>
+</ul></details>
 </section>
 
 <section class="mg-feat" id="manual" aria-labelledby="manualh">
 <div class="mg-head"><div class="mg-num" aria-hidden="true">05</div>
-<div><p class="mg-kick">The manual</p><h2 id="manualh">Setting it up</h2></div></div>
-<div class="mg-split">
-<div>
-<p class="mg-stand">Choose <em>AISLING FX-1</em> as the computer's sound output. It comes out of the FM-1's 3.5&nbsp;mm socket, and goes back up the cable to record.</p>
-<p class="mg-go" style="margin:0"><a class="btn go big" href="manual/">Read the manual</a></p>
-</div>
+<div><p class="mg-kick">The screen</p><h2 id="manualh">What it is telling you</h2></div></div>
 __SHOTS__
-</div>
+<p class="mg-go" style="margin:0"><a class="btn go big" href="manual/">Read the manual</a></p>
 </section>
 
 <section class="mg-fold" aria-label="More about AISLING FX-1">
@@ -1528,11 +1500,28 @@ def fx1_package(path):
 
 def fx1_landing():
     """FX-1's page, with its screens if there are any in docs/img (fx1-*.png, from the simulator: tests/scenarios-fx)."""
+    page = FX1_LANDING
     shots = [(f, a) for f, a in FX1_SHOTS if (SRC / "docs" / "img" / f).exists()]
-    pics = "".join(f'  <img src="../img/{f}" width="240" height="240" alt="{html.escape(a)}">\n' for f, a in shots)
-    return (FX1_LANDING.replace("__SHOTS__", f'<div class="mg-shots">\n{pics}</div>' if shots else "")
-            .replace("__PANEL__", drawing(SRC / "docs" / "img" / "fx1-controls.svg"))
-            .replace("__REPO__", REPO).replace("__SITE__", SITE).replace("__BY__", BY).replace("__FX1_REPO__", FX1_REPO))
+    figs = "".join(f'  <figure><img src="../img/{f}" width="240" height="240" alt="{html.escape(a)}"><figcaption><b>{b}</b>{c}</figcaption></figure>\n'
+                   for f, a in shots for b, c in [FX1_CAPTIONS[f]])
+    out, box = ("ears", "Headphones", "or a speaker or an amp"), lambda w: ("fx1", "FM-1", w, "fx")
+    for k, v in {
+            "__CAR_CSS__": pedals.CAR_CSS, "__CAROUSEL__": pedals.carousel(), "__PICS_CSS__": pedal_pics.CSS,
+            "__CHAIN_GTR__": pedals.chain("The guitar's way through", ("guitar", "Guitar", "or a microphone"), "guitar lead",
+                                          ("irig", "Interface", "an iRig, or any with a guitar input"), "its lead",
+                                          ("mac", "Computer", "running music software", "on"), "USB", box("running FX-1"), "3.5&nbsp;mm", out),
+            "__CHAIN_MIC__": pedals.chain("The microphone's way through", ("mic", "Microphone", "or an instrument"), "its lead",
+                                          ("card", "USB sound card", "microphone socket", "on"), "USB",
+                                          ("hub", "Powered splitter", "charger on its other leg"), "USB-C", box("Input: Card"), "3.5&nbsp;mm", out),
+            "__WIN_SOUND__": pedal_pics.win("Sound settings", ("Input", "your interface"), ("Output", "AISLING FX-1"), ("Rate", "44.1&nbsp;kHz"), ("Buffer", "64")),
+            "__WIN_TRACK__": pedal_pics.win("Audio track", ("From", "the guitar"), ("Monitor", "In")),
+            "__WIN_OUT__": pedal_pics.win("Sound", ("Output", "AISLING FX-1")),
+            "__I_GET__": pedal_pics.icon("get"), "__I_CABLE__": pedal_pics.icon("cable"),
+            "__SHOTS__": f'<div class="shots6">\n{figs}</div>' if shots else "",
+            "__PANEL__": drawing(SRC / "docs" / "img" / "fx1-controls.svg"),
+            "__REPO__": REPO, "__SITE__": SITE, "__BY__": BY, "__FX1_REPO__": FX1_REPO}.items():
+        page = page.replace(k, v)
+    return page
 
 
 # FX-1's screens, as the simulator draws them, for its page
@@ -1543,6 +1532,13 @@ FX1_SHOTS = (("fx1-screen.png", "AISLING FX-1's screen while the computer's soun
              ("fx1-dial.png", "A knob turning: its value large on a dial, with a line of help"),
              ("fx1-perform.png", "PERFORM: the keys' effects on the sound"),
              ("fx1-quilt.png", "Left alone with sound playing: the quilt of gnomes"))
+
+FX1_CAPTIONS = {"fx1-screen.png": ("Playing", "Sound is coming in from the computer."),
+                "fx1-idle.png": ("Nothing sent yet", "Choose AISLING FX-1 as the output, and play."),
+                "fx1-card.png": ("Playing, card in", "Sound is coming in from the sound card."),
+                "fx1-dial.png": ("A knob, turning", "Its value, large."),
+                "fx1-perform.png": ("Perform", "After SEL: an effect on each key."),
+                "fx1-quilt.png": ("Gnomes", "Left alone for 20 seconds. It still plays.")}
 
 
 def manual_images(md, dest):
@@ -1723,6 +1719,13 @@ def main(pkg, version, out, smk37=None, fx1=None):
     subprocess.run([sys.executable, str(SRC / "tools" / "manual_html.py"), str(SRC / "docs" / "FX1.md"),
                     str(out / "fx1" / "manual" / "index.html"), "--part", "fx1"] + away, check=True, capture_output=True)
     manual_images("FX1.md", out / "fx1" / "manual" / "img")
+    # its pedals (tools/pedals.py): all eight together, and a page each
+    shutil.copytree(SRC / "web" / "pedals" / "img", out / "fx1" / "pedals" / "img")
+    shutil.copytree(SRC / "web" / "shelf" / "audio", out / "fx1" / "pedals" / "shelf" / "audio")
+    shutil.copy2(SRC / "web" / "shelf" / "shelf.js", out / "fx1" / "pedals" / "shelf" / "shelf.js")
+    for key, folder, root, text in pedals.pages(SITE, BY, FX1_VERSION):
+        (out / "fx1" / "pedals" / folder).mkdir(exist_ok=True)
+        (out / "fx1" / "pedals" / folder / "index.html").write_text(stamp(text, root, key, "fx1"), encoding="utf-8")
     # the SMK-37 Elite's pages, made on its branch, given this site's bar
     if smk37:
         shutil.copytree(smk37, out / "smk37")

@@ -12,6 +12,8 @@ parts, PRODUCTS, and its root chooses between them. The bar has a switch between
 them and has the nav every part shares, COMMON. The FM-1's pages are where they always were (emu/, install/, manual/ ...)
 so the links already out there still work; only its landing page moved, to fm1/."""
 
+import pedals
+
 NAME, BY = "AISLING", "by CÚ_STE"
 SITE = "https://aisling.stephen8n.com/"
 REPO = "https://github.com/stephencummins/fm1-aisling"
@@ -65,6 +67,7 @@ NAV = (STORE,
        STEPHEN8N)
 FX1_NAV = (STORE,
            ("install", "install", "fx1/install/", "Put AISLING FX-1 on your FM-1 from Chrome or Edge"),
+           *pedals.NAV,
            ("controls", "controls", "fx1/controls/", "Every knob, button and key of the FM-1 running FX-1 and what it does, drawn"),
            ("manual", "manual", "fx1/manual/", "Setting it up with a computer, the effects, the screen, and going back"),
            SUPPORT,
@@ -112,7 +115,7 @@ KIT = ("kit", ("gear", "diy", "shirt"))
 GROUPS = {None: ("store", "app", "support", KIT, MORE),
           "fm1": ("store", ("play", ("emu", "app", "editor")), "install", "packs", ("docs", ("manual", "controls", "cheat", "record", "strudel", "plugin", "support")),
                   "visualiser", KIT, MORE),
-          "fx1": ("store", "install", "controls", "manual", "support", KIT, MORE),
+          "fx1": ("store", "install", ("pedals", tuple(n[0] for n in pedals.NAV)), "controls", "manual", "support", KIT, MORE),
           "smk37": ("controls", "manual", MORE),
           "voxbox": ("store", "tray", "profiles", "visualiser", "support", KIT, MORE)}
 
