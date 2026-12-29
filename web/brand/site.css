@@ -47,16 +47,18 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .sitebar-kit > * + * { border-left: 1px solid var(--brand-rule); }
 .sitebar-kit > a:hover { background: var(--brand-strip); color: var(--brand-green); }
 .sitebar-kit > a[aria-current] { background: var(--brand-green); color: var(--brand-ground); }
-/* AISLING's own parts (FM-1, FX-1, SMK-37, VOXBOX) hang under its name: a menu in the switch, filled green as the
+/* AISLING's own parts (FM-1, SMK-37, VOXBOX) hang under its name: a menu in the switch, filled green as the
    site you are on; the part you are on is said after the name */
-.sitebar-kit .sitebar-parts > summary { background: var(--brand-green); color: var(--brand-ground); }
+.sitebar-kit .sitebar-parts.here > summary { background: var(--brand-green); color: var(--brand-ground); }
 .sitebar-kit .sitebar-parts > summary:hover, .sitebar-kit .sitebar-parts[open] > summary { background: var(--brand-ink); color: var(--brand-ground); }
 .sitebar-parts > summary b { margin-left: .5em; font-weight: 600; opacity: .72; }
 .sitebar-kit .sitebar-menu { font: 400 .8rem/1 var(--brand-mono); letter-spacing: 0; }
 @media (min-width: 48rem) { .sitebar-parts > .sitebar-menu { left: -1px; top: calc(100% + 1px); width: 21rem; } }
+/* the last one, the others', ends where the switch does */
+@media (min-width: 48rem) { .sitebar-kit > .sitebar-parts:last-child > .sitebar-menu { left: auto; right: -1px; } }
 @media (max-width: 47.99rem) { .sitebar-kit .sitebar-parts > .sitebar-menu { right: auto; width: min(21rem, calc(100vw - 32px)); } }
 .sitebar-kit > a:focus-visible, .sitebar-parts > summary:focus-visible { outline-offset: -4px; }
-/* six in the switch: on a telephone they are set closer, so the row still fits */
+/* five in the switch: on a telephone they are set closer, so the row still fits */
 @media (max-width: 480px) { .sitebar-kit { font-size: .82rem; letter-spacing: .03em; } .sitebar-kit > a, .sitebar-kit .sitebar-parts > summary { padding: 7px 6px 6px; } }
 .sitebar-kit > a[aria-current]:focus-visible, .sitebar-parts > summary:focus-visible { outline-color: var(--brand-ground); }
 .sitebar-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; font: 400 .8rem/1 var(--brand-mono); }

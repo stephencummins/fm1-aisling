@@ -13,8 +13,9 @@ By CU_STE · [www.stephen8n.com](https://www.stephen8n.com)
 
 ## What?
 
-AISLING turns the M-VAVE FM-1 into a generative Irish ambient instrument: harps over a held drone, and a flute, a
-fiddle or a voice leading, in the old modes, with the weather of the west coast behind them. It plays
+AISLING turns the M-VAVE FM-1 into a generative ambient instrument. It starts in Ireland, with harps over a held
+drone, and a flute, a fiddle or a voice leading, in the old modes, with the weather of the west coast behind them; its
+sound packs travel on to Istanbul, Punjab, Japan and Addis Ababa. It plays
 itself from the moment it's switched on, and it never ends. You can play with it: the white keys give you the Lead,
 always in the piece's scale, and it answers you. (AISLING is said ASH-ling. It's Irish for a dream or a vision, and a pun on *AI Synth Link*;
 [Saying the names](docs/MANUAL.md#saying-the-names) has the rest.)

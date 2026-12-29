@@ -62,6 +62,7 @@
       h.level = a[at];
       h.bank = a[at + 1];
       if (pn) h.pack = { version: get14u(a, at + 2), name: String.fromCharCode(...a.subarray(at + 5, at + 5 + pn)) };
+      h.shelf = !!(a[at + 5 + pn] & 1);              // (FX-1 2.0) pedals and presets to add and take off
     }
     return h;
   }

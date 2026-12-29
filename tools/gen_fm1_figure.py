@@ -8,7 +8,7 @@
                               computer's sound, the voices' pages dimmed (they make nothing it can hear)
 
   tools/gen_fm1_figure.py [FM1_SCREEN.png [FX1_SCREEN.png]]
-                              (defaults docs/img/screen-main.png and docs/img/fx1-screen.png)
+                              (defaults docs/img/screen-main.png and docs/img/fx1-pedal.png)
 
 Where the controls sit follows tools/gen_manual_figures.py's panel (X0X's): two knob pairs and the octave buttons at
 the left, the screen in the middle, four knobs over two rows of six buttons at the right, 16 white keys (F to G) and
@@ -79,27 +79,23 @@ FM1 = dict(
           "SEL (PERFORM): every one of the 27 keys an effect while held.   HOME held with OCT− or OCT+: undo or redo."),
 )
 
-# AISLING FX-1 (fx1-aisling; the --fx build): the same panel, the computer's sound in place of the voices. K1-K4 are drawn
-# with HOME's four; the voices' pages are dimmed, and so are the effects that change nothing in the computer's sound
-# (each measured in the simulator, amb_host built with AISLING_FX, against the same run without it: 2026-11-13)
+# AISLING FX-1 (fx1-aisling; the --fx build), from 2.0: eight pedals, a white key each, and six presets. The black keys and
+# the pages' buttons do nothing there, so they are dimmed
 FX1 = dict(
-    file="fx1-controls.svg", screen="fx1-screen.png",
-    aria="The FM-1's panel running AISLING FX-1, each control labelled with what it does to the computer's sound",
-    knobs=(("MASTER", "Level at|the socket"), ("SELECT", "-A layer's level"), ("PRESETS", "Piece: its echo,|reverb, tempo"),
-           ("ALGORITHM", "-A voice")),
-    k=("Filter", "Echo", "Reverb", "Dry"), k_rule=None,
-    octave=("-A layer's octave", "-A layer's octave"),
-    top=(("FX", "Space,|Echo"), ("SEL", "Perform"), ("ENV", "-Drone"), ("LFO", "-Lead"),
-         ("EDIT", "-Chords"), ("GLO", "Setup|held: save")),
-    bot=(("HOME", "Home,|Key"), ("SAVE", "-Atmosphere"), ("ARP", "-Sequence"), ("SEQ", "-Sequence 2"),
-         ("PLAY|STOP", "Rest: the|drift stops"), ("REC", "Hold|held: effects")),
-    keys_top="White keys: nothing (they play the Lead, and FX-1 has none).   "
-             "Black keys: an effect each while held; the dim ones change nothing here.",
-    black=("-Ceo", "Macalla", "Fras", "-Repeat", "Shimmer", "Freeze", "-Octave", "-Return", "-Rise", "-Close", "-Transpose"),
-    grid=("-Repeat", "Time", "Tape stop", "Shimmer", "Low-pass", "High-pass", "-Sweep", "Phaser",
-          "Reverb", "-Ceo", "Freeze", "Wash", "-Octave", "-Return", "Fras", "Macalla"),
-    foot=("REC held: sixteen effects on the white keys, as long as each is held:",
-          "SEL (PERFORM): 17 of the 27 keys' effects work here.   K1–K4 as drawn at HOME; elsewhere, the page's four."),
+    file="fx1-controls.svg", screen="fx1-pedal.png",
+    aria="The FM-1's panel running AISLING FX-1, each control labelled with what it does",
+    knobs=(("MASTER", "Level at|the socket"), ("SELECT", "Pedal, on|the list"), ("PRESETS", "Next pedal,|every 3 clicks"),
+           ("ALGORITHM", "Sleep timer,|in settings")),
+    k=(None, None, None, None), k_rule="The four knobs of the pedal on the screen",
+    octave=("-Nothing", "-Nothing"),
+    top=(("FX", "-"), ("SEL", "-"), ("ENV", "-"), ("LFO", "-"), ("EDIT", "-"), ("GLO", "Settings, list|held: save")),
+    bot=(("HOME", "The pedal"), ("SAVE", "held: save"), ("ARP", "-"), ("SEQ", "-"), ("PLAY|STOP", "-"), ("REC", "-")),
+    keys_top="White keys: hold one pedal and tap another to chain them, up to four.   Black keys: nothing.",
+    black=None,
+    grid=("Undertoad", "Snailmale", "Man-Moth", "Pygmalion", "Newtral", "L-ion", "Mogpie", "Pan",
+          "Preset 1", "Preset 2", "Preset 3", "Preset 4", "Preset 5", "Preset 6", "Let go", "Catch"),
+    groups=((8, "A pedal each", "#48BCB0"), (6, "A preset each", "#F4C838"), (2, "Snailmale's chord", "#C696D2")),
+    foot=("The white keys:", "Hold GLO for half a second to save.   Hold it for a second and a half: this pedal's knobs go back to where they started."),
 )
 
 
@@ -168,6 +164,7 @@ def right(kind):
 def keybed(kind):
     x0, y0, w, h = 36, 540, W - 72, 340
     pitch = (w - 24) / 16
+    groups = kind.get("groups") or [(4, name, c) for name, c in GROUPS]
     kw = pitch * 0.78
     s = [f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="20" class="tray"/>']
     wy, wh = y0 + h * 0.43, h * 0.52
@@ -175,7 +172,7 @@ def keybed(kind):
         x = x0 + 12 + i * pitch + (pitch - kw) / 2
         s.append(f'<rect x="{x:.1f}" y="{wy:.1f}" width="{kw:.1f}" height="{wh:.1f}" rx="{kw / 2:.1f}" class="b" stroke-width="1.5"/>')
         if kind["grid"]:
-            c = GROUPS[i // 4][1]
+            c = [c for n, _, c in groups for _ in range(n)][i]
             g = kind["grid"][i]
             s.append(f'<rect x="{x + kw / 2 - 14:.1f}" y="{wy + 12:.1f}" width="28" height="7" rx="3.5" fill="{c}"/>')
             s.append(f'<text transform="translate({x + kw / 2 + 6:.1f} {wy + wh - 40:.1f}) rotate(-90)" '
@@ -195,9 +192,9 @@ def keybed(kind):
         first = kind["foot"][0]
         s.append(text(x0 + 6, y, first, "what", "start"))
         x = x0 + 6 + len(first) * 8.1 + 24
-        for name, c in GROUPS:
+        for _, name, c in groups:
             s.append(f'<rect x="{x:.0f}" y="{y - 15}" width="20" height="20" rx="5" fill="{c}"/>' + text(x + 30, y + 1, name, "what", "start"))
-            x += 130
+            x += max(130, 60 + len(name) * 8.1)
         y += 28
     for t in kind["foot"][1:]:
         s.append(text(x0 + 6, y, t, "what", "start"))
@@ -232,7 +229,7 @@ def panel(kind, screen_png):
 
 def main():
     shots = [Path(a) for a in sys.argv[1:3]]
-    for kind, default in ((FM1, OUT / "screen-main.png"), (FX1, OUT / "fx1-screen.png")):
+    for kind, default in ((FM1, OUT / "screen-main.png"), (FX1, OUT / FX1["screen"])):
         png = shots.pop(0) if shots else default
         (OUT / kind["file"]).write_text(panel(kind, png), encoding="utf-8")
         print(f"figure: {OUT / kind['file']}")

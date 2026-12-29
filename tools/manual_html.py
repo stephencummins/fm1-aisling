@@ -166,16 +166,16 @@ IMG_BASE = SRC / "docs"
 # the strip's button
 # and its cover: the title, the line under it (__N__: how many sections), and the screen beside them
 COUNTS = "no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
-PARTS = {"fm1": dict(name=NAME, what="Irish ambient for the M-VAVE FM-1", root="../", button=("../cheat/", "cheat sheet"),
-                     desc="a generative Irish ambient instrument for the M-VAVE FM-1",
+PARTS = {"fm1": dict(name=NAME, what="generative ambient for the M-VAVE FM-1", root="../", button=("../cheat/", "cheat sheet"),
+                     desc="a generative ambient instrument for the M-VAVE FM-1 that starts in Ireland",
                      cover="The <span>Manual</span>", deck="Every control, page and piece, in __N__ sections.",
                      shot=("img/screen-main.png", "AISLING's main screen")),
          "fx1": dict(name=NAME + " FX-1", what="an FM-1 as a USB effects box", root="../../", button=("../controls/", "controls"),
-                     desc="an M-VAVE FM-1 running AISLING's effects on a computer's sound, over USB",
-                     cover="FX-1 <span>Manual</span>", deck="Setting it up, the controls and the effects, in __N__ sections.",
-                     shot=("img/fx1-screen.png", "AISLING FX-1's screen while the computer's sound plays")),
+                     desc="an M-VAVE FM-1 as eight effects pedals, over USB",
+                     cover="FX-1 <span>Manual</span>", deck="Setting it up, the controls and the pedals, in __N__ sections.",
+                     shot=("img/fx1-pedal.png", "One of AISLING FX-1's pedals on its screen")),
          # (not a part's manual: the FM-1's page for making sound packs, at packs/make/, under the bar's "sound packs")
-         "packs": dict(name=NAME, what="Irish ambient for the M-VAVE FM-1", root="../../", button=("../", "sound packs"),
+         "packs": dict(name=NAME, what="generative ambient for the M-VAVE FM-1", root="../../", button=("../", "sound packs"),
                        desc="eight pieces of your own, written as a file and put on an FM-1 beside AISLING's",
                        product="fm1", current="packs", at="packs/make/", links={"MANUAL.md": "../../manual/"})}
 PART = "fm1"
