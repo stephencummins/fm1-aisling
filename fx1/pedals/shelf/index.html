@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add and remove pedals · AISLING FX-1</title>
+<meta name="description" content="The FX-1&#x27;s pedals and presets as a crate of records: hear each one, then put it on your FX-1 or take it off over USB.">
+<meta property="og:title" content="Add and remove pedals · AISLING FX-1">
+<meta property="og:description" content="The FX-1&#x27;s pedals and presets as a crate of records: hear each one, then put it on your FX-1 or take it off over USB.">
+<meta property="og:url" content="https://aisling.stephen8n.com/fx1/pedals/shelf/">
+<style>
+.sub { margin: 24px 0 10px; font: 600 24px/1.15 var(--brand-display); letter-spacing: .01em; }
+.sub small { font: 400 12px/1.4 var(--brand-mono); letter-spacing: 0; color: var(--brand-muted); margin-left: 8px; }
+.chain { list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; margin: 0 0 14px; padding: 0; }
+.chain li { flex: 1 1 110px; display: flex; flex-direction: column; justify-content: center; padding: 12px; border: 1px solid var(--brand-rule);
+            background: var(--brand-ground); font-size: 12.5px; line-height: 1.4; }
+.chain li b { display: block; margin: 0 0 3px; font: 600 19px/1.15 var(--brand-display); letter-spacing: .02em; }
+.chain li.fx { background: var(--brand-green); border-color: var(--brand-green); color: var(--brand-ground); }
+.chain li.on { background: var(--brand-strip); }
+.chain li.by { flex: 0 0 auto; align-items: center; padding: 0 8px; border: 0; background: none; color: var(--brand-muted);
+               font: 400 11px/1.3 var(--brand-mono); text-align: center; }
+.chain li.by::after { content: "\2192"; font-size: 18px; line-height: 1; color: var(--brand-rust); }
+.chain li .ic { display: block; width: 100%; max-width: 116px; height: 70px; margin: 0 0 8px; }
+.ic { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ic .f { fill: var(--brand-strip); } .on .ic .f { fill: var(--brand-ground); } .fx .ic .f { fill: none; }
+.ic .pink { fill: #ef9fb8; } .ic .on { fill: #f4c838; } .ic .bolt { stroke-width: 2; stroke: #1c1610; }
+.press { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: flex-start; list-style: none; margin: 0 0 16px; padding: 0; }
+.press li { position: relative; width: 128px; font-size: 12.5px; line-height: 1.4; text-align: center; }
+.press li + li::before { content: "\2192"; position: absolute; left: -24px; top: 16px; font-size: 20px; color: var(--brand-rust); }
+.cap { display: flex; align-items: center; justify-content: center; height: 52px; margin: 0 auto 8px; width: 92px; border-radius: 10px;
+       background: #8f4d40; color: #fbf0e4; font: 600 19px/1 var(--brand-display); letter-spacing: .04em; }
+.cap.k { width: 52px; border-radius: 50%; background: #1c1614; box-shadow: 0 0 0 4px #ab5636; } .cap.keys { background: var(--brand-green); }
+.kbd { display: block; width: 100%; max-width: 620px; height: auto; margin: 6px 0 8px; } .kk { stroke: var(--brand-ink); stroke-width: 1.5; }
+.kk.gone { fill: none; stroke: var(--brand-muted); stroke-dasharray: 4 4; } .kn { font: 600 17px/1 var(--brand-display); fill: var(--brand-muted); }
+.kr { fill: none; stroke: #d9541e; stroke-width: 5; }
+.fine { margin: 0 0 16px; font-size: 13px; } .fine summary { cursor: pointer; color: var(--brand-green); } .fine ul { margin: 8px 0 0; padding-left: 20px; }
+.dos li > .ic { display: block; width: 100%; max-width: 132px; height: 84px; margin: 0 0 10px; }
+.dos li > img { display: block; width: 132px; height: 132px; margin: 0 0 10px; image-rendering: pixelated; }
+.win { margin: 0 0 10px; border: 1.5px solid var(--brand-ink); border-radius: 7px; overflow: hidden; background: var(--brand-ground); }
+.win > p { margin: 0; padding: 4px 9px; background: var(--brand-strip); border-bottom: 1.5px solid var(--brand-ink); font: 600 14px/1.3 var(--brand-display); }
+.win dl { margin: 0; padding: 7px 9px; } .win dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 2px 0; }
+.win dt { color: var(--brand-muted); font-size: 12px; } .win dd { margin: 0; font: 600 15px/1.3 var(--brand-display); color: var(--brand-green); }
+.four { display: flex; gap: 8px; margin: 14px 0 10px; } .four > span { flex: 1; font: 600 13px/1.2 var(--brand-display); text-align: center; }
+.four i { display: block; position: relative; width: 34px; height: 34px; margin: 0 auto 7px; border-radius: 50%; background: #1c1614; box-shadow: 0 0 0 3px #ab5636; }
+.four i::after { content: ""; position: absolute; left: 16px; top: 4px; width: 2.5px; height: 11px; background: #fbf0e4; }
+.four .up i { box-shadow: 0 0 0 3px #f4c838; transform: rotate(50deg); }
+.duo { display: flex; align-items: center; gap: 12px; margin: 12px 0 10px; font: 600 26px/1 var(--brand-display); color: var(--brand-rust); }
+.duo .cap { margin: 0; } .duo .key { width: 30px; height: 62px; border-radius: 15px; background: #8f4d40; box-shadow: 0 0 0 3px #f4c838; }
+@media (max-width: 47.99rem) {
+  .chain li:not(.by) { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-content: center; }
+  .chain li .ic { grid-row: 1 / span 2; width: 84px; height: 52px; margin: 0; } .chain li b { align-self: end; }
+  .press { display: grid; gap: 14px; } .press li { width: auto; display: grid; grid-template-columns: 92px auto 1fr; gap: 0 .5em; align-items: center; text-align: left; }
+  .press .cap { margin: 0 6px 0 0; } .press .cap.k { margin: 0 26px 0 20px; } .press li + li::before { content: none; }
+  .chain { flex-direction: column; } .chain li { flex: 0 0 auto; }
+  .chain li.by { flex-direction: row; gap: 8px; padding: 6px 0; }
+  .chain li.by::after { content: "\2193"; }
+}
+
+.pane p, .mg-in p { margin: 0 0 10px; }
+.pd { --brand-green: var(--a); --brand-rust: var(--a); --brand-strip: var(--t); }
+.pd .mg-cover { background: var(--g); color: var(--i); }
+.pd .mg-cover h1 { font-size: clamp(50px, 8.6vw, 112px); overflow-wrap: anywhere; }
+.pd .mg-gloss { color: var(--s); }
+.pd .mg-pic { align-items: center; justify-content: center; padding: 22px; }
+.pd .mg-pic img { width: 100%; max-width: 400px; max-height: none; height: auto; aspect-ratio: 1; }
+.pd a.btn.go:hover { background: var(--brand-ink); border-color: var(--brand-ink); }
+.notice { background: var(--brand-strip); }
+.notice p { margin: 0; }
+.knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.knobs img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.knobs h3, .tries h3 { margin: 10px 0 0; font: 600 24px/1.1 var(--brand-display); letter-spacing: .02em; }
+.knobs small { display: block; margin: 2px 0 6px; font-size: 12px; color: var(--brand-green); }
+.knobs p, .tries p { margin: 0; font-size: 13px; }
+.tries { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin: 0 0 14px; background: var(--brand-rule); border: 1px solid var(--brand-rule); }
+.tries div { padding: 12px 14px 14px; background: var(--brand-ground); }
+.tries h3 { margin: 0 0 4px; }
+.tries p + p { color: var(--brand-muted); }
+.tries p:first-of-type { color: var(--brand-green); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tiles a { display: block; padding: 12px; background: var(--g); color: var(--i); text-decoration: none; }
+.tiles a:hover { color: var(--i); outline: 2px solid var(--brand-ink); }
+.tiles img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.tiles b { display: block; margin: 10px 0 2px; font: 600 24px/1.05 var(--brand-display); letter-spacing: .01em; }
+.tiles span { font-size: 12px; line-height: 1.4; display: block; }
+.tiles.small { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.tiles.small a { padding: 6px; } .tiles.small b { margin: 6px 0 0; font-size: 15px; }
+.order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0 0 18px; padding: 0; list-style: none; background: var(--brand-rule); border: 1px solid var(--brand-rule); }
+.order.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.order li { padding: 12px 14px; background: var(--brand-ground); font: 600 19px/1.3 var(--brand-display); }
+.order small { display: block; font: 400 12px/1.5 var(--brand-mono); color: var(--brand-muted); }
+.pd-two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 26px; align-items: start; }
+.pd-two img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.lanes { border: 1px solid var(--brand-rule); padding: 14px 16px 2px; margin: 0 0 22px; }
+.lanes h3 { margin: 0 0 12px; font: 600 24px/1.15 var(--brand-display); letter-spacing: .01em; }
+.lane { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; }
+.lane + .lane { border-top: 1px dashed var(--brand-rule); padding-top: 14px; }
+.soon { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; border-top: 1px dashed var(--brand-rule); padding: 14px 0; }
+.soon p { margin: 0; font: 600 19px/1.2 var(--brand-display); }
+.soon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.soon li { margin: 0; padding: 5px 11px; border: 1px dashed var(--brand-muted); border-radius: 99px; font: 400 13px/1.3 var(--brand-mono); }
+.lane > p { margin: 0 0 14px; font: 600 19px/1.2 var(--brand-display); }
+.lane > p small { display: block; margin-top: 4px; font: 400 12px/1.4 var(--brand-mono); color: var(--brand-muted); }
+.pnl { display: block; width: 100%; height: auto; margin: 0 0 18px; }
+.pnl image { image-rendering: pixelated; }
+.pnl .ring, .pnl .brk { fill: none; stroke: #ffe08a; stroke-width: 6; } .pnl .dot { fill: #ffe08a; stroke: #24110a; stroke-width: 3; }
+.pnl .dotn { font: 700 44px var(--brand-display); fill: #24110a; } .pnl .kn { font: 700 38px var(--brand-display); }
+.does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; list-style: none; margin: 0 0 20px; padding: 0; }
+.does li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; font-size: 13px; line-height: 1.4; }
+.does i { width: 32px; height: 32px; border-radius: 50%; background: #ffe08a; color: #24110a; border: 1.5px solid #24110a; font: 700 19px/29px var(--brand-display); text-align: center; }
+.does b { display: block; font: 600 19px/1.2 var(--brand-display); }
+.hold { margin: 0 0 18px; } .hold > b { font: 600 19px/1.2 var(--brand-display); }
+.hold ol { display: flex; list-style: none; margin: 8px 0 0; padding: 0; }
+.hold li { flex: 1; font-size: 12.5px; line-height: 1.4; padding-right: 12px; }
+.hold li + li { flex: 1.6; }
+.hold i { display: block; margin: 0 -12px 6px 0; padding: 5px 10px; font: 600 16px/1.2 var(--brand-display); background: var(--brand-strip); color: var(--brand-ink); }
+.hold li:nth-child(2) i { background: #a9cdb3; } .hold li:nth-child(3) i { background: var(--brand-green); color: var(--brand-ground); }
+.plate { display: block; aspect-ratio: 240 / 54; background-size: 107% auto; background-position: 50% 86.5%; border-radius: 6px; image-rendering: pixelated; }
+.path { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)) auto; gap: 10px 26px; align-items: center; list-style: none; margin: 0 0 18px; padding: 0; }
+.path > li { position: relative; } .path > li + li::before { content: "\2192"; position: absolute; left: -23px; top: calc(50% - 13px); font-size: 20px; color: var(--brand-rust); }
+.path .plate + .plate { margin-top: 6px; } .path small { display: block; margin-top: 6px; font-size: 12px; color: var(--brand-muted); }
+.path .end { font: 600 19px/1.2 var(--brand-display); }
+.six-ch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; list-style: none; margin: 0 0 20px; padding: 0; }
+.six-ch li { display: grid; grid-template-columns: 38px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.six-ch i { width: 34px; padding: 14px 0 6px; border-radius: 17px; background: #1c1610; color: #f3ead7; font: 700 17px/1 var(--brand-display); text-align: center; }
+.how { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: center; margin: 0 0 18px; }
+.ht { display: block; width: 100%; height: auto; } .ht .hk { stroke: var(--brand-ink); stroke-width: 2.5; stroke-linecap: round; }
+.ht .hn { font: 700 34px var(--brand-display); } .ht .hw { font: 600 24px var(--brand-display); fill: var(--brand-ink); } .ht .hp { font: 600 40px var(--brand-display); fill: var(--brand-rust); }
+@media (max-width: 47.99rem) {
+  .lane { grid-template-columns: minmax(0, 1fr); gap: 0; } .soon { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .does { grid-template-columns: minmax(0, 1fr); } .six-ch, .how { grid-template-columns: minmax(0, 1fr); } .how .ht { max-width: 220px; }
+  .path { grid-template-columns: minmax(0, 1fr); gap: 26px; } .path > li { width: 210px; }
+  .path > li + li::before { content: "\2193"; left: 0; top: -26px; }
+  .knobs, .tiles, .order, .order.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles.small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pd-two { grid-template-columns: minmax(0, 1fr); } .pd-two img { max-width: 260px; }
+}
+</style>
+<link rel="canonical" href="https://aisling.stephen8n.com/fx1/pedals/shelf/">
+<meta name="theme-color" content="#f3ead7">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/BarlowSemiCondensed-SemiBold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/IBMPlexMono-Regular.woff2">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../wall.js" defer></script>
+</head>
+<body>
+<div class="wall" data-art="fx1-shelf" aria-hidden="true"></div>
+<div class="sitebar"><div class="sitebar-in">
+<a class="sitebar-home" href="../../../" title="AISLING: the FM-1, FX-1, SMK-37 and VOXBOX"><img class="sitebar-mark" src="../../../mark.png" width="30" height="30" alt=""><span class="sitebar-name">AISLING</span><span class="sitebar-by">by CÚ_STE</span></a>
+<nav class="sitebar-kit" aria-label="AISLING for"><details class="sitebar-group sitebar-parts" name="sitebar"><summary>AISLING</summary><div class="sitebar-menu"><a href="../../../fm1/">FM-1<small>AISLING on the M-VAVE FM-1</small></a><a href="../../../smk37/">SMK-37<small>AISLING on the M-VAVE SMK-37 Elite</small></a><a href="../../../voxbox/">VOXBOX<small>A touch screen beside the FM-1, a kit</small></a></div></details><a href="../../../fx1/" title="AISLING FX-1: an FM-1 as an effects box" aria-current="true">FX-1</a><a href="https://sesh.stephen8n.com/" title="SESH: FM-1s and an SMK-37 playing together as a session band">SESH</a><a href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser">GNOMES</a><details class="sitebar-group sitebar-parts" name="sitebar"><summary>OTHERS</summary><div class="sitebar-menu"><a href="https://lofm.stephen8n.com/">LO-FM<small>A lofi record player for the FM-1</small></a><a href="https://zodiac.stephen8n.com/">ZODIAC<small>Twelve signs that play themselves, for the FM-1</small></a><a href="https://drover.stephen8n.com/">DROVER<small>A generative sequencer, for VIBE FM</small></a></div></details></nav>
+<nav class="sitebar-nav" aria-label="AISLING's pages"><a href="https://store.stephen8n.com/" title="Skins and decals for the FM-1, printed and die-cut, and the gear that goes with it">store</a><a href="../../../fx1/install/" title="Put AISLING FX-1 on your FM-1 from Chrome or Edge">install</a><details class="sitebar-group has-now" name="sitebar"><summary>pedals</summary><div class="sitebar-menu wide"><a href="../../../fx1/pedals/">all eight<small>The pedals together, what to plug into what, and how to chain them</small></a><a href="../../../fx1/pedals/shelf/" aria-current="page">add & remove<small>Pedals and presets as records: hear them, then put them on an FX-1 or take them off</small></a><a href="../../../fx1/pedals/undertoad/">Undertoad<small>A deep, sinking reverb with a wah in front of it.</small></a><a href="../../../fx1/pedals/snailmale/">Snailmale<small>Catches a chord and holds it as a drone, so you can play over it.</small></a><a href="../../../fx1/pedals/man-moth/">Man-Moth<small>Seven kinds of movement in one pedal.</small></a><a href="../../../fx1/pedals/pygmalion/">Pygmalion<small>Drive and fuzz: from warm to buzzing.</small></a><a href="../../../fx1/pedals/newtral/">Newtral<small>A tape echo that wears out.</small></a><a href="../../../fx1/pedals/l-ion/">L-ion<small>Four synths that follow the strings you play.</small></a><a href="../../../fx1/pedals/mogpie/">Mogpie<small>Steals bits of your playing and throws them back.</small></a><a href="../../../fx1/pedals/pan/">Pan<small>Panpipes that play along with your strings and circle your head.</small></a></div></details><a href="../../../fx1/controls/" title="Every knob, button and key of the FM-1 running FX-1 and what it does, drawn">controls</a><a href="../../../fx1/manual/" title="Setting it up, the pedals, the screen, and going back">manual</a><a href="../../../support/" title="Back an FM-1 up, switch its firmware, and bring one back that won't start: M-Flasher and m-bootloader">support</a><details class="sitebar-group" name="sitebar"><summary>kit</summary><div class="sitebar-menu"><a href="https://gear.stephen8n.com/">gear<small>What plugs into an FM-1 running AISLING, and how: keyboards, cables, power, cases</small></a><a href="https://store.stephen8n.com/diy/">make a skin<small>How to make your own skin for the FM-1 at home: what to buy, and how to print and cut it</small></a><a href="https://store.stephen8n.com/shirt/">t-shirt or poster<small>A free drawing of the FM-1 taken apart, to print on a t-shirt or as a poster</small></a></div></details><details class="sitebar-group" name="sitebar"><summary>more</summary><div class="sitebar-menu"><a href="https://seer.stephen8n.com/">seer<small>The Flash Seer: a fortune cabinet that asks strange questions and deals the FM-1 firmware you should flash</small></a><a href="https://lofm.stephen8n.com/">lo-fm<small>Lo-FM: another FM-1 firmware, a lofi record player: worn records to wear down and cut up, from its record store</small></a><a href="https://github.com/stephencummins/fx1-aisling">source<small>FX-1's code, on GitHub</small></a><a href="https://www.stephen8n.com">stephen8n<small>Stephen Cummins's other things</small></a></div></details></nav>
+</div></div>
+<main class="bench pd" style="--g:#1c1610;--i:#f3ead7;--s:#c9b99a;--a:#146c41;--t:#ece2cb">
+<div class="strip">
+<p class="lab"><b>aisling fx-1</b> · the pedals</p>
+<p class="lab">by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a><a class="gnome" href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser" style="border:0;text-decoration:none"><svg width="15" height="19" viewBox="5 2 22 27" role="img" aria-label="The gnomes" style="margin:-4px 0 -4px 7px;vertical-align:-4px"><path d="M7.4 19.4A8.6 8.6 0 0 1 24.6 19.4A8.6 8.6 0 0 1 18.6 27.6L16 24.6L13.4 27.6A8.6 8.6 0 0 1 7.4 19.4z" fill="#fff" stroke="#a99f8e"/><path d="M5.4 18.6L14.5 4.2Q16 2.7 17.5 4.2L26.6 18.6z" fill="#14603f"/><circle cx="16" cy="18.4" r="3.5" fill="#ff4b00"/></svg></a></p>
+</div>
+<style>.pk-tabs { display: flex; gap: 8px; padding: 14px 22px; overflow-x: auto; scrollbar-width: thin; scroll-margin-top: 90px; }
+.pk-tabs button { flex: none; padding: 7px 14px 6px; border: 1px solid var(--a); border-top-width: 5px; background: var(--t); color: var(--a); text-align: left; cursor: pointer; }
+.pk-tabs button[aria-current="true"] { background: var(--a); color: #fff; }
+.pk-tabs button:focus-visible, .pk-bin button:focus-visible { outline: 2px solid var(--brand-rust); outline-offset: 2px; }
+.pk-tabs b { display: block; font: 600 17px/1.1 var(--brand-display); text-transform: uppercase; letter-spacing: .02em; }
+.pk-tabs small { display: block; font: 400 11px/1.4 var(--brand-mono); }
+:where(.pk-tabs button, .pk-bin, .pk-sleeve) { --a: #1d6350; --t: #f4efe4; --l: #fffdf7; --d: #1c1610; --b: #e9a23b; --f: none; --s: 1; --w: 12px; }
+.pk-bin { container-type: inline-size; position: relative; overflow: hidden; background: var(--d); color: #f6f1e8; transition: background-color .4s; }
+.pk-bin::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: rgba(0, 0, 0, .45); border-top: 1px solid rgba(255, 255, 255, .22); }   /* the crate's front edge, right across */
+.pk-crate { --z: min(440px, calc(100cqw - 36px)); --peek: 15px; float: left; position: relative; z-index: 1; width: var(--z); height: calc(var(--z) + 84px + 7 * var(--peek)); margin: 14px 30px 0 22px;
+  perspective: 1500px; perspective-origin: 50% 115%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pk-crate:focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
+.pk-sleeve { position: absolute; left: 0; bottom: 44px; box-sizing: border-box; width: var(--z); height: var(--z); display: flex; flex-direction: column; transform-origin: 50% 100%; cursor: pointer;
+  background: var(--t); border: var(--w) solid var(--t); border-image: var(--f) var(--s) / var(--w) round;
+  /* each one further back stands a little higher than the one before it, and a little smaller */
+  transform: translateY(calc(var(--k, 0) * -1 * (var(--peek) + var(--z) * .022))) scale(calc(1 - var(--k, 0) * .022)); filter: brightness(calc(1 - var(--k, 0) * .08));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 -6px 14px rgba(0, 0, 0, .35); transition: transform .42s cubic-bezier(.3, .1, .2, 1), opacity .3s ease, filter .42s ease; }
+.pk-sleeve.gone { transform: translateY(30px) rotateX(-84deg); opacity: 0; pointer-events: none; }
+.pk-sleeve.deep { opacity: 0; pointer-events: none; }
+.pk-crate.held .pk-sleeve.front { transition: none; cursor: grabbing; }
+.pk-crate.still .pk-sleeve, .pk-crate.still .pk-disc { transition: none; }
+.pk-art { flex: none; aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; background: var(--l); }
+.pk-art img, .pk-of img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pk-sleeve svg { fill: none; stroke: var(--a); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; width: 45%; pointer-events: none; }
+.pk-title { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 16px; background: var(--l); color: var(--a); }
+.pk-title b { font: 600 clamp(30px, 10cqw, 50px)/.95 var(--brand-display); text-transform: uppercase; }
+.pk-title span { font: 400 12px/1.3 var(--brand-mono); letter-spacing: .04em; }
+.pk-sleeve.sinner .pk-title, .pk-sleeve.sinner .pk-art { background: var(--d); color: var(--b); }
+.pk-sleeve.sinner svg { stroke: var(--b); }
+.pk-sleeve.card .pk-title { background: var(--t); }
+.pk-of { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 6px 0; }
+.pk-of > * { aspect-ratio: 1; width: 100%; height: auto; }
+.pk-sleeve.card::before { content: attr(data-tab); position: absolute; left: 14px; bottom: calc(100% + var(--w)); padding: 5px 12px 3px; background: var(--t); color: var(--a); font: 400 12px/1.3 var(--brand-mono); letter-spacing: .06em; }
+/* the record: it comes up out of its sleeve while you listen */
+.pk-disc { position: absolute; z-index: 999; left: 4%; bottom: calc(44px + var(--z) * .04); width: 92%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #f4f0e8 0 1.6%, var(--a) 1.8% 17%, #0a0a0c 17.4% 19%, transparent 19.2%), repeating-radial-gradient(circle, #131316 0 1.1%, #1d1d22 1.3% 2.2%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); transition: transform .5s cubic-bezier(.3, .1, .2, 1); }
+.pk-disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .13) 12%, transparent 17% 55%, rgba(255, 255, 255, .09) 60%, transparent 66%); }
+.pk-crate.playing .pk-disc { transform: translateY(-27%); }
+.pk-crate.playing .pk-disc::after { animation: pk-spin 1.8s linear infinite; }
+@keyframes pk-spin { to { transform: rotate(360deg); } }
+.pk-lip { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; z-index: 3000; display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--d) 55%, #000); border-top: 1px solid rgba(255, 255, 255, .22); }
+.pk-lip output { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 400 12px/1.3 var(--brand-mono); }
+.pk-lip button { width: 44px; height: 34px; border: 1px solid rgba(255, 255, 255, .35); background: none; color: inherit; font: 400 15px/1 var(--brand-mono); cursor: pointer; }
+.pk-notes { position: relative; z-index: 1; padding: 150px 22px 64px 0; overflow: hidden; }
+.pk-notes h3 { margin: 6px 0 8px; font: 600 clamp(34px, 5vw, 56px)/.95 var(--brand-display); text-transform: uppercase; color: var(--b); }
+.pk-notes p { margin: 0 0 14px; max-width: 56ch; }
+.pk-kick, .pk-notes dl, .pk-notes .pk-said { font: 400 13px/1.5 var(--brand-mono); }
+.pk-notes dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 0 0 16px; padding: 12px 0; border-block: 1px solid rgba(255, 255, 255, .22); }
+.pk-notes dt { opacity: .75; }
+.pk-notes dd { margin: 0; }
+.pk-notes .btn { background: none; border-color: rgba(255, 255, 255, .5); color: inherit; }
+.pk-notes .btn.go, .pk-notes .btn.go:hover:not([disabled]) { background: var(--b); border-color: var(--b); color: var(--d); }
+.pk-notes .btn:not(.go):hover:not([disabled]) { background: rgba(255, 255, 255, .14); }
+.pk-notes .pk-said { min-height: 3em; margin: 10px 0 0; }
+@container (max-width: 759px) {
+  .pk-crate { float: none; margin: 14px auto 0; }
+  .pk-notes { padding: 20px 18px 24px; }
+}
+@media (max-width: 800px) { .pk-bin::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pk-sleeve, .pk-disc, .pk-bin { transition: none; } .pk-crate.playing .pk-disc::after { animation: none; } }
+button[disabled] { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+
+.pk-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
+
+.sh-top h1 { margin: 0; font: 600 clamp(38px, 6vw, 70px)/.95 var(--brand-display); text-transform: uppercase; }
+.sh-top .mg-steps { margin-bottom: 18px; } .sh-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 34px; } .sh-two p { margin: 0 0 12px; } @media (max-width: 47.99rem) { .sh-two { grid-template-columns: minmax(0, 1fr); } }
+.sh-top, .sh-dev { padding-left: 18px; padding-right: 18px; }
+.sh-dev { padding-top: 18px; padding-bottom: 18px; border-top: 1px solid var(--brand-rule); }
+.sh-dev h3 { margin: 18px 0 8px; }
+.sh-list { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+.sh-list b { display: block; font: 600 18px/1.15 var(--brand-display); overflow-wrap: anywhere; }
+.sh-list small { display: block; font: 400 12px/1.4 var(--brand-mono); }
+.sh-list button:not(.btn) { width: 100%; height: 100%; padding: 12px 10px; text-align: left; cursor: pointer; border: 1px solid var(--brand-rule); background: none; color: var(--brand-muted); }
+.sh-list button.on { background: var(--g); border-color: var(--g); color: var(--i); }
+.sh-list button:not(.btn)[disabled] { cursor: default; }
+.sh-list button:focus-visible, .pk-acts select:focus-visible { outline: 2px solid var(--brand-rust); outline-offset: 2px; }
+.sh-list.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sh-list.six li { padding: 12px 14px; border: 1px solid var(--brand-rule); }
+.sh-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.sh-said { min-height: 1.6em; margin: 12px 0 0; }
+.pk-acts select { max-width: 100%; padding: 8px; border: 1px solid rgba(255, 255, 255, .5); background: var(--d); color: inherit; font: 400 13px/1.3 var(--brand-mono); }
+.pk-notes a.btn { text-decoration: none; }
+.pk-notes .btn:not(.go):hover:not([disabled]) { color: #fff; }
+.pk-notes [disabled] { opacity: .5; }
+.pk-art.many { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; }
+.pk-art.many img { flex: 0 1 auto; min-width: 0; width: auto; max-width: 48%; height: auto; aspect-ratio: 1; }
+.pk-art img { image-rendering: pixelated; }
+.pk-art:not(.many) img { object-fit: contain; }
+.pk-title b { font-size: clamp(26px, 8.4cqw, 42px); }
+@media (max-width: 47.99rem) { .sh-list, .sh-list.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+<div class="sh-top"><div class="mg-head" style="margin-top:22px"><div><p class="mg-kick">FX-1 2.0</p><h1>Add and remove pedals</h1></div></div>
+<ol class="mg-steps dos" style="margin-top:16px">
+  <li><svg class="ic" viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="16" width="38" height="26" rx="4" class="f"/><path d="M0 50h50l-6-8H6zM44 30h26"/><rect x="70" y="16" width="46" height="34" rx="5" class="f"/><rect x="82" y="21" width="12" height="11" rx="2"/><path d="M76 38v8M83 38v8M90 38v8M97 38v8M104 38v8M111 38v8"/></svg><b>Connect.</b> Plug the FX-1 into your computer.</li>
+  <li><svg class="ic" viewBox="0 0 120 72" aria-hidden="true"><rect x="43" y="20" width="34" height="30" style="fill:#f6cfc6"/><rect x="40" y="28" width="40" height="30" style="fill:#a9dfe2"/><rect x="37" y="36" width="46" height="30" style="fill:#f7cf6a"/><rect x="32" y="30" width="56" height="34" style="fill:#bfe6cf"/><circle cx="60" cy="47" r="9"/><circle cx="60" cy="47" r="1.5"/><path d="M22 50v18h76V50"/></svg><b>Choose.</b> Flick through the crate and listen.</li>
+  <li><svg class="ic" viewBox="0 0 120 72" aria-hidden="true"><rect x="14" y="8" width="92" height="56" rx="8" class="f"/><rect x="40" y="14" width="22" height="20" rx="3"/><circle cx="25" cy="18" r="4"/><circle cx="25" cy="30" r="4"/><circle cx="74" cy="18" r="4"/><circle cx="86" cy="18" r="4"/><circle cx="98" cy="18" r="4"/><path d="M22 44v14M32 44v14M42 44v14M52 44v14M62 44v14M72 44v14M82 44v14M92 44v14"/></svg><b>Put it on.</b> A preset goes on the white key you pick.</li>
+</ol>
+<svg class="kbd" viewBox="0 0 510 98" role="img" aria-label="The white keys: 1 to 8 are the pedals, 9 to 14 are the presets"><rect x="6" y="10" width="30" height="78" rx="15" class="kk" style="fill:#bfe6cf"/><text x="21" y="74" text-anchor="middle" class="kn" style="fill:#16281f">1</text><rect x="42" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f6cfc6"/><text x="57" y="74" text-anchor="middle" class="kn" style="fill:#33180f">2</text><rect x="78" y="10" width="30" height="78" rx="15" class="kk" style="fill:#17171c"/><text x="93" y="74" text-anchor="middle" class="kn" style="fill:#ececf2">3</text><rect x="114" y="10" width="30" height="78" rx="15" class="kk" style="fill:#a9dfe2"/><text x="129" y="74" text-anchor="middle" class="kn" style="fill:#10292d">4</text><rect x="150" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f3d9a0"/><text x="165" y="74" text-anchor="middle" class="kn" style="fill:#33230b">5</text><rect x="186" y="10" width="30" height="78" rx="15" class="kk" style="fill:#0b1622"/><text x="201" y="74" text-anchor="middle" class="kn" style="fill:#c4e8fb">6</text><rect x="222" y="10" width="30" height="78" rx="15" class="kk" style="fill:#d3d6df"/><text x="237" y="74" text-anchor="middle" class="kn" style="fill:#1a1d27">7</text><rect x="258" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f7cf6a"/><text x="273" y="74" text-anchor="middle" class="kn" style="fill:#33220a">8</text><rect x="294" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="309" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">9</text><rect x="330" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="345" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">10</text><rect x="366" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="381" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">11</text><rect x="402" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="417" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">12</text><rect x="438" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="453" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">13</text><rect x="474" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="489" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">14</text></svg>
+<p>It holds <b>eight pedals</b>, on white keys 1 to 8, and <b>six presets</b>, on 9 to 14. The crate here can hold as many more presets as you like.</p></div>
+<section class="sh-dev" aria-label="Your FX-1">
+<div class="pk-acts"><button class="btn go big" type="button" id="connect">Connect the FX-1</button></div>
+<p class="sh-said" id="said" role="status">Listening works without one. Connecting needs Chrome or Edge, a USB cable, and the FX-1's Input set to Mac/PC.</p>
+<div id="device" hidden>
+<h3>Pedals on it</h3><ul class="sh-list" id="on-pedals"></ul>
+<h3>Presets on it</h3><ul class="sh-list six" id="on-presets"></ul>
+</div>
+</section>
+<section aria-label="The crate">
+<nav class="pk-tabs" id="tabs" aria-label="What is in the crate"><button type="button" data-tab="presets"><b>Presets</b><small>ready-made chains</small></button><button type="button" data-tab="pedals"><b>Pedals</b><small>the eight</small></button></nav>
+<div class="pk-bin" id="bin">
+<div class="pk-crate" id="crate" tabindex="0" role="group" aria-label="The crate. Arrow keys, or a click on the front record, flick through it.">
+<div class="pk-disc" aria-hidden="true"></div><div id="sleeves"></div>
+<div class="pk-lip"><button type="button" id="back" aria-label="The one before">←</button><output id="where"></output><button type="button" id="next" aria-label="The next one">→</button></div>
+</div>
+<div class="pk-notes" id="notes"></div>
+</div>
+</section>
+<section class="mg-feat" id="share" aria-labelledby="shareh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">01</div>
+<div><p class="mg-kick">Share one</p><h2 id="shareh">Add a preset from a file</h2></div></div>
+<p>Save a preset from your FX-1 as a file, above, and send it to someone. They add it here, and it joins the crate in their own browser.</p>
+<p class="pk-acts"><button class="btn" type="button" id="add">Choose a file</button><input type="file" id="file" accept=".fx1preset" multiple hidden></p>
+</section>
+<section class="mg-feat" id="box" aria-labelledby="boxh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">02</div>
+<div><p class="mg-kick">No computer</p><h2 id="boxh">On the FX-1 itself</h2></div></div>
+<ol class="press">
+  <li><span class="cap">GLO</span>press twice: the list opens</li>
+  <li><span class="cap keys">1 to 14</span>then hold a white key</li>
+</ol>
+<div class="sh-two">
+<div><h3 class="sub">A pedal, off and back</h3>
+<svg class="kbd" viewBox="0 0 510 98" role="img" aria-label="Hold white key 4, Pygmalion"><rect x="6" y="10" width="30" height="78" rx="15" class="kk" style="fill:#bfe6cf"/><text x="21" y="74" text-anchor="middle" class="kn" style="fill:#16281f">1</text><rect x="42" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f6cfc6"/><text x="57" y="74" text-anchor="middle" class="kn" style="fill:#33180f">2</text><rect x="78" y="10" width="30" height="78" rx="15" class="kk" style="fill:#17171c"/><text x="93" y="74" text-anchor="middle" class="kn" style="fill:#ececf2">3</text><rect x="114" y="10" width="30" height="78" rx="15" class="kk" style="fill:#a9dfe2"/><text x="129" y="74" text-anchor="middle" class="kn" style="fill:#10292d">4</text><rect x="110" y="6" width="38" height="86" rx="19" class="kr"/><rect x="150" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f3d9a0"/><text x="165" y="74" text-anchor="middle" class="kn" style="fill:#33230b">5</text><rect x="186" y="10" width="30" height="78" rx="15" class="kk" style="fill:#0b1622"/><text x="201" y="74" text-anchor="middle" class="kn" style="fill:#c4e8fb">6</text><rect x="222" y="10" width="30" height="78" rx="15" class="kk" style="fill:#d3d6df"/><text x="237" y="74" text-anchor="middle" class="kn" style="fill:#1a1d27">7</text><rect x="258" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f7cf6a"/><text x="273" y="74" text-anchor="middle" class="kn" style="fill:#33220a">8</text><rect x="294" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="309" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">9</text><rect x="330" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="345" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">10</text><rect x="366" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="381" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">11</text><rect x="402" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="417" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">12</text><rect x="438" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="453" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">13</text><rect x="474" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="489" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">14</text></svg><p>Hold its key for two seconds.</p>
+<svg class="kbd" viewBox="0 0 510 98" role="img" aria-label="Key 4 is now empty; the other pedals stay where they are"><rect x="6" y="10" width="30" height="78" rx="15" class="kk" style="fill:#bfe6cf"/><text x="21" y="74" text-anchor="middle" class="kn" style="fill:#16281f">1</text><rect x="42" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f6cfc6"/><text x="57" y="74" text-anchor="middle" class="kn" style="fill:#33180f">2</text><rect x="78" y="10" width="30" height="78" rx="15" class="kk" style="fill:#17171c"/><text x="93" y="74" text-anchor="middle" class="kn" style="fill:#ececf2">3</text><rect x="114" y="10" width="30" height="78" rx="15" class="kk gone"/><text x="129" y="74" text-anchor="middle" class="kn">4</text><rect x="150" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f3d9a0"/><text x="165" y="74" text-anchor="middle" class="kn" style="fill:#33230b">5</text><rect x="186" y="10" width="30" height="78" rx="15" class="kk" style="fill:#0b1622"/><text x="201" y="74" text-anchor="middle" class="kn" style="fill:#c4e8fb">6</text><rect x="222" y="10" width="30" height="78" rx="15" class="kk" style="fill:#d3d6df"/><text x="237" y="74" text-anchor="middle" class="kn" style="fill:#1a1d27">7</text><rect x="258" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f7cf6a"/><text x="273" y="74" text-anchor="middle" class="kn" style="fill:#33220a">8</text><rect x="294" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="309" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">9</text><rect x="330" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="345" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">10</text><rect x="366" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="381" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">11</text><rect x="402" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="417" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">12</text><rect x="438" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="453" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">13</text><rect x="474" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="489" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">14</text></svg><p>It's off, and its knobs are kept. Hold the same key again to bring it back.</p></div>
+<div><h3 class="sub">A preset, kept or taken off</h3>
+<svg class="kbd" viewBox="0 0 510 98" role="img" aria-label="Hold white key 11"><rect x="6" y="10" width="30" height="78" rx="15" class="kk" style="fill:#bfe6cf"/><text x="21" y="74" text-anchor="middle" class="kn" style="fill:#16281f">1</text><rect x="42" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f6cfc6"/><text x="57" y="74" text-anchor="middle" class="kn" style="fill:#33180f">2</text><rect x="78" y="10" width="30" height="78" rx="15" class="kk" style="fill:#17171c"/><text x="93" y="74" text-anchor="middle" class="kn" style="fill:#ececf2">3</text><rect x="114" y="10" width="30" height="78" rx="15" class="kk" style="fill:#a9dfe2"/><text x="129" y="74" text-anchor="middle" class="kn" style="fill:#10292d">4</text><rect x="150" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f3d9a0"/><text x="165" y="74" text-anchor="middle" class="kn" style="fill:#33230b">5</text><rect x="186" y="10" width="30" height="78" rx="15" class="kk" style="fill:#0b1622"/><text x="201" y="74" text-anchor="middle" class="kn" style="fill:#c4e8fb">6</text><rect x="222" y="10" width="30" height="78" rx="15" class="kk" style="fill:#d3d6df"/><text x="237" y="74" text-anchor="middle" class="kn" style="fill:#1a1d27">7</text><rect x="258" y="10" width="30" height="78" rx="15" class="kk" style="fill:#f7cf6a"/><text x="273" y="74" text-anchor="middle" class="kn" style="fill:#33220a">8</text><rect x="294" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="309" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">9</text><rect x="330" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="345" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">10</text><rect x="366" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="381" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">11</text><rect x="362" y="6" width="38" height="86" rx="19" class="kr"/><rect x="402" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="417" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">12</text><rect x="438" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="453" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">13</text><rect x="474" y="10" width="30" height="78" rx="15" class="kk" style="fill:#146c41"/><text x="489" y="74" text-anchor="middle" class="kn" style="fill:#f3ead7">14</text></svg>
+<div class="hold"><b>White keys 9 to 14</b><ol><li><i>hold 1 second</i><span>keep what is playing there</span></li><li><i>hold 4 seconds</i><span>take it off</span></li></ol></div>
+<p>If the preset was yours, the original comes back first. Hold again to empty the key.</p></div>
+</div>
+<details class="fine"><summary>What taking one off does, and the clips</summary><ul>
+  <li>All eight pedals are built into FX-1. Taking one off hides it; it doesn't free any space. New pedals come with new versions of FX-1.</li>
+  <li>The clips are a made harp played through the FX-1's own code on a computer, not a recording of an FM-1.</li>
+</ul></details>
+</section>
+<script type="application/json" id="shelf-data">{"pedals": [{"name": "Undertoad", "slug": "undertoad", "line": "A deep, sinking reverb with a wah in front of it.", "g": "#bfe6cf", "i": "#16281f", "a": "#1d6646", "t": "#dcefe0", "knobs": ["Sink", "Decay", "Wah", "Dry"], "types": null, "k": [75, 80, 38, 100]}, {"name": "Snailmale", "slug": "snailmale", "line": "Catches a chord and holds it as a drone, so you can play over it.", "g": "#f6cfc6", "i": "#33180f", "a": "#97402f", "t": "#f8e0d8", "knobs": ["Hold", "Fade", "Tone", "Dry"], "types": null, "k": [70, 100, 0, 100]}, {"name": "Man-Moth", "slug": "man-moth", "line": "Seven kinds of movement in one pedal.", "g": "#17171c", "i": "#ececf2", "a": "#2c2c35", "t": "#e2dfdc", "knobs": ["Type", "Speed", "Depth", "Dry"], "types": ["Chorus", "Flange", "Phase", "Trem", "Vibrato", "Warble", "Lo-fi"], "k": [0, 40, 60, 100]}, {"name": "Pygmalion", "slug": "pygmalion", "line": "Drive and fuzz: from warm to buzzing.", "g": "#a9dfe2", "i": "#10292d", "a": "#1b6069", "t": "#d8ecea", "knobs": ["Drive", "Fuzz", "Tone", "Dry"], "types": null, "k": [60, 45, 0, 30]}, {"name": "Newtral", "slug": "newtral", "line": "A tape echo that wears out.", "g": "#f3d9a0", "i": "#33230b", "a": "#7b4c0e", "t": "#f6e4bd", "knobs": ["Time", "Repeats", "Wear", "Dry"], "types": null, "k": [60, 50, 45, 100]}, {"name": "L-ion", "slug": "l-ion", "line": "Four synths that follow the strings you play.", "g": "#0b1622", "i": "#c4e8fb", "a": "#17547f", "t": "#d9e6ea", "knobs": ["Voice", "Glow", "Tail", "Dry"], "types": ["Organ", "Neon", "Robot", "Choir"], "k": [1, 55, 45, 60]}, {"name": "Mogpie", "slug": "mogpie", "line": "Steals bits of your playing and throws them back.", "g": "#d3d6df", "i": "#1a1d27", "a": "#3d4862", "t": "#e6e4e2", "knobs": ["Trick", "Size", "Chance", "Dry"], "types": ["Back", "Stutter", "Chirp", "All"], "k": [3, 50, 65, 80]}, {"name": "Pan", "slug": "pan", "line": "Panpipes that play along with your strings and circle your head.", "g": "#f7cf6a", "i": "#33220a", "a": "#81500a", "t": "#f8e3a8", "knobs": ["Breath", "Swell", "Circle", "Dry"], "types": null, "k": [25, 35, 35, 50]}], "presets": [{"name": "Moth at Dusk", "k": {"3": [0, 35, 55, 85], "5": [60, 45, 20, 100], "1": [30, 80, 0, 100]}, "about": "Chorus, a soft echo and a long room. It flatters almost anything.", "key": 9}, {"name": "Pan's Cave", "k": {"8": [25, 60, 35, 55], "1": [45, 85, 0, 85]}, "about": "Panpipes circling in a cave.", "key": 10}, {"name": "Choir Below", "k": {"6": [3, 45, 70, 55], "1": [60, 88, 0, 85]}, "about": "Voices answer each note from far down.", "key": 11}, {"name": "Held Breath", "k": {"2": [75, 90, -20, 100], "1": [40, 85, 0, 100]}, "about": "Catch a chord, then play over it in a big dark room.", "key": 12}, {"name": "Thief in Church", "k": {"7": [3, 45, 55, 75], "2": [60, 80, 10, 90], "1": [50, 75, 0, 90]}, "about": "Scraps of what you played, over a chord you caught.", "key": 13}, {"name": "Rust and Rain", "k": {"4": [35, 30, -15, 30], "5": [50, 35, 30, 70], "1": [45, 70, 0, 70]}, "about": "Warm drive with an echo behind it.", "key": 14}, {"name": "Under the Water", "k": {"1": [100, 90, 0, 60]}, "about": "The tail sinks a whole octave. Leave space for it.", "key": 0}, {"name": "Slow Tide", "k": {"1": [75, 85, -40, 70]}, "about": "A chord rings while the wah rocks by itself.", "key": 0}, {"name": "Old Amplifier", "k": {"3": [3, 55, 70, 100], "1": [0, 40, 0, 100]}, "about": "Tremolo in a small room.", "key": 0}, {"name": "Worn Record", "k": {"3": [6, 35, 60, 0], "5": [20, 15, 60, 100]}, "about": "A tune on a record played too often.", "key": 0}, {"name": "Seasick Harp", "k": {"3": [5, 45, 60, 0], "1": [20, 60, 0, 100]}, "about": "Everything warbles, a little out of true.", "key": 0}, {"name": "Desert Radio", "k": {"4": [40, 55, -10, 20], "5": [75, 60, 75, 90]}, "about": "A buzzing signal, and its tired repeats.", "key": 0}, {"name": "Slapback", "k": {"5": [10, 15, 20, 100]}, "about": "One quick repeat: makes one instrument sound like two.", "key": 0}, {"name": "Endless Road", "k": {"3": [2, 20, 50, 70], "5": [85, 75, 35, 90]}, "about": "A slow phaser into echoes that nearly never stop.", "key": 0}, {"name": "Full Buzz", "k": {"4": [85, 80, 10, 20]}, "about": "One string at a time. Chords turn to mush.", "key": 0}, {"name": "Glass Chapel", "k": {"6": [0, 40, 70, 30], "1": [25, 85, 0, 90]}, "about": "An organ follows your strings in a tall room.", "key": 0}, {"name": "Night Drive", "k": {"6": [1, 75, 40, 40], "5": [45, 50, 15, 100]}, "about": "Neon synth and an echo in step. Repeat a short pattern.", "key": 0}, {"name": "Robot Tide", "k": {"6": [2, 60, 50, 40], "7": [1, 40, 45, 85], "1": [35, 65, 0, 90]}, "about": "A robot that stutters, then sinks.", "key": 0}, {"name": "Backwards Bird", "k": {"7": [0, 60, 60, 80], "1": [30, 75, 0, 90]}, "about": "Bits of your tune come back the wrong way round.", "key": 0}, {"name": "Aviary", "k": {"7": [2, 30, 80, 60], "1": [15, 70, 0, 90]}, "about": "High chirps from every pluck.", "key": 0}, {"name": "Hillside", "k": {"8": [25, 20, 0, 50], "1": [10, 55, 0, 100]}, "about": "Short pipe notes in the open air. One note at a time.", "key": 0}, {"name": "Ice Pipes", "k": {"3": [0, 20, 60, 80], "8": [40, 80, 75, 30], "2": [55, 85, 20, 90], "1": [55, 90, 0, 85]}, "about": "Four at once: a wide cold pad that turns round your head.", "key": 0}, {"name": "Quack", "k": {"1": [0, 25, 50, 100]}, "about": "The wah opens on each pluck, with very little room.", "key": 0}, {"name": "Jet Harp", "k": {"3": [1, 30, 85, 60], "1": [20, 65, 0, 90]}, "about": "A flanger sweeping through every chord.", "key": 0}]}</script>
+<script src="../../../editor/link.js"></script>
+<script src="shelf.js"></script>
+<div class="pane notice" role="note"><p>The pedals are in <b>FX-1 2.0</b>. They have been played on one FM-1.
+<a href="../../../fx1/install/">Install it</a> or <a href="../../../fx1/">read about FX-1</a>.</p></div>
+</main>
+</body>
+</html>

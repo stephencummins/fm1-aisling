@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>{ const q = new URLSearchParams(location.search); if (['embed', 'clean', 'scene', 'ground', 'palette', 'demo'].some((k) => q.has(k))) location.replace('visualiser/' + location.search + location.hash) }</script>
+<title>AISLING · generative ambient for the FM-1 and the SMK-37</title>
+<meta name="description" content="AISLING is a generative ambient instrument that starts in Ireland, with harps and a flute over a held drone, and travels to Istanbul, the Punjab, Tokyo and Addis Ababa. It runs on the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1 makes an FM-1 an effects box for a computer's sound.">
+<meta property="og:title" content="AISLING · generative ambient for the FM-1 and the SMK-37">
+<meta property="og:description" content="A generative ambient instrument that starts in Ireland, for the M-VAVE FM-1 and the SMK-37 Elite, and AISLING FX-1, an FM-1 as a USB effects box.">
+<meta property="og:url" content="https://aisling.stephen8n.com/">
+<meta property="og:image" content="https://aisling.stephen8n.com/img/visualiser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* The root's own: the cover (web/home/), the news, then the three things it runs on side by side, numbered and pictured (the drawings without
+   their words: here they only tell them apart; FX-1's is a photo of an FM-1 running it), with how far each has got and
+   its pages; then the emulator, the screen, the store. The rest is the site's (web/brand/site.css), its mg-* parts */
+.ask { margin: 0; padding: 22px 22px 18px; font: 600 clamp(30px, 5vw, 58px)/.98 var(--brand-display); text-transform: uppercase; }
+.ask small { display: block; margin: 0 0 6px; font: 400 12px/1.3 var(--brand-mono); letter-spacing: .12em; color: var(--brand-rust); }
+.band { border-top: 1px solid var(--brand-rule); }
+.band .mg-head { margin-bottom: 18px; }
+.posts { margin: 14px 0 0; font: 600 22px/1.2 var(--brand-display); letter-spacing: .02em; text-transform: uppercase; }
+.posts b { color: var(--brand-green); font-weight: 600; }
+#store .mg-num, #new .mg-num, #run4 .mg-num, #app .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
+#app .how { margin: 22px 0 10px; font: 600 22px/1.1 var(--brand-display); text-transform: uppercase; }
+#app .mg-split { align-items: center; }
+.band .shot { display: block; border: 1px solid var(--brand-rule); }
+.band .shot img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+/* the tip cup, in the cover's corner: our own drawing. Steam all the time; every 14 seconds a sugar lump goes in and it wiggles */
+.cup { position: absolute; top: 14px; right: 16px; display: block; width: 64px; text-align: center; text-decoration: none; color: #f3ead7;
+       font: 400 11px/1.2 var(--brand-mono, monospace); }
+.cup svg { display: block; width: 64px; height: 64px; overflow: visible; }
+.cup:hover { color: #e9a23b; }
+.cup .mug { transform-origin: 8px 14px; animation: cup-wiggle 14s ease-in-out infinite; }
+.cup:hover .mug { animation: cup-wiggle 1.4s ease-in-out infinite; }
+.cup .steam rect { animation: cup-steam 3.2s linear infinite; opacity: 0; }
+.cup .steam rect:nth-child(2) { animation-delay: 1.1s; } .cup .steam rect:nth-child(3) { animation-delay: 2.1s; }
+.cup .lump { animation: cup-lump 14s linear infinite; opacity: 0; }
+.cup .plop { animation: cup-plop 14s linear infinite; opacity: 0; }
+@keyframes cup-wiggle { 0%, 52%, 64%, 100% { transform: rotate(0); } 54% { transform: rotate(-7deg); } 57% { transform: rotate(6deg); }
+                        60% { transform: rotate(-4deg); } 62% { transform: rotate(2deg); } }
+@keyframes cup-steam { 0% { transform: translateY(1px); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-4px); opacity: 0; } }
+@keyframes cup-lump { 0%, 44% { transform: translateY(-7px); opacity: 0; } 45% { transform: translateY(-7px); opacity: 1; }
+                      51% { transform: translateY(0); opacity: 1; } 52%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes cup-plop { 0%, 51% { transform: translateY(0); opacity: 0; } 52% { opacity: 1; } 55% { transform: translateY(-2px); opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cup .mug, .cup .lump, .cup .plop, .cup .steam rect { animation: none; } .cup .steam rect { opacity: .6; } }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--brand-rule); }
+.part { display: flex; flex-direction: column; min-width: 0; background: var(--brand-ground); }
+.part > a { display: block; flex: 1; padding: 16px 16px 12px; color: var(--brand-ink); text-decoration: none; }
+.part > a:hover { background: var(--brand-strip); color: var(--brand-ink); }
+.part > a:focus-visible { outline-offset: -3px; }
+.pic { height: 168px; margin: 0 0 14px; }
+.pic svg { display: block; width: 100%; height: 100%; }
+.pic svg text { display: none; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pic img.photo { object-fit: cover; }
+.part .mg-num { margin: 0 0 14px; font-size: clamp(60px, 7vw, 92px); -webkit-text-stroke-width: 1.5px; }
+.part h2 { margin: 0 0 6px; font: 600 clamp(30px, 3vw, 38px)/1 var(--brand-display); letter-spacing: .04em; text-transform: uppercase; }
+.part > a:hover h2 { color: var(--brand-green); }
+.state { margin: 0 0 8px; font-size: 12px; letter-spacing: .03em; color: var(--brand-rust); }
+.state.out { color: var(--brand-green); }
+.does { margin: 0; font-size: 13px; }
+.part ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0 16px 16px; }
+p.small { margin: 0; color: var(--brand-muted); font-size: 12.5px; }
+/* the store's skins, each on the case it suits best: the store's own pictures, in web/brand/skins/ */
+.skins { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 14px 0 0; padding: 0; }
+.skins a { display: block; text-decoration: none; color: inherit; }
+.skins img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 382; border-radius: 6px; background: var(--brand-line, #ddd);
+  transition: transform .15s ease; }
+.skins a:hover img, .skins a:focus-visible img { transform: translateY(-3px) rotate(-1deg); }
+.skins span { display: block; margin-top: 6px; font: 400 12px/1.2 var(--brand-mono, monospace); color: var(--brand-muted); }
+@media (max-width: 59.99rem) { .skins { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 29.99rem) { .skins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .skins img { transition: none; } .skins a:hover img, .skins a:focus-visible img { transform: none; } }
+/* narrower: one under another, the drawing beside the words; a phone: the drawing above them */
+@media (max-width: 59.99rem) {
+  .parts { grid-template-columns: minmax(0, 1fr); }
+  .part > a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 20px; align-content: start; }
+  .part > a > * { grid-column: 2; }
+  .part > a > .pic { grid-column: 1; grid-row: 1 / span 4; height: 150px; margin: 0; align-self: center; }
+}
+@media (max-width: 29.99rem) {
+  .part > a { display: block; }
+  .part > a > .pic { height: 130px; margin: 0 0 12px; }
+  .cup { width: 48px; top: 10px; right: 10px; } .cup svg { width: 48px; height: 48px; }
+}
+/* The root's cover: AISLING's emulator (emu/?stage, the firmware itself) lying tilted behind the name; as the page is
+   scrolled it comes up flat and can be played. The newest notes are on a strip along its foot, in the first screenful
+   and for as long as the cover is. Without scripts, on a narrow or short window, or where less motion is asked for, it
+   is a plain cover with the FM-1 under the words (hero.js adds .live for the rest).
+   The tilted FM-1 is a model in 3D (fm1-3d.js), which the emulator takes over from once it lies flat (.model); where
+   the browser has no WebGL it is the emulator's page itself, tilted.
+   The idea of a landing page that scrolls into the playable device is FREITAKT's (github.com/StripedBear/freitakt);
+   the code and the drawing here are AISLING's own. */
+.hero { position: relative; margin: 0 -16px; background: #1c1610; color: #f3ead7; }
+.hero a:focus-visible, .hero button:focus-visible { outline-color: #f3ead7; }
+.hero-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.hero-quilt { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.hero-in { position: relative; box-sizing: border-box; width: 100%; max-width: calc(var(--brand-bench) + 32px); margin: 0 auto; padding: 34px 16px 26px; }
+.hero h1 { margin: 0; font: 600 clamp(72px, 13vw, 176px)/.84 var(--brand-display); letter-spacing: .01em; text-transform: uppercase; }
+.hero-gloss { margin: 14px 0 0; font-size: 12.5px; letter-spacing: .04em; color: #d6c7a9; }
+.hero-deck { margin: 26px 0 0; max-width: 25ch; font: 600 clamp(20px, 2.1vw, 27px)/1.2 var(--brand-display); letter-spacing: .01em; }
+.hero-go { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+.hero a.btn, .hero button.btn { min-height: 44px; padding: 8px 18px; font-size: 14px; background: #1c1610; color: #f3ead7; border-color: #8d7f66; }
+.hero a.btn:hover, .hero button.btn:hover { border-color: #f3ead7; color: #f3ead7; }
+.hero a.btn.go { background: #f3ead7; border-color: #f3ead7; color: #1c1610; }
+.hero a.btn.go:hover { background: #fff; color: #1c1610; }
+.hero .cup { z-index: 3; box-sizing: border-box; width: 72px; padding: 6px 4px 7px; background: #146c41; }
+.hero .cup svg { width: 52px; height: 52px; margin: 0 auto; }
+/* the FM-1: the emulator's page in a frame, with an edge under it for when it lies at an angle */
+.hero-scene { position: relative; width: min(1040px, 100% - 32px); margin: 0 auto 22px; }
+.hero-fm1 { position: relative; aspect-ratio: 1615 / 965; }
+.hero-fm1 iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .6s; color-scheme: light; }
+.hero-fm1.ready iframe { opacity: 1; }
+.hero-edge { display: none; }
+.hero-play { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; margin: 0; padding: 0 16px 16px;
+             font-size: 12.5px; color: #d6c7a9; text-align: center; }
+.hero-play a { color: #f3ead7; }
+/* the newest notes */
+.hero-news { position: relative; z-index: 2; background: #f3ead7; color: #2b2219; }
+.hero-news ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; max-width: var(--brand-bench); margin: 0 auto; padding: 0; list-style: none;
+                border: solid var(--brand-rule); border-width: 0 1px; }
+.hero-news li + li { border-left: 1px solid var(--brand-rule); }
+.hero-news a { display: block; box-sizing: border-box; height: 100%; padding: 12px 16px 11px; color: inherit; text-decoration: none; }
+.hero-news a:hover { background: var(--brand-strip); }
+.hero-news a:focus-visible { outline-color: #2b2219; outline-offset: -3px; }
+.hero-news small { display: block; font: 400 12px/1.4 var(--brand-mono); letter-spacing: .02em; color: var(--brand-rust); }
+.hero-news b { display: block; margin-top: 3px; font: 600 20px/1.12 var(--brand-display); letter-spacing: .01em; }
+.hero-news .all a { display: flex; flex-direction: column; justify-content: center; padding-inline: 20px; background: var(--brand-green); color: #fbf6eb; }
+.hero-news .all a:hover { background: #0f5332; }
+.hero-news .all small { color: #fbf6eb; }
+/* from anywhere on the page: back to the top (once the cover is out of sight), and the sound off */
+.hero-dock { position: fixed; right: 16px; bottom: 16px; z-index: 19; display: flex; gap: 8px; }
+.hero-dock.over { bottom: calc(var(--strip, 66px) + 12px); }
+.hero-dock [hidden] { display: none !important; }
+.hero .hero-dock .btn { padding: 8px 16px; border-color: #f3ead7; }
+/* every note, a line each, newest first */
+.news { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--brand-rule); }
+.news li { border-bottom: 1px solid var(--brand-rule); }
+.news a { display: grid; grid-template-columns: 15rem minmax(0, 20rem) minmax(0, 1fr); gap: 2px 20px; align-items: baseline; padding: 10px 8px; color: inherit; text-decoration: none; }
+.news a:hover { background: var(--brand-strip); }
+.news small { font: 400 12.5px/1.4 var(--brand-mono); color: var(--brand-rust); }
+.news b { font: 600 20px/1.15 var(--brand-display); }
+.news span { font-size: 13px; color: var(--brand-muted); }
+#news .mg-num { font-size: clamp(56px, 8vw, 104px); text-transform: uppercase; }
+@media (max-width: 59.99rem) {
+  .news a { grid-template-columns: minmax(0, 1fr); }
+  .hero-news ul { grid-template-columns: minmax(0, 1fr); }
+  .hero-news li + li { border-left: 0; border-top: 1px solid var(--brand-rule); }
+  .hero-news a { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 16px; }
+  .hero-news b { margin: 0; font-size: 18px; }
+  .hero-news .all a { display: grid; padding: 11px 16px; }
+  .hero-quilt { opacity: .5; }
+}
+/* not live: the words, the news, then the FM-1 */
+.hero:not(.live) .hero-floor { display: contents; }
+.hero:not(.live) .hero-news { order: 1; }
+.hero:not(.live) .hero-scene { order: 2; margin-top: 26px; }
+.hero:not(.live) .hero-play { order: 3; }
+/* live: the cover stays put while the page scrolls through it, and the FM-1 rises with it (hero.js sets its pose) */
+.hero.live { height: calc((100vh - var(--brand-bar)) * 1.9); }
+.hero.live .hero-stage { position: sticky; top: var(--brand-bar); height: calc(100vh - var(--brand-bar)); }
+.hero.live .hero-floor { position: relative; flex: 1; min-height: 0; }
+.hero.live .hero-in { position: absolute; z-index: 1; inset: 0; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.hero.live .hero-in > * { pointer-events: auto; align-self: flex-start; }
+.hero.live h1 { font-size: clamp(88px, 9.6vw, 150px); }
+.hero.live .hero-deck { max-width: 22ch; }
+.hero.live .hero-gloss { max-width: 26ch; }
+.hero.live .hero-in.gone { visibility: hidden; }
+.hero.live .hero-scene { position: absolute; inset: 0; width: auto; margin: 0; perspective: 1900px; }
+.hero.live .hero-fm1 { position: absolute; left: 50%; top: 50%; width: var(--fm1-w, 800px); transform-style: preserve-3d; will-change: transform; }
+.hero.live .hero-edge { position: absolute; inset: 0; display: block; transform-style: preserve-3d; pointer-events: none; }
+.hero.live .hero-edge i { position: absolute; inset: 0; border-radius: 5.9% / 9.8%; background: #6d382e; }
+.hero.live .hero-edge i:last-child { background: #0d0a07; filter: blur(34px); opacity: .85; }
+.hero.live .hero-play { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 12px; }
+.hero.live .hero-play:not(.up) { visibility: hidden; }
+/* the model: over the whole cover's floor, under the words */
+.hero-hint { display: none; }
+.hero.waits .hero-fm1 { visibility: hidden; }
+.hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; animation: hero-3d .7s; }
+@keyframes hero-3d { from { opacity: 0; } }
+.hero:not(.live) .hero-3d { display: none; }
+.hero.live.model .hero-edge i:not(:last-child) { display: none; }
+.hero.live.model .hero-fm1:not(.flat) { pointer-events: none; }
+.hero.live.model .hero-hint { position: absolute; right: 24px; bottom: 14px; z-index: 1; display: block; margin: 0; font-size: 12.5px; color: #d6c7a9; pointer-events: none; }
+@media print { .hero-dock, .hero-scene, .hero-play, .hero-quilt { display: none; } }
+</style>
+<link rel="canonical" href="https://aisling.stephen8n.com/">
+<meta name="theme-color" content="#f3ead7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/BarlowSemiCondensed-SemiBold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/IBMPlexMono-Regular.woff2">
+<link rel="stylesheet" href="site.css">
+<script src="wall.js" defer></script>
+</head>
+<body>
+<div class="wall" data-art="aisling" aria-hidden="true"></div>
+<div class="sitebar"><div class="sitebar-in">
+<a class="sitebar-home" href="./" title="AISLING: the FM-1, FX-1, SMK-37 and VOXBOX" aria-current="page"><img class="sitebar-mark" src="mark.png" width="30" height="30" alt=""><span class="sitebar-name">AISLING</span><span class="sitebar-by">by CÚ_STE</span></a>
+<nav class="sitebar-kit" aria-label="AISLING for"><details class="sitebar-group sitebar-parts here" name="sitebar"><summary>AISLING</summary><div class="sitebar-menu"><a href="fm1/">FM-1<small>AISLING on the M-VAVE FM-1</small></a><a href="smk37/">SMK-37<small>AISLING on the M-VAVE SMK-37 Elite</small></a><a href="voxbox/">VOXBOX<small>A touch screen beside the FM-1, a kit</small></a></div></details><a href="fx1/" title="AISLING FX-1: an FM-1 as an effects box">FX-1</a><a href="https://sesh.stephen8n.com/" title="SESH: FM-1s and an SMK-37 playing together as a session band">SESH</a><a href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser">GNOMES</a><details class="sitebar-group sitebar-parts" name="sitebar"><summary>OTHERS</summary><div class="sitebar-menu"><a href="https://lofm.stephen8n.com/">LO-FM<small>A lofi record player for the FM-1</small></a><a href="https://zodiac.stephen8n.com/">ZODIAC<small>Twelve signs that play themselves, for the FM-1</small></a><a href="https://drover.stephen8n.com/">DROVER<small>A generative sequencer, for VIBE FM</small></a></div></details></nav>
+<nav class="sitebar-nav" aria-label="AISLING's pages"><a href="https://store.stephen8n.com/" title="Skins and decals for the FM-1, printed and die-cut, and the gear that goes with it">store</a><a href="emu/?app" title="AISLING as an app on a phone: full screen, from the home screen, with no connection">app</a><a href="support/" title="Back an FM-1 up, switch its firmware, and bring one back that won't start: M-Flasher and m-bootloader">support</a><details class="sitebar-group" name="sitebar"><summary>kit</summary><div class="sitebar-menu"><a href="https://gear.stephen8n.com/">gear<small>What plugs into an FM-1 running AISLING, and how: keyboards, cables, power, cases</small></a><a href="https://store.stephen8n.com/diy/">make a skin<small>How to make your own skin for the FM-1 at home: what to buy, and how to print and cut it</small></a><a href="https://store.stephen8n.com/shirt/">t-shirt or poster<small>A free drawing of the FM-1 taken apart, to print on a t-shirt or as a poster</small></a></div></details><details class="sitebar-group" name="sitebar"><summary>more</summary><div class="sitebar-menu wide"><a href="https://seer.stephen8n.com/">seer<small>The Flash Seer: a fortune cabinet that asks strange questions and deals the FM-1 firmware you should flash</small></a><a href="https://lofm.stephen8n.com/">lo-fm<small>Lo-FM: another FM-1 firmware, a lofi record player: worn records to wear down and cut up, from its record store</small></a><a href="https://youtu.be/3aUARUvwT_Y">video<small>A short film of AISLING and its visualiser, on YouTube</small></a><a href="https://github.com/stephencummins/fm1-aisling">source<small>The code, on GitHub</small></a><a href="https://www.stephen8n.com">stephen8n<small>Stephen Cummins's other things</small></a></div></details></nav>
+</div></div>
+<main>
+<div class="hero" id="hero">
+<div class="hero-stage">
+<canvas class="hero-quilt" width="1" height="1" aria-hidden="true"></canvas>
+<div class="hero-floor">
+<div class="hero-in" id="hero-words">
+<h1>Aisling</h1>
+<p class="hero-gloss">Said ASH-ling: Irish for a dream or a vision.</p>
+<p class="hero-deck">Music that plays itself. It starts in Ireland, with harps and a flute over a held drone, then travels to Istanbul, the Punjab, Tokyo and Addis Ababa.</p>
+<p class="hero-go"><a class="btn go" id="hero-go" href="emu/">Play it here</a><a class="btn" href="install/">Install 1.13.1</a></p>
+</div>
+<div class="hero-scene"><div class="hero-fm1" id="hero-fm1"><div class="hero-edge" aria-hidden="true"></div></div></div>
+<p class="hero-hint" id="hero-hint" aria-hidden="true">Drag to turn it. Scroll to play it.</p>
+<p class="hero-play" id="hero-play"><span>The FM-1's own firmware, running in this page. Drag a knob; tap a key.</span><a href="emu/">Full emulator, and how to play it</a></p>
+<a class="cup" href="https://ko-fi.com/stejcu" title="Love my firmware? Tip me on Ko-fi">
+<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+<g class="steam" fill="#5b4a3a"><rect x="5" y="2" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="9" y="2" width="1" height="2"/></g>
+<rect class="lump" x="7" y="4" width="2" height="2" fill="#fff" stroke="#2b2219" stroke-width=".4"/>
+<g class="plop" fill="#8c3510"><rect x="5" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/></g>
+<g class="mug">
+<rect x="2" y="14" width="11" height="1" fill="#2b2219"/><rect x="3" y="13" width="9" height="1" fill="#d9ccb1"/>
+<rect x="3" y="6" width="9" height="7" fill="#2b2219"/><rect x="4" y="7" width="7" height="5" fill="#fff8ea"/>
+<rect x="4" y="7" width="7" height="1" fill="#8c3510"/><rect x="4" y="10" width="7" height="1" fill="#146c41"/>
+<rect x="12" y="7" width="2" height="1" fill="#2b2219"/><rect x="14" y="8" width="1" height="2" fill="#2b2219"/><rect x="12" y="10" width="2" height="1" fill="#2b2219"/>
+</g></svg>tip me</a>
+</div>
+<nav class="hero-news" aria-label="What's new"><ul>
+<li><a href="#v1131"><small>AISLING 1.13.1</small> <b>A new look</b></a></li>
+<li><a href="#v113"><small>AISLING 1.13</small> <b>Late night in Addis</b></a></li>
+<li><a href="#v112"><small>AISLING 1.12</small> <b>A year on the veranda</b></a></li>
+<li class="all"><a href="#news"><small>what's new</small> <b>All 19</b></a></li>
+</ul></nav>
+</div>
+<div class="hero-dock" id="hero-dock"><a class="btn" id="hero-top" href="#top" hidden>Back to top</a><button class="btn" id="hero-mute" type="button" hidden>Mute AISLING</button></div>
+</div>
+
+<div class="bench">
+<div class="strip">
+<p class="lab"><b>aisling</b> · generative ambient, from Ireland outwards, for M-VAVE's FM-1 and SMK-37 Elite</p>
+<p class="lab">by CÚ_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a><a class="gnome" href="https://gnomes.stephen8n.com/" title="The gnomes: small music tools in the browser" style="border:0;text-decoration:none"><svg width="15" height="19" viewBox="5 2 22 27" role="img" aria-label="The gnomes" style="margin:-4px 0 -4px 7px;vertical-align:-4px"><path d="M7.4 19.4A8.6 8.6 0 0 1 24.6 19.4A8.6 8.6 0 0 1 18.6 27.6L16 24.6L13.4 27.6A8.6 8.6 0 0 1 7.4 19.4z" fill="#fff" stroke="#a99f8e"/><path d="M5.4 18.6L14.5 4.2Q16 2.7 17.5 4.2L26.6 18.6z" fill="#14603f"/><circle cx="16" cy="18.4" r="3.5" fill="#ff4b00"/></svg></a></p>
+</div>
+
+<section class="mg-feat" id="news" aria-labelledby="newsh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">News</div>
+<div><p class="mg-kick">Newest first</p><h2 id="newsh">What's new</h2></div></div>
+<ul class="news">
+<li><a href="#v1131"><small>AISLING 1.13.1<br>December 2026</small><b>A new look</b><span>The squares behind this website are behind AISLING's screen now, and the pieces that play a koto show one.</span></a></li>
+<li><a href="#v113"><small>AISLING 1.13<br>December 2026</small><b>Late night in Addis</b><span>Sing over it: AISLING takes a microphone.</span></a></li>
+<li><a href="#v112"><small>AISLING 1.12<br>December 2026</small><b>A year on the veranda</b><span>AISLING plays Japanese music too: a koto, a shamisen, a bamboo flute and a big festival drum, and a new pack of eight pieces, Engawa.</span></a></li>
+<li><a href="#v111"><small>AISLING 1.11<br>December 2026</small><b>Three traditions</b><span>AISLING's Irish music, now with Turkish and Punjabi: a darbuka and the makams, a dhol and a tumbi, a bar of nine, and two new packs.</span></a></li>
+<li><a href="#v110"><small>AISLING 1.10<br>December 2026</small><b>The table's mixer</b><span>An SMK-37 Elite that leads a session now mixes it: a fader for each musician, and a pint for each on the page.</span></a></li>
+<li><a href="#v191"><small>AISLING 1.9.1<br>December 2026</small><b>Wind Chimes</b><span>A wind chime on the gable, tuned to the piece and struck as the wind gusts.</span></a></li>
+<li><a href="#sesh"><small>AISLING 1.9<br>December 2026</small><b>SESH: a session of FM-1s</b><span>Two or more FM-1s, or an FM-1 and an SMK-37 Elite, play together like musicians at a session.</span></a></li>
+<li><a href="#v182"><small>AISLING 1.8.2<br>December 2026</small><b>The screen is a harp</b><span>The main screen, drawn again around a harp.</span></a></li>
+<li><a href="#v18"><small>AISLING 1.8<br>December 2026</small><b>New screens, and Still Air</b><span>The FM-1's screen, redrawn in green, white and orange with dark blue.</span></a></li>
+<li><a href="#desk"><small>VOXBOX build 32<br>December 2026</small><b>A desk clock, between tunes</b><span>Left plugged into a Mac, the VOXBOX now shows the time, the weather and your own numbers, in six looks that move.</span></a></li>
+<li><a href="#profiles"><small>VOXBOX build 30<br>December 2026</small><b>Any firmware, from one text file</b><span>The VOXBOX can now play any FM-1 firmware, not only AISLING.</span></a></li>
+<li><a href="#lofm"><small>Lo-FM 0.5.0<br>December 2026</small><b>Three traditions, four new instruments</b><span>Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: a lofi record player.</span></a></li>
+<li><a href="#run4"><small>AISLING 1.7<br>November 2026</small><b>The FM-1 plays RUN4</b><span>Tap OCT− and OCT+ together and the FM-1 becomes a controller for RUN4 – Tape &amp; Texture Machine on an iPad, down one USB cable.</span></a></li>
+<li><a href="#rec"><small>works with AISLING as it is<br>November 2026</small><b>Record what you play, as notes</b><span>AISLING sends every note it plays out of the FM-1's USB socket, each layer on its own channel.</span></a></li>
+<li><a href="#new"><small>AISLING 1.6<br>November 2026</small><b>Sounds of your own</b><span>A piece in a sound pack can now bring a sound the FM-1 never had: a Patch, for the drone, the harps or the flute.</span></a></li>
+<li><a href="#loader"><small>VOXBOX<br>November 2026</small><b>Firmware from a card</b><span>The VOXBOX, the touch screen kit beside the FM-1, now puts firmware on it from a microSD card.</span></a></li>
+<li><a href="#vibe"><small>AISLING for VIBE FM 1.7<br>November 2026</small><b>Sound packs, Patch, and play it from your DAW</b><span>AISLING also runs with no FM-1, as a firmware for The Firmware Hub's VIBE FM: in its plugin and in its Playground.</span></a></li>
+<li><a href="#zodiac"><small>Zodiac 1.0<br>November 2026</small><b>Switch it on and it plays</b><span>Zodiac is a second firmware for the FM-1, separate from AISLING.</span></a></li>
+<li><a href="#app"><small>AISLING<br>November 2026</small><b>Aisling, as an app on your phone</b><span>The whole instrument, full screen, from your home screen.</span></a></li>
+</ul>
+</section>
+
+<section class="mg-feat band store" id="store" aria-labelledby="storeh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Store</div>
+<div><p class="mg-kick">The store · open now</p><h2 id="storeh">Skins for the FM-1</h2></div></div>
+<p class="mg-stand">Vinyl skins and decals, printed and die-cut, <em>for any case colour and any firmware</em>, with the gear that goes with it.</p>
+<p class="posts">Posted to <b>the UK</b>, <b>the US</b> and <b>20 EU countries</b></p>
+<ul class="skins">
+<li><a href="https://store.stephen8n.com/#p-swatch"><img src="skins/swatch.webp" width="640" height="382" loading="lazy" alt="The Swatch skin on a cool grey FM-1"><span>Swatch</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-flightdeck"><img src="skins/flightdeck.webp" width="640" height="382" loading="lazy" alt="The Flight Deck skin on a cool grey FM-1"><span>Flight Deck</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-kinetic"><img src="skins/kinetic.webp" width="640" height="382" loading="lazy" alt="The Kinetic skin on a cool grey FM-1"><span>Kinetic</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-map"><img src="skins/map.webp" width="640" height="382" loading="lazy" alt="The Map skin on a white-blue FM-1"><span>Map</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-neonrain"><img src="skins/neonrain.webp" width="640" height="382" loading="lazy" alt="The Neon Rain skin on a black FM-1"><span>Neon Rain</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-synthwave"><img src="skins/synthwave.webp" width="640" height="382" loading="lazy" alt="The Synthwave skin on a black FM-1"><span>Synthwave</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-ticker"><img src="skins/ticker.webp" width="640" height="382" loading="lazy" alt="The Ticker skin on a black FM-1"><span>Ticker</span></a></li>
+<li><a href="https://store.stephen8n.com/#p-brush"><img src="skins/brush.webp" width="640" height="382" loading="lazy" alt="The Brush skin on a black and green FM-1"><span>Brush</span></a></li>
+</ul>
+<p class="mg-go" style="margin:18px 0 8px"><a class="btn go big" href="https://store.stephen8n.com/">Look around the store</a></p>
+<p class="mg-small">Or wear one: <a href="https://store.stephen8n.com/shirt/">the FM-1 t-shirt drawing</a> is free to download and print.</p>
+<p class="mg-small">Open since 27 November 2026. £14.99 a skin. Postage, per order: free in the UK, £6.99 to the US, £7.99 to the EU.</p>
+</section>
+
+<section class="mg-feat band" id="v1131" aria-labelledby="v1131h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.13.1</div>
+<div><p class="mg-kick">What's new · AISLING 1.13.1 · December 2026</p><h2 id="v1131h">A new look</h2></div></div>
+<p class="mg-stand">The squares behind this website are behind AISLING's screen now, and the pieces that play a <em>koto</em> show one.</p>
+<ul>
+<li><b>Squares behind the pages.</b> Faint ones, in each pack's own colours. Every piece lays them out differently.</li>
+<li><b>A koto on the screen.</b> It takes the harp's place in all eight pieces of the <a href="packs/#engawa">Engawa pack</a>, with a string for each layer.</li>
+</ul>
+<figure class="shot" style="margin:1rem 0 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px">
+<img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen in Carolan: the harp over faint squares of heather and green" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-koto.png" width="240" height="240" loading="lazy" alt="The main screen in an Engawa piece: a koto stood on end with five coloured strings, over faint squares of pink, green and lilac on a light screen" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1;padding:0 8px 8px">Carolan, and Hanami from the Engawa pack, from the emulator.</figcaption>
+</figure>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a></p>
+<p class="mg-small">Nothing in the sound has changed. Your saved pieces and your pack stay. The SMK-37 Elite has 1.13.1 too, on <a href="smk37/">its own page</a>.</p>
+</section>
+
+<section class="mg-feat band" id="v113" aria-labelledby="v113h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.13</div>
+<div><p class="mg-kick">What's new · AISLING 1.13 · December 2026</p><h2 id="v113h">Late night in Addis</h2></div></div>
+<p class="mg-stand">Sing over it: AISLING takes a <em>microphone</em>. It plays music from <em>Addis Ababa</em> too, with a vibraphone, congas and a new pack of eight pieces. And there are gnomes in the quilt.</p>
+<ul>
+<li><b>A microphone.</b> A voice or an instrument over the piece, through its echo and reverb. It plugs into a USB sound card, and the card, with a charger, into the FM-1. <a href="manual/#a-microphone">How to connect it</a>. If yours is Teenage Engineering's fx-mic, <a href="https://gnomes.stephen8n.com/mic/">Mic Gnome</a> makes its effects.</li>
+<li><b>The Vibes.</b> A vibraphone on the Lead and on the Sequence. The notes ring on over each other, with the slow sway of its motor.</li>
+<li><b>The Tumbao.</b> A pair of congas on Sequence 2, and a plucked bass going round under them.</li>
+<li><b>A xylophone on the screen.</b> While the congas play it takes the harp's place, a bar for each layer.</li>
+<li><b>Two Ethiopian scales.</b> Bati and Anchihoye, on the Key page.</li>
+<li><b>The Addis pack.</b> Four pieces by day, Rain on Tin, Buna, Adey Abeba and Merkato, and four by night: Entoto, Abay, Last Taxi and “Piassa, Late”.</li>
+<li><b>Gnomes in the quilt.</b> Leave the Aisling page alone for 20 seconds and see who turns up. The <a href="https://gnomes.stephen8n.com/">other gnomes</a> are small music tools in the browser.</li>
+</ul>
+<figure class="shot" style="margin:1rem 0 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px">
+<img src="img/screen-xylophone.png" width="240" height="240" loading="lazy" alt="The main screen in Merkato: a xylophone with five coloured bars and two mallets, and the chord Bm9" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-quilt.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, about half of them gnomes in pointed hats" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1;padding:0 8px 8px">The xylophone and the gnomes, from the emulator.</figcaption>
+</figure>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="packs/#addis">Hear Addis</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.13 too, without the microphone, on <a href="smk37/">its own page</a>. Addis was made by an outsider to the music, every tune is new, and its scales came at second hand: corrections from Ethiopian musicians and listeners are very welcome.</p>
+</section>
+
+<section class="mg-feat band" id="v112" aria-labelledby="v112h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.12</div>
+<div><p class="mg-kick">What's new · AISLING 1.12 · December 2026</p><h2 id="v112h">A year on the veranda</h2></div></div>
+<p class="mg-stand">AISLING plays <em>Japanese</em> music too: a koto, a shamisen, a bamboo flute and a big festival drum, and a new pack of eight pieces, Engawa.</p>
+<ul>
+<li><b>The Koto.</b> The long Japanese zither on the Sequence. Tap a key for one string, or hold it and the string bends, rolls and sweeps as a player's hands would.</li>
+<li><b>The Shamisen.</b> Three strings and a big plectrum: short, dry, with a slap.</li>
+<li><b>The Taiko.</b> A deep don and a dry ka on Sequence 2, and a festival beat, T. Matsuri.</li>
+<li><b>The Shakuhachi.</b> A bamboo flute on the Lead: each note slides up into place, breathy, then wavers as you hold it.</li>
+<li><b>Two five-note scales.</b> Miyako and Hirajoshi, on the Key page.</li>
+<li><b>The Engawa pack.</b> A year in eight pieces: Asagiri, Hanami, Fūrin, Matsuri, Yūdachi, Tsukimi, Kitakaze and Yuki.</li>
+<li><b>A crate of records.</b> Flick through the packs, each in its own colours, with a picture for every piece.</li>
+</ul>
+<p class="mg-go"><a class="btn" href="packs/#engawa">Hear Engawa</a> <a class="btn" href="https://sesh.stephen8n.com/?room=japanese">The pavilion at SESH</a></p>
+<p class="mg-small">An engawa is the veranda along the side of a Japanese house. Your saved pieces and your pack stay. The SMK-37 Elite has 1.12 too, on <a href="smk37/">its own page</a>. Engawa was made by an outsider to the music, and every tune is new: corrections from Japanese musicians and listeners are very welcome.</p>
+</section>
+
+<section class="mg-feat band" id="v111" aria-labelledby="v111h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.11</div>
+<div><p class="mg-kick">What's new · AISLING 1.11 · December 2026</p><h2 id="v111h">Three traditions</h2></div></div>
+<p class="mg-stand">AISLING's Irish music, now with <em>Turkish</em> and <em>Punjabi</em>: a darbuka and the makams, a dhol and a tumbi, a bar of nine, and two new packs.</p>
+<ul>
+<li><b>The Darbuka.</b> The goblet drum of Turkish pop on Sequence 2, made from a real one's sound: a round dum, a ringing tek. It plays Düyek and Sofyan, and a kanun takes the harp's place on the screen.</li>
+<li><b>The makams.</b> Hicaz, the harmonic minor, and Rast and Uşşak with their notes tuned between the piano's, as they are played.</li>
+<li><b>A bar of nine.</b> Aksak, the limping two-two-two-three, on a new Bar &amp; Just page, with just intonation against the drone.</li>
+<li><b>Rolls.</b> Hold a key on the drum and it rolls quietly under the music.</li>
+<li><b>The Bosphorus pack.</b> Galata, Taksim, Bebek, Moda, Balat, Pera, Cihangir and Marmara.</li>
+<li><b>The Dhol and the Tumbi.</b> The barrel drum of bhangra, playing the swung chaal, with a dhol on the screen; and the bright one-string tumbi, picking its notes three times.</li>
+<li><b>The Mela pack.</b> Mela, Akhara, Pind, Saun, Lohri, Mahiya, Chann and Supna.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="packs/">Hear Bosphorus and Mela</a> <a class="btn" href="https://sesh.stephen8n.com/">The tea house and the rooftop at SESH</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The SMK-37 Elite has 1.11 too, on <a href="smk37/">its own page</a>. Checked by Turkish musicians and listeners: thanks to kingstannis, and hrs and their musician friend. Mela was made by an outsider to the music: corrections from Punjabi musicians and listeners are very welcome.</p>
+</section>
+
+<section class="mg-feat band" id="v110" aria-labelledby="v110h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.10</div>
+<div><p class="mg-kick">What's new · AISLING 1.10 · December 2026</p><h2 id="v110h">The table's mixer</h2></div></div>
+<p class="mg-stand">An SMK-37 Elite that leads a session now <em>mixes it</em>: a fader for each musician, and a pint for each on the page.</p>
+<ul>
+<li><b>Faders for the band.</b> When an Elite leads at SESH, its four faders set how loud the others play, and K1 sets its own level.</li>
+<li><b>A pint each.</b> The SESH page shows every volume as a pint of stout under its musician: the fuller the glass, the louder they play. Drag a pint, or move a fader; they stay in step.</li>
+<li><b>A slower quilt.</b> On the FM-1 and the Elite, the quilt now comes up after twenty seconds untouched, where it was ten.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The faders are the SMK-37 Elite's, on <a href="smk37/">its own page</a>; the FM-1's 1.10 is the slower quilt.</p>
+</section>
+
+<section class="mg-feat band" id="v191" aria-labelledby="v191h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.9.1</div>
+<div><p class="mg-kick">What's new · AISLING 1.9.1 · December 2026</p><h2 id="v191h">Wind Chimes</h2></div></div>
+<p class="mg-stand">A <em>wind chime on the gable</em>, tuned to the piece and struck as the wind gusts. And a third sound pack: eight sparse pieces built around it.</p>
+<ul>
+<li><b>Chimes, on any piece.</b> A tenth Atmosphere, after Curlew. Its knobs set how long the tubes ring, how bright they are, how hard the wind blows and how quickly the gusts come and go.</li>
+<li><b>The Wind Chimes pack.</b> Gable End, Porch Light, Bamboo, Storm Coming, Temple Bell, Harbour Wind, Lullaby and Night Garden. It needs 1.9.1.</li>
+<li><b>A Bouzouki in time.</b> At a session, hold a key and it plays TU-tu-tu on every beat with the lead. Press on the beat and that is the first of the three. Its paired strings chorus now, as a real one's do.</li>
+<li><b>Harp notes that ring on.</b> A note you hold is no longer cut short by the pattern under it.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="packs/">Hear Wind Chimes</a></p>
+<p class="mg-small">Your saved pieces and your pack stay. The FM-1 holds one pack at a time. The SMK-37 Elite has 1.9.1 too, on <a href="smk37/">its own page</a>.</p>
+</section>
+
+<section class="mg-feat band" id="sesh" aria-labelledby="seshh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.9</div>
+<div><p class="mg-kick">Also new · AISLING 1.9 · December 2026</p><h2 id="seshh">SESH: a session of FM-1s</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">Two or more FM-1s, or an FM-1 and an SMK-37 Elite, <em>play together like musicians at a session</em>. One leads; the others follow its chords and beat, each as its own instrument.</p>
+<ul>
+<li><b>A pub on the page.</b> Plug them into one computer, open <a href="https://sesh.stephen8n.com/">the SESH page</a> in Chrome or Edge and seat each one as a musician: a harp, a fiddle, a bouzouki, a bodhrán, pipes or a whistle.</li>
+<li><b>Solos.</b> Play a follower's keys and the tune is theirs; the lead takes it back two bars after they stop.</li>
+<li><b>A bodhrán that plays like a person.</b> Low strokes on and ahead of the beat, light ones between, a tap on the rim, a swish of the hand, a reel's or a jig's. On one FM-1 too: Sequence 2's ALGORITHM, past Patch, Bodh Reel and Bodh Jig.</li>
+<li><b>A softer Fiddle.</b> Less bow hiss, a gentle top cut.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="https://sesh.stephen8n.com/">Open SESH</a> <a class="btn" href="https://youtu.be/3WLmoJip0GA">Watch on YouTube</a> <a class="btn" href="manual/#sesh-a-session-of-fm-1s">How it works</a></p>
+<p class="mg-small">Tried with two FM-1s and an SMK-37 Elite together, each leading in turn. Every device needs 1.9 or later (the Elite's is on <a href="smk37/">its own page</a>).</p>
+</div>
+<figure class="shot" style="margin:0"><video src="img/sesh.mp4" poster="img/sesh-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:8px"></video><figcaption class="mg-small">78 seconds: the band comes in one by one. The music is AISLING's own engine; the voice is generated (Gemini).</figcaption></figure>
+</div>
+<figure class="shot" style="margin:1rem 0 0"><img src="img/sesh-hardware.webp" width="1280" height="960" loading="lazy" alt="Two FM-1s, one purple and one orange, and an SMK-37 Elite keyboard, all three running AISLING 1.9 with the quilt on their screens" style="width:100%;max-width:960px;height:auto;max-height:none;border-radius:8px;display:block;margin:0 auto"><figcaption class="mg-small">The three it was tried on: two FM-1s and an SMK-37 Elite.</figcaption></figure>
+</section>
+
+<section class="mg-feat band" id="v182" aria-labelledby="v182h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.8.2</div>
+<div><p class="mg-kick">Also new · AISLING 1.8.2 · December 2026</p><h2 id="v182h">The screen is a harp</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The main screen, <em>drawn again</em> around a harp. Its five strings are the layers' meters, and it plays as the music does.</p>
+<ul>
+<li><b>Strings for meters.</b> Atmosphere, Sequence, Sequence 2, Drone and Lead, each lit from the soundboard up, its filter a tick across it.</li>
+<li><b>The sequences on the harp.</b> The Sequence's steps are beads along the neck; Sequence 2's are studs down the pillar.</li>
+<li><b>Notes as it plays.</b> A string that has just sounded trembles and lets go a small note in its colour.</li>
+<li><b>Torcs, ogham and a triskele.</b> The knobs are twisted rings, the phrase's bars are ogham strokes, and a green triskele goes before every page's name.</li>
+<li><b>Purple, and a more Celtic quilt.</b> Sequence 2 is purple now; the quilt has knots and ringed crosses among its patchwork.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="emu/">Try it in the browser</a></p>
+<p class="mg-small">Only the look changed: the sound, the pieces and what is saved are 1.8's. There is no FM-1 1.8.1; that number is the SMK-37 Elite's.</p>
+</div>
+<figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
+<img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: a harp with five coloured strings, their names beside it, and the chord DM7 among orbiting dots" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-launch.png" width="240" height="240" loading="lazy" alt="The launch screen: the harp over AISLING, by CU_STE, and a small green triskele" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-seqsound.png" width="240" height="240" loading="lazy" alt="A sound page: the harp, the chord in orange, and DARKER -0.6 OCT under it" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-quilt-knots.png" width="240" height="240" loading="lazy" alt="The quilt: eight by eight blocks of green, orange, cream and purple, patchwork with knots and ringed crosses among it" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">The main screen, the launch screen, a sound page and the quilt, from the emulator.</figcaption>
+</figure>
+</div>
+<figure class="shot" style="margin:1rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<img src="img/fm1-harp-photo.webp" width="1280" height="785" loading="lazy" alt="An FM-1 in a pink case running AISLING 1.8.2: the harp on its screen beside the chord Dadd9, the four knobs' values under it" style="width:100%;height:auto;border-radius:8px">
+<img src="img/fm1-quilt-photo.webp" width="1280" height="783" loading="lazy" alt="The same FM-1 at rest, its screen filled by the quilt's blocks" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">On an FM-1: the harp while it plays, and the quilt when it is left alone. A camera turns the screen's colours bluer than they are.</figcaption>
+</figure>
+</section>
+
+<section class="mg-feat band" id="v18" aria-labelledby="v18h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.8</div>
+<div><p class="mg-kick">Also new · AISLING 1.8 · December 2026</p><h2 id="v18h">New screens, and Still Air</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The FM-1's screen, <em>redrawn</em> in green, white and orange with dark blue. And a second sound pack: eight ambient pieces to sit beside AISLING's own.</p>
+<ul>
+<li><b>A dial while you turn.</b> A knob's value shows large until a moment after you stop.</li>
+<li><b>Keys, chords and steps you can see.</b> The Key and Chords pages on a keyboard; the Sequence pages as step bars, with the repeats outlined where they land.</li>
+<li><b>A quilt.</b> Leave the Aisling page alone and it becomes a patchwork quilt, its own for each piece, a block pieced again every few seconds. Touch anything and it's back.</li>
+<li><b>Still Air.</b> Choir and wind, a waterphone under the ice, harp in the rain, a harbour at night. Needs 1.6 or later; <a href="packs/make/">make your own pack</a> too.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="packs/">Hear Still Air</a></p>
+<p class="mg-small">The sound, AISLING's own eight pieces and what is saved are 1.7's. Played on one FM-1 as it was built.</p>
+</div>
+<figure class="shot" style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start">
+<img src="img/screen-grid.png" width="240" height="240" loading="lazy" alt="The effects grid: four rows of four effects, a colour a row" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-key.png" width="240" height="240" loading="lazy" alt="The Key page: two octaves of a keyboard with the scale's notes lit" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-sequence.png" width="240" height="240" loading="lazy" alt="The Sequence page: each step a bar as high as its note" style="width:100%;height:auto;border-radius:8px">
+<img src="img/screen-repeats.png" width="240" height="240" loading="lazy" alt="The Repeats page: step bars with their repeats outlined in green and purple" style="width:100%;height:auto;border-radius:8px">
+<figcaption class="mg-small" style="grid-column:1/-1">The effects grid, the Key page, a Sequence and its Repeats, from the emulator.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="mg-feat band" id="run4" aria-labelledby="run4h">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">1.7</div>
+<div><p class="mg-kick">Also new · AISLING 1.7 · November 2026</p><h2 id="run4h">The FM-1 plays RUN4</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">Tap OCT− and OCT+ together and the FM-1 becomes <em>a controller for RUN4 – Tape &amp; Texture Machine</em> on an iPad, down one USB cable. AISLING keeps playing underneath. Tap them again to come back.</p>
+<ul>
+<li><b>RUN4's page on the FM-1's screen.</b> Four values as tiles, a big view as you turn one, its lists and its messages.</li>
+<li><b>Knobs and keys.</b> The four knobs turn the page's four values; the keys play RUN4.</li>
+<li><b>Nothing new to learn.</b> Hold OCT− and OCT+ for five seconds and it's still an update, as before.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="manual/#run4">How it works</a></p>
+<p class="mg-small">Tried with RUN4 1.9 on an iPad and one FM-1: the page, the knobs, the keys and page changes work. RUN4's lists and its lights are untried. Not in the browser emulator or the plugin.</p>
+</div>
+<figure class="shot" style="margin:0"><video src="img/run4.mp4" poster="img/run4-poster.jpg" width="960" height="1708" controls playsinline preload="none" style="display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,720px);margin:0 auto"></video><figcaption class="mg-small">13 seconds: the FM-1's knobs turning RUN4's TAPE page on the iPad.</figcaption></figure>
+</div>
+<div id="run4-howto" style="margin-top:28px">
+<p class="mg-kick">Update · 30 November 2026</p>
+<p class="mg-small" style="margin:0 0 12px">A 42-second how-to: switching RUN4 mode on, the page, the knobs and keys, and getting back to AISLING.</p>
+<figure class="shot" style="margin:0"><video src="img/run4-howto.mp4" poster="img/run4-howto-poster.jpg" width="1280" height="720" controls playsinline preload="none" style="display:block;width:100%;max-width:960px;height:auto;margin:0 auto"></video><figcaption class="mg-small">The voice is generated (Gemini).</figcaption></figure>
+</div>
+</section>
+
+<section class="mg-feat band" id="desk" aria-labelledby="deskh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
+<div><p class="mg-kick">New · VOXBOX build 32 · December 2026</p><h2 id="deskh">A desk clock, between tunes</h2></div></div>
+<p class="mg-stand">Left plugged into a Mac, the VOXBOX now shows <em>the time, the weather and your own numbers</em>, in six looks that move. Play the FM-1 and it goes back to the landscape.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>The Mac feeds it.</b> The box has no network and no clock, so a small program on the Mac sends lines down the USB cable: the time, the weather, and whatever your own program prints (the next event, two counts, services up and down).</li>
+<li><b>Six looks.</b> An SMK-37 Elite, eighties neon, a le Brocquy wind chime, a lo-fi record turning, manga, the sixties. Tap for the next one.</li>
+<li><b>Nothing changes without a Mac.</b> A box nobody feeds behaves as build 30.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="voxbox/#desk">The desk page</a> <a class="btn" href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32">Build 32 on GitHub</a></p>
+<p class="mg-small">Tried on one box. The switch back to the landscape with an FM-1 playing is not yet tried. Build 32 has no HDMI file.</p>
+</section>
+
+<section class="mg-feat band" id="profiles" aria-labelledby="profilesh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
+<div><p class="mg-kick">Also new · VOXBOX build 30 · December 2026</p><h2 id="profilesh">Any firmware, from one text file</h2></div></div>
+<p class="mg-stand">The VOXBOX can now play <em>any FM-1 firmware</em>, not only AISLING. Everything it needs to know about a firmware is in a short text file on its card, a profile, and anyone can write one.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>The file does the work.</b> Nothing about any firmware is built into the box. A profile is a list of MIDI messages: which channel the firmware listens on, and which CC or program change each control on the box should send.</li>
+<li><b>How it maps.</b> Drag one of four faders and it sends that fader's CC, 0 to 127. Drag across the landscape and it sends two CCs at once, one across, one up. A switch sends a CC on or off; a cell on the strip of eight sends a program change. Back the other way, a note on a channel paints the layer the profile gives it, and a CC from the firmware moves its fader when the line says <code>follow</code>.</li>
+<li><b>Thirteen examples.</b> h1, SLOOP, JIANT FM, Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, the B3 Organ, fm1-dock and Zodiac, each written from its own MIDI chart. h1 and SLOOP have been played from the box; the rest are untried. They're a starting point, not a list of what's allowed: if a firmware has a MIDI chart, it can have a profile.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="voxbox/profiles/">How profiles work</a> <a class="btn" href="voxbox/profiles/#write">Write your own</a></p>
+<p class="mg-small">Profiles need VOXBOX build 30 or later, on its <a href="voxbox/profiles/#get">profiles page</a> and on <a href="https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-32">GitHub</a>. You need a text editor, not a compiler.</p>
+</section>
+
+<section class="mg-feat band" id="rec" aria-labelledby="rech">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Rec</div>
+<div><p class="mg-kick">New · November 2026 · works with AISLING as it is</p><h2 id="rech">Record what you play, as notes</h2></div></div>
+<p class="mg-stand">AISLING sends every note it plays out of the FM-1's USB socket, <em>each layer on its own channel</em>. Catch them as MIDI, two ways, and edit the piece or play it on another instrument.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>Into Ableton Live.</b> The FM-1 plugged into the computer: a MIDI track for each layer, Monitor Off, record. The sound goes on an audio track beside them, in time with the set.</li>
+<li><b>With no computer, on the VOXBOX.</b> Tap REC on the touch screen and the piece goes onto its card as a MIDI file: a track a layer, in the FM-1's tempo, starting at the first note. Take it off later and drag it into any DAW. New in VOXBOX build 28.</li>
+<li><b>Nothing to install on the FM-1.</b> Both use the MIDI that AISLING already sends. MIDI out is on unless you turned it off, in GLO's Setup page.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="record/#notes">Record into Ableton</a> <a class="btn" href="voxbox/#rec">Record on the VOXBOX</a></p>
+<p class="mg-small">The VOXBOX records the notes, not the sound; Ableton can take both. Tried with Ableton Live 12 and AISLING 1.6.1; the VOXBOX on one box with one FM-1.</p>
+</section>
+
+<section class="mg-feat band" id="new" aria-labelledby="newh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">New</div>
+<div><p class="mg-kick">Also new · AISLING 1.6 · November 2026</p><h2 id="newh">Sounds of your own</h2></div></div>
+<p class="mg-stand">A piece in a sound pack can now bring <em>a sound the FM-1 never had</em>: a Patch, for the drone, the harps or the flute. Shape one by ear with AISLING as a plugin in your DAW, and hear it on the FM-1 as you go.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>Patch voices.</b> Sixteen numbers make a sound: two oscillators, FM, a sub, noise, the filter, the attack.</li>
+<li><b>AISLING as a plugin.</b> The FM-1's own engine as a VST3, an Audio Unit and an app. Built from <a href="https://github.com/stephencummins/fm1-aisling/tree/main/plugin">source</a> for now; there is no download yet.</li>
+<li><b>A piece at a time.</b> The <a href="packs/">Packs page</a> adds or removes a pack's pieces one by one.</li>
+<li><b>A light screen.</b> AISLING's own eight show on white on a new FM-1. An FM-1 with saved pieces keeps the screen it had.</li>
+<li><b>A richer screen (1.6.1).</b> The screen starts with M-VAVE's own full settings: stronger black, richer colours, where some FM-1s were pale.</li>
+<li><b>The update shows on the FM-1.</b> While a later update is written, the screen says UPDATING, with how far it has got.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="install/">Install 1.13.1</a> <a class="btn" href="packs/">Hear Saints &amp; Sinners</a></p>
+<p class="mg-small">Installing needs Chrome or Edge and a USB cable. Your saved pieces and your pack stay. With no pack, or a pack without patches, 1.6 sounds as 1.5 did.</p>
+</section>
+
+<section class="mg-feat band" id="loader" aria-labelledby="loaderh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Box</div>
+<div><p class="mg-kick">Also new · VOXBOX · November 2026</p><h2 id="loaderh">Firmware from a card</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The VOXBOX, the touch screen kit beside the FM-1, now <em>puts firmware on it from a microSD card</em>. Touch a package, INSTALL, SURE?. No computer.</p>
+<ul>
+<li><b>A shelf of firmware.</b> Copy <code>.fwsc</code> packages into a folder on the card, up to 20. Change to another and back the same way.</li>
+<li><b>Tried with five.</b> AISLING 1.5, AISLING FX-1 1.1, Choralroot 0.41, Handy-1 0.3.0 and FMini-1 2.6.0. Others are untried.</li>
+<li><b>A landscape that answers.</b> A touch drops paint, a drag leaves a swirl.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="voxbox/#card">How it works</a> <a class="btn" href="voxbox/#get">Get one</a></p>
+<p class="mg-small">The FM-1 needs firmware with Felucca's updater on it already, as AISLING has; a stock FM-1 gets its first AISLING from a computer. Tried on one box with two FM-1s.</p>
+</div>
+<a class="shot" href="voxbox/#card" tabindex="-1"><img src="img/voxbox-loader.webp" width="1000" height="1000" loading="lazy" alt="The VOXBOX in a tray of Lego bricks, showing a list of five firmware packages and the buttons INSTALL, MORE and BACK"></a>
+</div>
+</section>
+
+<section class="mg-feat band" id="vibe" aria-labelledby="vibeh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Vibe</div>
+<div><p class="mg-kick">Also new · AISLING for VIBE FM 1.7 · November 2026</p><h2 id="vibeh">Sound packs, Patch, and play it from your DAW</h2></div></div>
+<p class="mg-stand">AISLING also runs with no FM-1, as a firmware for The Firmware Hub's VIBE FM: in its plugin and in its Playground. 1.7 moves it onto the FM-1's engine and brings <em>sound packs and the Patch voice</em> with it.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>Sixteen pieces.</b> AISLING's eight, then a sound pack's eight. Saints &amp; Sinners is built in.</li>
+<li><b>A pack of your own.</b> K6 opens the Packs list: the VIBE's card and USB sticks, the plugin's folder, or a folder given to the browser. Any pack on the <a href="packs/">Packs page</a> downloads as an <code>.aispack</code> file it takes.</li>
+<li><b>Patch.</b> The Drone, both Sequences and the Lead each have a voice of sixteen numbers, on four pages of their own.</li>
+<li><b>By MIDI channel</b> (since 1.3). Channels 1 and 2 play the flute, 3 and 4 pluck the two harps, and program changes 0 to 15 choose the piece. In Strudel: <a href="strudel/">strdltn Live[code]</a>.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="https://github.com/stephencummins/vibe-aisling/releases/latest">Get 1.7</a> <a class="btn" href="https://github.com/stephencummins/vibe-aisling/blob/main/vibe/README.md#sound-packs-and-patch-17">How it works</a></p>
+<p class="mg-small">Tried in the VIBE FM VST and in the browser Playground, not yet on a VIBE. AISLING's own eight pieces sound as they did in 1.3.</p>
+</section>
+
+<section class="mg-feat band" id="lofm" aria-labelledby="lofmh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">LoFM</div>
+<div><p class="mg-kick">Also new · Lo-FM 0.5.0 · December 2026</p><h2 id="lofmh">Three traditions, four new instruments</h2></div></div>
+<p class="mg-stand">Lo-FM is another firmware for the FM-1, separate from AISLING and Zodiac: <em>a lofi record player</em>. A small band plays a tune onto a worn record, with soft drums and a bass behind, and the knobs wobble it, add dust and cut it up. The FM-1 holds a crate of thirty-two records, and you choose what goes in it. In 0.5.0 a darbuka, a dhol, a tumbi and a harmonium join the band.</p>
+<ul class="mg-small" style="margin:0 0 14px; padding-left:1.2rem">
+<li><b>TURF SMOKE.</b> Six Irish records: slow airs, a jig and a reel taken slowly.</li>
+<li><b>TULIP GLASS.</b> Six Turkish records, most of them on the darbuka.</li>
+<li><b>MUSTARD FIELD.</b> Six records after Punjabi music, most of them on the dhol, some with the tumbi or the harmonium.</li>
+<li><b>Covers that move.</b> Windows flicker, stars twinkle, and rain, snow, bubbles or smoke drift over many of the pictures, more of them as you turn DUST up.</li>
+<li><b>The record store.</b> Sixty-five records on eight shelves, among them SNOW GNOMES for the winter, KEY OF KEYS for the piano and ELECTROJAZZ for late at night. Listen, pick, and put them on the FM-1 over USB.</li>
+<li><b>The record maker.</b> Write a record of your own as a few lines of text, or start one from the beat of a Yamaha style file.</li>
+</ul>
+<p class="mg-go"><a class="btn go big" href="https://lofm.stephen8n.com/">See Lo-FM</a> <a class="btn" href="https://lofm.stephen8n.com/store/">The record store</a> <a class="btn" href="https://lofm.stephen8n.com/emu/">Play it in the browser</a></p>
+<p class="mg-small">An FM-1 holds one firmware at a time. Lo-FM's install page puts it on, and this site's puts AISLING back; either can put M-VAVE's own back.</p>
+</section>
+
+<section class="mg-feat band" id="zodiac" aria-labelledby="zodiach">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">Zodiac</div>
+<div><p class="mg-kick">Also new · Zodiac 1.0 · November 2026</p><h2 id="zodiach">Switch it on and it plays</h2></div></div>
+<p class="mg-stand">Zodiac is a second firmware for the FM-1, separate from AISLING. Each sign of the zodiac is <em>a picture and a piece of music that composes itself</em>, so it never repeats. A good first firmware, as there is nothing to learn before it sounds, and one to leave running: left alone it goes round all twelve signs in six hours. Hold the lower buttons for effects.</p>
+<p class="mg-go"><a class="btn go big" href="https://zodiac.stephen8n.com/">See Zodiac</a> <a class="btn" href="https://zodiac.stephen8n.com/emu/">Play it in the browser</a></p>
+<p class="mg-small">An FM-1 holds one firmware at a time. Zodiac's install page puts it on, and this site's puts AISLING back; either can put M-VAVE's own back.</p>
+</section>
+
+<section class="mg-feat band" id="app" aria-labelledby="apph">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">App</div>
+<div><p class="mg-kick">Also new · November 2026</p><h2 id="apph">Aisling, as an app on your phone</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The whole instrument, full screen, <em>from your home screen</em>. It plays with no connection, and it can wear any of the store's skins.</p>
+<p class="mg-go"><a class="btn go big" href="emu/?app">Open the app</a></p>
+<p class="mg-small"><b>Tested on an iPhone, in Safari and Chrome.</b> It may well work on an iPad or an Android phone; nobody has tried it there yet.</p>
+</div>
+<a class="shot" href="emu/?app" tabindex="-1"><img src="img/app-phone.webp" width="1688" height="780" loading="lazy" alt="AISLING filling a phone's screen, turned on its side: the FM-1 drawn with a map skin on it, its screen playing"></a>
+</div>
+<h3 class="how">An icon on your home screen</h3>
+<ol class="mg-steps">
+<li><b>Open the app in Safari</b> on your iPhone, with the button above.</li>
+<li><b>Tap Share,</b> the square with an arrow pointing up. On a newer iPhone it may be under the three dots.</li>
+<li><b>Choose Add to Home Screen,</b> then Add. You may need to scroll down the list to find it.</li>
+<li><b>Open AISLING from its icon.</b> It fills the screen. Tap the FM-1 once to start the sound.</li>
+</ol>
+<p class="mg-small">It sounds even with the phone's silent switch on. For a skin, tap the menu button in the corner and choose one under Decal. Once it has been opened from its icon, it works with no connection.</p>
+</section>
+
+<h2 class="ask band"><small>three firmwares and a screen</small>Which have you got?</h2>
+<div class="parts">
+<section class="part" aria-labelledby="p-fm1">
+<a href="fm1/" title="AISLING on the M-VAVE FM-1"><div class="mg-num" aria-hidden="true">01</div><div class="pic"><svg xmlns="http://www.w3.org/2000/svg" class="fmp" viewBox="0 0 1500 980" aria-hidden="true" focusable="false"><style>svg.fmp{--body:#cb6b45;--tray:#85473c;--edge:#a3532f;--ink:#24110a;--muted:#2e150b;--dim:#5e2a16;--trayink:#ffe8c2;--traydim:#d3a58f;--knob:#1c1614;--knobedge:#3a2a24;--knobfoot:#ab5636;--mark:#fbf0e4;--btn:#8f4d40;--btnedge:#5a2c23;--btnink:#fbf0e4;--btndim:#c99486;--accent:#24110a;}svg.fmp[data-skin="black"]{--body:#1d1d20;--tray:#2b2b2f;--edge:#3c3c42;--ink:#efece4;--muted:#c9c5ba;--dim:#8d8a83;--trayink:#efece4;--traydim:#8d8a83;--knob:#0c0c0d;--knobedge:#55555c;--knobfoot:#2a2a2e;--mark:#efece4;--btn:#3a3a40;--btnedge:#55555c;--btnink:#f3f0e8;--btndim:#8d8a83;--accent:#3fce86;}svg.fmp text{font-family:'Helvetica Neue', Helvetica, Arial, sans-serif}svg.fmp .body{fill:var(--body)}svg.fmp .tray{fill:var(--tray)}svg.fmp .knob{fill:var(--knob);stroke:var(--knobedge)}svg.fmp .foot{fill:var(--knobfoot)}svg.fmp .mark{stroke:var(--mark)}svg.fmp .glass{fill:#111214;stroke:var(--edge)}svg.fmp .b{fill:var(--btn);stroke:var(--btnedge)}svg.fmp .rule{fill:none;stroke:var(--muted)}svg.fmp .lbl{font-weight:600;font-size:17px;fill:var(--ink);letter-spacing:.06em}svg.fmp .btn{font-weight:600;font-size:14px;fill:var(--btnink);letter-spacing:.05em}svg.fmp .btn.small{font-size:11.5px}svg.fmp .btn.dim{fill:var(--btndim)}svg.fmp .what{font-size:16px;fill:var(--muted)}svg.fmp .what.dim{fill:var(--dim)}svg.fmp .what.tray{font-size:14px;fill:var(--trayink)}svg.fmp .what.tray.dim{fill:var(--traydim)}svg.fmp .key{font-weight:600;font-size:16px;fill:var(--btnink)}svg.fmp .fx{font-weight:600;font-size:15px;fill:var(--btnink)}svg.fmp .fx.dim{fill:var(--btndim);font-weight:400}</style><rect x="4" y="4" width="1492" height="972" rx="44" class="body"/><circle cx="110" cy="104" r="32" class="foot"/><circle cx="110" cy="104" r="26" class="knob" stroke-width="2.5"/><line x1="110" y1="83" x2="110" y2="94" class="mark" stroke-width="3" stroke-linecap="round"/><text x="110.0" y="64.0" text-anchor="middle" class="lbl">MASTER</text><text x="110.0" y="158.0" text-anchor="middle" class="what">Volume</text><circle cx="256" cy="104" r="32" class="foot"/><circle cx="256" cy="104" r="26" class="knob" stroke-width="2.5"/><line x1="256" y1="83" x2="256" y2="94" class="mark" stroke-width="3" stroke-linecap="round"/><text x="256.0" y="64.0" text-anchor="middle" class="lbl">SELECT</text><text x="256.0" y="158.0" text-anchor="middle" class="what">Level</text><text x="256.0" y="176.0" text-anchor="middle" class="what">(a layer's page)</text><circle cx="110" cy="262" r="32" class="foot"/><circle cx="110" cy="262" r="26" class="knob" stroke-width="2.5"/><line x1="110" y1="241" x2="110" y2="252" class="mark" stroke-width="3" stroke-linecap="round"/><text x="110.0" y="222.0" text-anchor="middle" class="lbl">PRESETS</text><text x="110.0" y="316.0" text-anchor="middle" class="what">Piece</text><circle cx="256" cy="262" r="32" class="foot"/><circle cx="256" cy="262" r="26" class="knob" stroke-width="2.5"/><line x1="256" y1="241" x2="256" y2="252" class="mark" stroke-width="3" stroke-linecap="round"/><text x="256.0" y="222.0" text-anchor="middle" class="lbl">ALGORITHM</text><text x="256.0" y="316.0" text-anchor="middle" class="what">Voice</text><rect x="46" y="372" width="276" height="64" rx="14" class="tray"/><rect x="62" y="384" width="116" height="40" rx="10" class="b" stroke-width="1.5"/><text x="120.0" y="409.0" text-anchor="middle" class="btn">OCT−</text><text x="120.0" y="460.0" text-anchor="middle" class="what">Octave down</text><rect x="190" y="384" width="116" height="40" rx="10" class="b" stroke-width="1.5"/><text x="248.0" y="409.0" text-anchor="middle" class="btn">OCT+</text><text x="248.0" y="460.0" text-anchor="middle" class="what">Octave up</text><rect x="374" y="40" width="300" height="300" rx="28" class="glass" stroke-width="2"/><image x="404" y="70" width="240" height="240" href="data:image/png;base64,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" style="image-rendering:pixelated"/><circle cx="852.0" cy="100" r="31" class="foot"/><circle cx="852.0" cy="100" r="25" class="knob" stroke-width="2.5"/><line x1="852.0" y1="80" x2="852.0" y2="91" class="mark" stroke-width="3" stroke-linecap="round"/><text x="852.0" y="61.0" text-anchor="middle" class="lbl">K1</text><circle cx="1002.0" cy="100" r="31" class="foot"/><circle cx="1002.0" cy="100" r="25" class="knob" stroke-width="2.5"/><line x1="1002.0" y1="80" x2="1002.0" y2="91" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1002.0" y="61.0" text-anchor="middle" class="lbl">K2</text><circle cx="1152.0" cy="100" r="31" class="foot"/><circle cx="1152.0" cy="100" r="25" class="knob" stroke-width="2.5"/><line x1="1152.0" y1="80" x2="1152.0" y2="91" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1152.0" y="61.0" text-anchor="middle" class="lbl">K3</text><circle cx="1302.0" cy="100" r="31" class="foot"/><circle cx="1302.0" cy="100" r="25" class="knob" stroke-width="2.5"/><line x1="1302.0" y1="80" x2="1302.0" y2="91" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1302.0" y="61.0" text-anchor="middle" class="lbl">K4</text><path d="M822.0 140 v8 H1332.0 v-8" class="rule" stroke-width="1.5"/><text x="1077.0" y="170.0" text-anchor="middle" class="what">The four values on the screen</text><rect x="718" y="200" width="718" height="236" rx="18" class="tray"/><rect x="736" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="782.0" y="242.0" text-anchor="middle" class="btn">FX</text><text x="782.0" y="280.0" text-anchor="middle" class="what tray">Space</text><rect x="854" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="900.0" y="242.0" text-anchor="middle" class="btn">SEL</text><text x="900.0" y="280.0" text-anchor="middle" class="what tray">Perform</text><text x="900.0" y="297.0" text-anchor="middle" class="what tray">held: Lock</text><rect x="972" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1018.0" y="242.0" text-anchor="middle" class="btn">ENV</text><text x="1018.0" y="280.0" text-anchor="middle" class="what tray">Drone</text><rect x="1090" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1136.0" y="242.0" text-anchor="middle" class="btn">LFO</text><text x="1136.0" y="280.0" text-anchor="middle" class="what tray">Lead</text><rect x="1208" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1254.0" y="242.0" text-anchor="middle" class="btn">EDIT</text><text x="1254.0" y="280.0" text-anchor="middle" class="what tray">Chords</text><text x="1254.0" y="297.0" text-anchor="middle" class="what tray">held: next</text><rect x="1326" y="214" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1372.0" y="242.0" text-anchor="middle" class="btn">GLO</text><text x="1372.0" y="280.0" text-anchor="middle" class="what tray">Setup, Arc</text><text x="1372.0" y="297.0" text-anchor="middle" class="what tray">held: save</text><rect x="736" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="782.0" y="354.0" text-anchor="middle" class="btn">HOME</text><text x="782.0" y="392.0" text-anchor="middle" class="what tray">Aisling,</text><text x="782.0" y="409.0" text-anchor="middle" class="what tray">Key</text><rect x="854" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="900.0" y="354.0" text-anchor="middle" class="btn">SAVE</text><text x="900.0" y="392.0" text-anchor="middle" class="what tray">Atmosphere</text><text x="900.0" y="409.0" text-anchor="middle" class="what tray">held: save</text><rect x="972" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1018.0" y="354.0" text-anchor="middle" class="btn">ARP</text><text x="1018.0" y="392.0" text-anchor="middle" class="what tray">Sequence</text><rect x="1090" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1136.0" y="354.0" text-anchor="middle" class="btn">SEQ</text><text x="1136.0" y="392.0" text-anchor="middle" class="what tray">Sequence 2</text><rect x="1208" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1254.0" y="347.0" text-anchor="middle" class="btn small">PLAY</text><text x="1254.0" y="361.0" text-anchor="middle" class="btn small">STOP</text><text x="1254.0" y="392.0" text-anchor="middle" class="what tray">Play /</text><text x="1254.0" y="409.0" text-anchor="middle" class="what tray">rest</text><rect x="1326" y="326" width="92" height="46" rx="10" class="b" stroke-width="1.5"/><text x="1372.0" y="354.0" text-anchor="middle" class="btn">REC</text><text x="1372.0" y="392.0" text-anchor="middle" class="what tray">Hold</text><text x="1372.0" y="409.0" text-anchor="middle" class="what tray">held: effects</text><rect x="36" y="540" width="1428" height="340" rx="20" class="tray"/><rect x="57.7" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="77.9" y="698.2" width="28" height="7" rx="3.5" fill="#48BCB0"/><text transform="translate(97.9 823.0) rotate(-90)" class="fx">Repeat</text><text x="91.9" y="849.0" text-anchor="middle" class="key">F</text><rect x="145.4" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="165.6" y="698.2" width="28" height="7" rx="3.5" fill="#48BCB0"/><text transform="translate(185.6 823.0) rotate(-90)" class="fx">Time</text><text x="179.6" y="849.0" text-anchor="middle" class="key">G</text><rect x="233.2" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="253.4" y="698.2" width="28" height="7" rx="3.5" fill="#48BCB0"/><text transform="translate(273.4 823.0) rotate(-90)" class="fx">Tape stop</text><text x="267.4" y="849.0" text-anchor="middle" class="key">A</text><rect x="320.9" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="341.1" y="698.2" width="28" height="7" rx="3.5" fill="#48BCB0"/><text transform="translate(361.1 823.0) rotate(-90)" class="fx">Shimmer</text><text x="355.1" y="849.0" text-anchor="middle" class="key">B</text><rect x="408.7" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="428.9" y="698.2" width="28" height="7" rx="3.5" fill="#F4C838"/><text transform="translate(448.9 823.0) rotate(-90)" class="fx">Low-pass</text><text x="442.9" y="849.0" text-anchor="middle" class="key">C</text><rect x="496.4" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="516.6" y="698.2" width="28" height="7" rx="3.5" fill="#F4C838"/><text transform="translate(536.6 823.0) rotate(-90)" class="fx">High-pass</text><text x="530.6" y="849.0" text-anchor="middle" class="key">D</text><rect x="584.2" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="604.4" y="698.2" width="28" height="7" rx="3.5" fill="#F4C838"/><text transform="translate(624.4 823.0) rotate(-90)" class="fx">Sweep</text><text x="618.4" y="849.0" text-anchor="middle" class="key">E</text><rect x="671.9" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="692.1" y="698.2" width="28" height="7" rx="3.5" fill="#F4C838"/><text transform="translate(712.1 823.0) rotate(-90)" class="fx">Phaser</text><text x="706.1" y="849.0" text-anchor="middle" class="key">F</text><rect x="759.7" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="779.9" y="698.2" width="28" height="7" rx="3.5" fill="#C696D2"/><text transform="translate(799.9 823.0) rotate(-90)" class="fx">Reverb</text><text x="793.9" y="849.0" text-anchor="middle" class="key">G</text><rect x="847.4" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="867.6" y="698.2" width="28" height="7" rx="3.5" fill="#C696D2"/><text transform="translate(887.6 823.0) rotate(-90)" class="fx">Ceo</text><text x="881.6" y="849.0" text-anchor="middle" class="key">A</text><rect x="935.2" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="955.4" y="698.2" width="28" height="7" rx="3.5" fill="#C696D2"/><text transform="translate(975.4 823.0) rotate(-90)" class="fx">Freeze</text><text x="969.4" y="849.0" text-anchor="middle" class="key">B</text><rect x="1022.9" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="1043.1" y="698.2" width="28" height="7" rx="3.5" fill="#C696D2"/><text transform="translate(1063.1 823.0) rotate(-90)" class="fx">Wash</text><text x="1057.1" y="849.0" text-anchor="middle" class="key">C</text><rect x="1110.7" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="1130.9" y="698.2" width="28" height="7" rx="3.5" fill="#FF9248"/><text transform="translate(1150.9 823.0) rotate(-90)" class="fx">Octave</text><text x="1144.9" y="849.0" text-anchor="middle" class="key">D</text><rect x="1198.4" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="1218.6" y="698.2" width="28" height="7" rx="3.5" fill="#FF9248"/><text transform="translate(1238.6 823.0) rotate(-90)" class="fx">Return</text><text x="1232.6" y="849.0" text-anchor="middle" class="key">E</text><rect x="1286.2" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="1306.4" y="698.2" width="28" height="7" rx="3.5" fill="#FF9248"/><text transform="translate(1326.4 823.0) rotate(-90)" class="fx">Fras</text><text x="1320.4" y="849.0" text-anchor="middle" class="key">F</text><rect x="1373.9" y="686.2" width="68.4" height="176.8" rx="34.2" class="b" stroke-width="1.5"/><rect x="1394.1" y="698.2" width="28" height="7" rx="3.5" fill="#FF9248"/><text transform="translate(1414.1 823.0) rotate(-90)" class="fx">Macalla</text><text x="1408.1" y="849.0" text-anchor="middle" class="key">G</text><rect x="101.5" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(141.8 656.6) rotate(-90)" class="fx">Ceo</text><rect x="189.3" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(229.5 656.6) rotate(-90)" class="fx">Macalla</text><rect x="277.0" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(317.2 656.6) rotate(-90)" class="fx">Fras</text><rect x="452.5" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(492.8 656.6) rotate(-90)" class="fx">Repeat</text><rect x="540.3" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(580.5 656.6) rotate(-90)" class="fx">Shimmer</text><rect x="715.8" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(756.0 656.6) rotate(-90)" class="fx">Freeze</text><rect x="803.5" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(843.8 656.6) rotate(-90)" class="fx">Octave</text><rect x="891.3" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(931.5 656.6) rotate(-90)" class="fx">Return</text><rect x="1066.8" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(1107.0 656.6) rotate(-90)" class="fx">Rise</text><rect x="1154.5" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(1194.8 656.6) rotate(-90)" class="fx">Close</text><rect x="1330.0" y="557.0" width="68.4" height="115.6" rx="34.2" class="b" stroke-width="1.5"/><text transform="translate(1370.2 656.6) rotate(-90)" class="fx">Transpose</text><text x="750.0" y="518.0" text-anchor="middle" class="what">White keys: the Lead, in the piece's scale (the key it sounds is lit).   Black keys: an effect each while held.</text><text x="42.0" y="920.0" text-anchor="start" class="what">REC held: the sixteen effects on the white keys, as long as each is held:</text><rect x="657" y="905" width="20" height="20" rx="5" fill="#48BCB0"/><text x="687.3" y="921.0" text-anchor="start" class="what">Echo</text><rect x="787" y="905" width="20" height="20" rx="5" fill="#F4C838"/><text x="817.3" y="921.0" text-anchor="start" class="what">Filter</text><rect x="917" y="905" width="20" height="20" rx="5" fill="#C696D2"/><text x="947.3" y="921.0" text-anchor="start" class="what">Space</text><rect x="1047" y="905" width="20" height="20" rx="5" fill="#FF9248"/><text x="1077.3" y="921.0" text-anchor="start" class="what">Moves</text><text x="42.0" y="948.0" text-anchor="start" class="what">SEL (PERFORM): every one of the 27 keys an effect while held.   HOME held with OCT− or OCT+: undo or redo.</text></svg></div><h2 id="p-fm1">FM-1</h2><p class="state out">v1.13.1 · released</p><p class="does">The instrument: eight pieces that play themselves for hours, the flute on the white keys, the effects on the black ones. Install it from Chrome or Edge, or try it here without an FM-1.</p></a>
+<ul><li><a class="btn go" href="install/">install</a></li><li><a class="btn" href="emu/">try it</a></li><li><a class="btn" href="manual/">manual</a></li><li><a class="btn" href="fm1/controls/">controls</a></li></ul>
+</section>
+<section class="part" aria-labelledby="p-fx1">
+<a href="fx1/" title="AISLING FX-1: an FM-1 as an effects box"><div class="mg-num" aria-hidden="true">02</div><div class="pic"><img src="img/fx1-photo.webp" width="984" height="590" alt=""></div><h2 id="p-fx1">FX-1</h2><p class="state out">v2.0 · released</p><p class="does">Eight effects pedals in one FM-1: a guitar, a microphone on a USB sound card, or a computer's sound, through one pedal or a chain of up to four, out of the FM-1's socket.</p></a>
+<ul><li><a class="btn go" href="fx1/install/">install</a></li><li><a class="btn" href="https://github.com/stephencummins/fx1-aisling/releases/tag/v2.0">download</a></li><li><a class="btn" href="fx1/manual/">manual</a></li><li><a class="btn" href="fx1/controls/">controls</a></li></ul>
+</section>
+<section class="part" aria-labelledby="p-smk37">
+<a href="smk37/" title="AISLING on the M-VAVE SMK-37 Elite"><div class="mg-num" aria-hidden="true">03</div><div class="pic"><svg data-skin="grey" xmlns="http://www.w3.org/2000/svg" class="skp" viewBox="0 0 1900 924" aria-hidden="true" focusable="false"><style>svg.skp{--body:#1b1d21;--tray:#26292f;--edge:#3d4149;--ink:#f1efe6;--muted:#b4b1a4;--dim:#8a8d94;--trayink:#f1efe6;--knob:#0e0f11;--knobedge:#565b65;--mark:#f1efe6;--well:#0e0f11;--btn:#33373f;--btnink:#f1efe6;--cap:#33373f;--accent:#3fce86;--wheel:#0e0f11;--pad:#1b1d21;--kb:#08090a;--kboff:#131417;--kbink:#f1efe6;--kw:#4c5059;--kwoff:#25272c;--kwink:#f1efe6;--kwoffink:#8a8d94;}svg.skp[data-skin="grey"]{--body:#8d9198;--tray:#7c8087;--edge:#676b72;--ink:#111214;--muted:#222427;--dim:#3c3e42;--trayink:#111214;--knob:#ee6a1f;--knobedge:#b34a0c;--mark:#1b1d21;--well:#1b1d21;--btn:#ee6a1f;--btnink:#1b1d21;--cap:#ee6a1f;--accent:#5a1d00;--wheel:#ee6a1f;--pad:#f4f1ea;--kb:#ee6a1f;--kboff:#c99a7c;--kbink:#1b1d21;--kw:#f1efe6;--kwoff:#c4c3be;--kwink:#1b1d21;--kwoffink:#2b2d32;}svg.skp[data-skin="white"]{--body:#ecebe8;--tray:#dcdbd7;--edge:#b4b3ae;--ink:#111214;--muted:#222427;--dim:#3c3e42;--trayink:#111214;--knob:#1b1d21;--knobedge:#4a4d54;--mark:#f1efe6;--well:#1b1d21;--btn:#1b1d21;--btnink:#f1efe6;--cap:#1b1d21;--accent:#0f7a49;--wheel:#1b1d21;--pad:#f4f1ea;--kb:#0e0f11;--kboff:#55585e;--kbink:#f1efe6;--kw:#f1efe6;--kwoff:#a9aaad;--kwink:#1b1d21;--kwoffink:#2b2d32;}svg.skp[data-skin="pink"]{--body:#f2b9c6;--tray:#e6a3b3;--edge:#c98496;--ink:#111214;--muted:#222427;--dim:#3c3e42;--trayink:#111214;--knob:#1b1d21;--knobedge:#4a4d54;--mark:#f1efe6;--well:#1b1d21;--btn:#1b1d21;--btnink:#f1efe6;--cap:#1b1d21;--accent:#7a1436;--wheel:#1b1d21;--pad:#f4f1ea;--kb:#0e0f11;--kboff:#5a4a50;--kbink:#f1efe6;--kw:#f1efe6;--kwoff:#b9a4aa;--kwink:#1b1d21;--kwoffink:#2b2d32;}svg.skp[data-skin="red"]{--body:#d63a34;--tray:#bd2d28;--edge:#96211d;--ink:#ffffff;--muted:#ffe9e6;--dim:#f7c9c4;--trayink:#ffffff;--knob:#0e0f11;--knobedge:#4a4d54;--mark:#f1efe6;--well:#0e0f11;--btn:#1b1d21;--btnink:#f1efe6;--cap:#1b1d21;--accent:#ffe9a8;--wheel:#0e0f11;--pad:#1b1d21;--kb:#0e0f11;--kboff:#5a3a39;--kbink:#f1efe6;--kw:#f1efe6;--kwoff:#b08f8d;--kwink:#1b1d21;--kwoffink:#2b2d32;}svg.skp text{font-family:'Helvetica Neue', Helvetica, Arial, sans-serif}svg.skp .body{fill:var(--body);stroke:var(--edge)}svg.skp .tray{fill:var(--tray)}svg.skp .knob{fill:var(--knob);stroke:var(--knobedge)}svg.skp .mark{stroke:var(--mark)}svg.skp .well{fill:var(--well);stroke:var(--edge)}svg.skp .tick{stroke:var(--edge)}svg.skp .glass{fill:#08090a;stroke:var(--edge)}svg.skp .b{fill:var(--btn);stroke:var(--edge)}svg.skp .cap{fill:var(--cap);stroke:var(--knobedge)}svg.skp .rule{fill:none;stroke:var(--muted)}svg.skp .acc{fill:none;stroke:var(--accent)}svg.skp .lbl{font-weight:600;font-size:18px;fill:var(--ink);letter-spacing:.06em}svg.skp .lbl.small{font-size:15px}svg.skp .btn{font-weight:600;font-size:13px;fill:var(--btnink);letter-spacing:.04em}svg.skp .what{font-size:16px;fill:var(--muted)}svg.skp .what.tray{font-size:14px;fill:var(--trayink)}svg.skp .what.small{font-size:14px}svg.skp .what.green{fill:var(--accent)}svg.skp .what.dim{fill:var(--dim)}svg.skp .pad{font-weight:600;font-size:15px;fill:var(--ink)}svg.skp .key{font-weight:600;font-size:17px;fill:var(--kwink)}svg.skp .key.off{fill:var(--kwoffink)}svg.skp .fx{font-weight:600;font-size:15px;fill:var(--kbink)}svg.skp .wheel{fill:var(--wheel);stroke:var(--edge)}svg.skp .padbase{fill:var(--pad)}svg.skp .kb{fill:var(--kb)}svg.skp .kboff{fill:var(--kboff)}svg.skp .kwoff{fill:var(--kwoff)}svg.skp .kw{fill:var(--kw)}</style><rect x="4" y="4" width="1892" height="916" rx="30" class="body" stroke-width="2"/><rect x="44" y="70" width="48" height="190" rx="12" class="wheel" stroke-width="2"/><line x1="54" y1="96" x2="82" y2="96" class="tick" stroke-width="2"/><line x1="54" y1="119" x2="82" y2="119" class="tick" stroke-width="2"/><line x1="54" y1="142" x2="82" y2="142" class="tick" stroke-width="2"/><line x1="54" y1="165" x2="82" y2="165" class="tick" stroke-width="2"/><line x1="54" y1="188" x2="82" y2="188" class="tick" stroke-width="2"/><line x1="54" y1="211" x2="82" y2="211" class="tick" stroke-width="2"/><line x1="54" y1="234" x2="82" y2="234" class="tick" stroke-width="2"/><text x="68.0" y="284.0" text-anchor="middle" class="lbl small">PITCH</text><rect x="108" y="70" width="48" height="190" rx="12" class="wheel" stroke-width="2"/><line x1="118" y1="96" x2="146" y2="96" class="tick" stroke-width="2"/><line x1="118" y1="119" x2="146" y2="119" class="tick" stroke-width="2"/><line x1="118" y1="142" x2="146" y2="142" class="tick" stroke-width="2"/><line x1="118" y1="165" x2="146" y2="165" class="tick" stroke-width="2"/><line x1="118" y1="188" x2="146" y2="188" class="tick" stroke-width="2"/><line x1="118" y1="211" x2="146" y2="211" class="tick" stroke-width="2"/><line x1="118" y1="234" x2="146" y2="234" class="tick" stroke-width="2"/><text x="132.0" y="284.0" text-anchor="middle" class="lbl small">MOD</text><text x="100.0" y="308.0" text-anchor="middle" class="what">Not used yet</text><rect x="268" y="34" width="216" height="216" rx="14" class="glass" stroke-width="2"/><image x="286" y="52" width="180" height="180" href="data:image/png;base64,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" style="image-rendering:pixelated"/><rect x="286" y="268" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="328.0" y="284.0" text-anchor="middle" class="btn">KNOB</text><text x="328.0" y="299.0" text-anchor="middle" class="btn">BANK</text><text x="276.0" y="291.0" text-anchor="end" class="what">Nothing yet</text><rect x="382" y="268" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="424.0" y="284.0" text-anchor="middle" class="btn">FADER</text><text x="424.0" y="299.0" text-anchor="middle" class="btn">BANK</text><text x="476.0" y="291.0" text-anchor="start" class="what">Faders' bank</text><rect x="286" y="312" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="328.0" y="335.0" text-anchor="middle" class="btn">&lt;</text><text x="276.0" y="335.0" text-anchor="end" class="what">All pads let go</text><rect x="382" y="312" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="424.0" y="335.0" text-anchor="middle" class="btn">&gt;</text><text x="476.0" y="335.0" text-anchor="start" class="what">With a pad: latch</text><rect x="286" y="356" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="328.0" y="379.0" text-anchor="middle" class="btn">OCT−</text><text x="276.0" y="379.0" text-anchor="end" class="what">Octave down</text><rect x="382" y="356" width="84" height="36" rx="7" class="b" stroke-width="1.5"/><text x="424.0" y="379.0" text-anchor="middle" class="btn">OCT+</text><text x="476.0" y="379.0" text-anchor="start" class="what">Octave up</text><circle cx="672" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="672" y1="62" x2="672" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="672.0" y="46.0" text-anchor="middle" class="lbl">K1</text><text x="672.0" y="126.0" text-anchor="middle" class="what">Volume</text><circle cx="762" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="762" y1="62" x2="762" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="762.0" y="46.0" text-anchor="middle" class="lbl">K2</text><text x="762.0" y="126.0" text-anchor="middle" class="what">Level</text><text x="762.0" y="145.0" text-anchor="middle" class="what">(a layer's page)</text><circle cx="852" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="852" y1="62" x2="852" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="852.0" y="46.0" text-anchor="middle" class="lbl">K3</text><text x="852.0" y="126.0" text-anchor="middle" class="what">Voice</text><circle cx="942" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="942" y1="62" x2="942" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="942.0" y="46.0" text-anchor="middle" class="lbl">K4</text><text x="942.0" y="126.0" text-anchor="middle" class="what">Piece</text><circle cx="1032" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="1032" y1="62" x2="1032" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1032.0" y="46.0" text-anchor="middle" class="lbl">K5</text><circle cx="1122" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="1122" y1="62" x2="1122" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1122.0" y="46.0" text-anchor="middle" class="lbl">K6</text><circle cx="1212" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="1212" y1="62" x2="1212" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1212.0" y="46.0" text-anchor="middle" class="lbl">K7</text><circle cx="1302" cy="80" r="23" class="knob" stroke-width="2.5"/><line x1="1302" y1="62" x2="1302" y2="73" class="mark" stroke-width="3" stroke-linecap="round"/><text x="1302.0" y="46.0" text-anchor="middle" class="lbl">K8</text><path d="M1002 116 v8 H1332 v-8" class="rule" stroke-width="1.5"/><text x="1167.0" y="145.0" text-anchor="middle" class="what">The four values on the screen</text><rect x="631" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="631" y="172" width="82" height="66" rx="9" fill="#FF5A10" fill-opacity=".3" stroke="#FF5A10" stroke-width="2.5"/><text x="672.0" y="211.0" text-anchor="middle" class="pad">Stutter</text><rect x="721" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="721" y="172" width="82" height="66" rx="9" fill="#FF5A10" fill-opacity=".3" stroke="#FF5A10" stroke-width="2.5"/><text x="762.0" y="211.0" text-anchor="middle" class="pad">Half time</text><rect x="811" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="811" y="172" width="82" height="66" rx="9" fill="#FF5A10" fill-opacity=".3" stroke="#FF5A10" stroke-width="2.5"/><text x="852.0" y="211.0" text-anchor="middle" class="pad">Gate</text><rect x="901" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="901" y="172" width="82" height="66" rx="9" fill="#FF5A10" fill-opacity=".3" stroke="#FF5A10" stroke-width="2.5"/><text x="942.0" y="211.0" text-anchor="middle" class="pad">Roll</text><rect x="991" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="991" y="172" width="82" height="66" rx="9" fill="#00D2AA" fill-opacity=".3" stroke="#00D2AA" stroke-width="2.5"/><text x="1032.0" y="211.0" text-anchor="middle" class="pad">Repeat</text><rect x="1081" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="1081" y="172" width="82" height="66" rx="9" fill="#00D2AA" fill-opacity=".3" stroke="#00D2AA" stroke-width="2.5"/><text x="1122.0" y="211.0" text-anchor="middle" class="pad">Macalla</text><rect x="1171" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="1171" y="172" width="82" height="66" rx="9" fill="#00D2AA" fill-opacity=".3" stroke="#00D2AA" stroke-width="2.5"/><text x="1212.0" y="211.0" text-anchor="middle" class="pad">Tape stop</text><rect x="1261" y="172" width="82" height="66" rx="9" class="padbase"/><rect x="1261" y="172" width="82" height="66" rx="9" fill="#00D2AA" fill-opacity=".3" stroke="#00D2AA" stroke-width="2.5"/><text x="1302.0" y="211.0" text-anchor="middle" class="pad">Reverse</text><rect x="631" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="631" y="248" width="82" height="66" rx="9" fill="#A050FF" fill-opacity=".3" stroke="#A050FF" stroke-width="2.5"/><text x="672.0" y="287.0" text-anchor="middle" class="pad">Reverb</text><rect x="721" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="721" y="248" width="82" height="66" rx="9" fill="#A050FF" fill-opacity=".3" stroke="#A050FF" stroke-width="2.5"/><text x="762.0" y="287.0" text-anchor="middle" class="pad">Shimmer</text><rect x="811" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="811" y="248" width="82" height="66" rx="9" fill="#A050FF" fill-opacity=".3" stroke="#A050FF" stroke-width="2.5"/><text x="852.0" y="287.0" text-anchor="middle" class="pad">Freeze</text><rect x="901" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="901" y="248" width="82" height="66" rx="9" fill="#A050FF" fill-opacity=".3" stroke="#A050FF" stroke-width="2.5"/><text x="942.0" y="287.0" text-anchor="middle" class="pad">Wash</text><rect x="991" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="991" y="248" width="82" height="66" rx="9" fill="#FFBE00" fill-opacity=".3" stroke="#FFBE00" stroke-width="2.5"/><text x="1032.0" y="287.0" text-anchor="middle" class="pad">Flange</text><rect x="1081" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="1081" y="248" width="82" height="66" rx="9" fill="#FFBE00" fill-opacity=".3" stroke="#FFBE00" stroke-width="2.5"/><text x="1122.0" y="287.0" text-anchor="middle" class="pad">Phaser</text><rect x="1171" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="1171" y="248" width="82" height="66" rx="9" fill="#FFBE00" fill-opacity=".3" stroke="#FFBE00" stroke-width="2.5"/><text x="1212.0" y="287.0" text-anchor="middle" class="pad">Drive</text><rect x="1261" y="248" width="82" height="66" rx="9" class="padbase"/><rect x="1261" y="248" width="82" height="66" rx="9" fill="#FFBE00" fill-opacity=".3" stroke="#FFBE00" stroke-width="2.5"/><text x="1302.0" y="287.0" text-anchor="middle" class="pad">Crush</text><rect x="631" y="347" width="20" height="20" rx="5" fill="#FF5A10"/><text x="661.0" y="363.0" text-anchor="start" class="what">Rhythm</text><rect x="781" y="347" width="20" height="20" rx="5" fill="#00D2AA"/><text x="811.0" y="363.0" text-anchor="start" class="what">Echo</text><rect x="931" y="347" width="20" height="20" rx="5" fill="#A050FF"/><text x="961.0" y="363.0" text-anchor="start" class="what">Space</text><rect x="1081" y="347" width="20" height="20" rx="5" fill="#FFBE00"/><text x="1111.0" y="363.0" text-anchor="start" class="what">Colour</text><text x="631.0" y="396.0" text-anchor="start" class="what">A pad: its effect on the whole music while it is down. It glows in its group's colour, bright while held.</text><text x="631.0" y="420.0" text-anchor="start" class="what">&gt; held, a pad hit: the effect stays on (its light beats).   &lt;: every pad let go.</text><text x="631.0" y="444.0" text-anchor="start" class="what">A pad down, K5 to K8 turned: a throw of Filter, Wet, Energy or Duck.</text><text x="1434.0" y="46.0" text-anchor="middle" class="lbl">F1</text><rect x="1430" y="58" width="8" height="118" rx="4" class="well" stroke-width="1.5"/><rect x="1407" y="104" width="54" height="22" rx="5" class="cap" stroke-width="2"/><text x="1434.0" y="198.0" text-anchor="middle" class="what">Drone</text><text x="1434.0" y="220.0" text-anchor="middle" class="what green">Filter</text><text x="1562.0" y="46.0" text-anchor="middle" class="lbl">F2</text><rect x="1558" y="58" width="8" height="118" rx="4" class="well" stroke-width="1.5"/><rect x="1535" y="104" width="54" height="22" rx="5" class="cap" stroke-width="2"/><text x="1562.0" y="198.0" text-anchor="middle" class="what">Sequence</text><text x="1562.0" y="220.0" text-anchor="middle" class="what green">Wet</text><text x="1690.0" y="46.0" text-anchor="middle" class="lbl">F3</text><rect x="1686" y="58" width="8" height="118" rx="4" class="well" stroke-width="1.5"/><rect x="1663" y="104" width="54" height="22" rx="5" class="cap" stroke-width="2"/><text x="1690.0" y="198.0" text-anchor="middle" class="what">Sequence 2</text><text x="1690.0" y="220.0" text-anchor="middle" class="what green">Energy</text><text x="1818.0" y="46.0" text-anchor="middle" class="lbl">F4</text><rect x="1814" y="58" width="8" height="118" rx="4" class="well" stroke-width="1.5"/><rect x="1791" y="104" width="54" height="22" rx="5" class="cap" stroke-width="2"/><text x="1818.0" y="198.0" text-anchor="middle" class="what">Lead</text><text x="1818.0" y="220.0" text-anchor="middle" class="what green">Duck</text><text x="1673.0" y="244.0" text-anchor="middle" class="what small">The mix; under it, with FADER BANK lit</text><rect x="1376" y="258" width="512" height="226" rx="14" class="tray"/><rect x="1392" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1427.0" y="298.0" text-anchor="middle" class="btn">ARP</text><text x="1427.0" y="334.0" text-anchor="middle" class="what tray">Sequence</text><rect x="1474" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1509.0" y="291.0" text-anchor="middle" class="btn">NOTE</text><text x="1509.0" y="306.0" text-anchor="middle" class="btn">REPEAT</text><text x="1509.0" y="334.0" text-anchor="middle" class="what tray">Lead</text><rect x="1556" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1591.0" y="298.0" text-anchor="middle" class="btn">SCALE</text><text x="1591.0" y="334.0" text-anchor="middle" class="what tray">Perform</text><text x="1591.0" y="351.0" text-anchor="middle" class="what tray">held: Lock</text><rect x="1638" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1673.0" y="298.0" text-anchor="middle" class="btn">CHORD</text><text x="1673.0" y="334.0" text-anchor="middle" class="what tray">Drone</text><rect x="1720" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1755.0" y="298.0" text-anchor="middle" class="btn">GLOBE</text><text x="1755.0" y="334.0" text-anchor="middle" class="what tray">Setup, Arc</text><text x="1755.0" y="351.0" text-anchor="middle" class="what tray">held: save</text><rect x="1802" y="272" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1837.0" y="298.0" text-anchor="middle" class="btn">BT</text><text x="1837.0" y="334.0" text-anchor="middle" class="what tray">Atmosphere</text><text x="1837.0" y="351.0" text-anchor="middle" class="what tray">held: save</text><rect x="1392" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1427.0" y="404.0" text-anchor="middle" class="btn">PATCH</text><text x="1427.0" y="440.0" text-anchor="middle" class="what tray">Aisling,</text><text x="1427.0" y="457.0" text-anchor="middle" class="what tray">Key</text><rect x="1474" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1509.0" y="404.0" text-anchor="middle" class="btn">PARA</text><text x="1509.0" y="440.0" text-anchor="middle" class="what tray">Chords</text><text x="1509.0" y="457.0" text-anchor="middle" class="what tray">held: next</text><rect x="1556" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1591.0" y="404.0" text-anchor="middle" class="btn">FX</text><text x="1591.0" y="440.0" text-anchor="middle" class="what tray">Space</text><rect x="1638" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1673.0" y="404.0" text-anchor="middle" class="btn">SEQ</text><text x="1673.0" y="440.0" text-anchor="middle" class="what tray">Sequence 2</text><rect x="1720" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1755.0" y="397.0" text-anchor="middle" class="btn">SEQ</text><text x="1755.0" y="412.0" text-anchor="middle" class="btn">PLAY</text><text x="1755.0" y="440.0" text-anchor="middle" class="what tray">Play /</text><text x="1755.0" y="457.0" text-anchor="middle" class="what tray">rest</text><rect x="1802" y="378" width="70" height="42" rx="7" class="b" stroke-width="1.5"/><text x="1837.0" y="397.0" text-anchor="middle" class="btn">SEQ</text><text x="1837.0" y="412.0" text-anchor="middle" class="btn">REC</text><text x="1837.0" y="440.0" text-anchor="middle" class="what tray">Hold</text><text x="1837.0" y="457.0" text-anchor="middle" class="what tray">held: effects</text><rect x="32" y="540" width="1836" height="316" rx="10" class="tray"/><rect x="41.5" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="81.4" y="832.0" text-anchor="middle" class="key off">C3</text><rect x="124.2" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="164.1" y="832.0" text-anchor="middle" class="key off">D</text><rect x="207.0" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="246.8" y="832.0" text-anchor="middle" class="key off">E</text><rect x="289.7" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="329.5" y="832.0" text-anchor="middle" class="key">F3</text><rect x="372.4" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="412.3" y="832.0" text-anchor="middle" class="key">G</text><rect x="455.1" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="495.0" y="832.0" text-anchor="middle" class="key">A</text><rect x="537.9" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="577.7" y="832.0" text-anchor="middle" class="key">B</text><rect x="620.6" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="660.5" y="832.0" text-anchor="middle" class="key">C4</text><rect x="703.3" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="743.2" y="832.0" text-anchor="middle" class="key">D</text><rect x="786.0" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="825.9" y="832.0" text-anchor="middle" class="key">E</text><rect x="868.8" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="908.6" y="832.0" text-anchor="middle" class="key">F</text><rect x="951.5" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="991.4" y="832.0" text-anchor="middle" class="key">G</text><rect x="1034.2" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1074.1" y="832.0" text-anchor="middle" class="key">A</text><rect x="1117.0" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1156.8" y="832.0" text-anchor="middle" class="key">B</text><rect x="1199.7" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1239.5" y="832.0" text-anchor="middle" class="key">C5</text><rect x="1282.4" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1322.3" y="832.0" text-anchor="middle" class="key">D</text><rect x="1365.1" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1405.0" y="832.0" text-anchor="middle" class="key">E</text><rect x="1447.9" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1487.7" y="832.0" text-anchor="middle" class="key">F</text><rect x="1530.6" y="548" width="79.7" height="300" rx="5" class="kw"/><text x="1570.5" y="832.0" text-anchor="middle" class="key">G5</text><rect x="1613.3" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="1653.2" y="832.0" text-anchor="middle" class="key off">A</text><rect x="1696.0" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="1735.9" y="832.0" text-anchor="middle" class="key off">B</text><rect x="1778.8" y="548" width="79.7" height="300" rx="5" class="kwoff"/><text x="1818.6" y="832.0" text-anchor="middle" class="key off">C6</text><rect x="98.7" y="548" width="48" height="186" rx="4" class="kboff"/><rect x="181.5" y="548" width="48" height="186" rx="4" class="kboff"/><rect x="346.9" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(376.9 720) rotate(-90)" class="fx">Ceo</text><rect x="429.6" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(459.6 720) rotate(-90)" class="fx">Macalla</text><rect x="512.4" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(542.4 720) rotate(-90)" class="fx">Fras</text><rect x="677.8" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(707.8 720) rotate(-90)" class="fx">Repeat</text><rect x="760.5" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(790.5 720) rotate(-90)" class="fx">Shimmer</text><rect x="926.0" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(956.0 720) rotate(-90)" class="fx">Freeze</text><rect x="1008.7" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(1038.7 720) rotate(-90)" class="fx">Octave</text><rect x="1091.5" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(1121.5 720) rotate(-90)" class="fx">Return</text><rect x="1256.9" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(1286.9 720) rotate(-90)" class="fx">Rise</text><rect x="1339.6" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(1369.6 720) rotate(-90)" class="fx">Close</text><rect x="1505.1" y="548" width="48" height="186" rx="4" class="kb"/><text transform="translate(1535.1 720) rotate(-90)" class="fx">Transpose</text><rect x="1587.8" y="548" width="48" height="186" rx="4" class="kboff"/><rect x="1670.5" y="548" width="48" height="186" rx="4" class="kboff"/><path d="M290.2 534 v-10 H1609.8 v10" class="acc" stroke-width="2"/><text x="950.0" y="514.0" text-anchor="middle" class="what">F3 to G5 play. White keys: the Lead, in the piece's scale. Black keys: an effect each while held.</text><text x="164.1" y="514.0" text-anchor="middle" class="what dim">Silent for now</text><text x="1735.9" y="514.0" text-anchor="middle" class="what dim">Silent for now</text><text x="950.0" y="892.0" text-anchor="middle" class="what">SCALE (PERFORM): every one of the 27 keys an effect while held.   OCT− with OCT+, five seconds: the update mode.</text></svg></div><h2 id="p-smk37">SMK-37</h2><p class="state out">v1.13.1 · released · Elite only</p><p class="does">The same AISLING on M-VAVE's 37-key keyboard: the FM-1's 27 keys in the middle, its pads playing the effects, its faders the mix.</p></a>
+<ul><li><a class="btn go" href="https://github.com/stephencummins/smk37-aisling/releases/tag/v1.13.1">download</a></li><li><a class="btn" href="smk37/controls/">controls</a></li><li><a class="btn" href="smk37/manual/">manual</a></li></ul>
+</section>
+<section class="part" aria-labelledby="p-voxbox">
+<a href="voxbox/" title="A touch screen beside the FM-1, a kit"><div class="mg-num" aria-hidden="true">04</div><div class="pic"><img class="photo" src="voxbox/img/over-fm1.jpg" width="1280" height="720" alt=""></div><h2 id="p-voxbox">VOXBOX</h2><p class="state out">build 32 · a kit you put together</p><p class="does">A touch screen beside the FM-1: the landscape it paints, its own screen bigger, its knobs and effects under your finger, firmware put on from a card, what it plays recorded to the card, and a desk clock between tunes.</p></a>
+<ul><li><a class="btn go" href="voxbox/">see it</a></li><li><a class="btn" href="voxbox/#get">get one</a></li><li><a class="btn" href="voxbox/tray/">lego tray</a></li></ul>
+</section>
+</div>
+
+<section class="mg-feat band" aria-labelledby="tryh">
+<div class="mg-head"><div class="mg-num" aria-hidden="true">04</div>
+<div><p class="mg-kick">None of them?</p><h2 id="tryh">Try it in your browser</h2></div></div>
+<div class="mg-split">
+<div>
+<p class="mg-stand">The same code the FM-1 runs, <em>with sound</em>. No FM-1 needed.</p>
+<p class="mg-go" style="margin:0"><a class="btn go big" href="emu/">Open the emulator</a></p>
+</div>
+<div class="mg-shots">
+  <img src="img/screen-launch.png" width="240" height="240" loading="lazy" alt="The launch screen: a green triskele, AISLING, by CU_STE, www.stephen8n.com">
+  <img src="img/screen-main.png" width="240" height="240" loading="lazy" alt="The main screen: a harp whose five strings are the layers' meters, and the chord's name among orbiting dots">
+  <img src="img/screen-perform.png" width="240" height="240" loading="lazy" alt="PERFORM at rest: a map of the 27 effects, a green triskele, and Filter, Wet, Energy and Chorus on the knobs">
+</div>
+</div>
+</section>
+
+<div class="pane tip">
+<p>Love my firmware? Support its development by <a href="https://ko-fi.com/stejcu">tipping me on Ko-fi</a>. :)</p>
+</div>
+<div class="pane">
+<p class="small">AISLING is by CÚ_STE (<a href="https://www.stephen8n.com">www.stephen8n.com</a>), a fork of
+<a href="https://github.com/FartyPants/fm1-nachtfahrt">NACHTFAHRT</a> by FartyPants, by way of
+<a href="https://github.com/sbegueria/fm1-dub">DUB-1</a> and <a href="https://github.com/charlesvestal/fm1-amb">AMB-1</a>;
+GPL-3.0. Each part's page has the rest. M-VAVE, FM-1 and SMK-37 are trademarks of their owners; AISLING is not
+affiliated with M-VAVE.
+<a href="https://stats.stephen8n.com/" rel="nofollow" style="color:inherit;opacity:.45;text-decoration:none">stats</a></p>
+</div>
+</div>
+</main>
+<script>
+// SPDX-License-Identifier: GPL-3.0-only
+// The root's cover (web/home/hero.css): puts the emulator in its frame, raises the FM-1 as the page scrolls, and sews
+// the quilt behind it. p runs from 0 (lying back, the words over it) to 1 (flat, and playable).
+{
+  const $ = (id) => document.getElementById(id)
+  const hero = $('hero'), words = $('hero-words'), fm1 = $('hero-fm1'), play = $('hero-play'), mute = $('hero-mute'), dock = $('hero-dock'), up = $('hero-top')
+  const stage = hero.querySelector('.hero-stage'), floor = hero.querySelector('.hero-floor'), quilt = hero.querySelector('.hero-quilt')
+  const wide = matchMedia('(min-width: 60rem) and (min-height: 38rem)'), still = matchMedia('(prefers-reduced-motion: reduce)')
+  const RATIO = 965 / 1615
+  const edge = fm1.querySelector('.hero-edge')
+  for (let i = 1; i <= 9; i++) {
+    const e = document.createElement('i')
+    e.style.transform = i < 9 ? `translateZ(${-5 * i}px)` : 'translate3d(0, 5%, -70px)'
+    edge.append(e)
+  }
+
+  // ---- the emulator, once the page itself is in
+  const frame = document.createElement('iframe')
+  frame.title = "AISLING on an FM-1, to play"
+  frame.allow = 'autoplay; midi'
+  const inside = (id) => { try { return frame.contentDocument.getElementById(id) } catch { return null } }
+  let wanted = false
+  const on = () => { const s = inside('start'); return !!s && s.hidden }
+  const switchOn = () => { const go = inside('go'); if (!go) wanted = true; else if (!on() && !go.disabled) go.click() }
+  const sound = () => {
+    const m = inside('mute')
+    mute.hidden = !on()
+    if (m) mute.textContent = m.getAttribute('aria-pressed') === 'true' ? 'Unmute AISLING' : 'Mute AISLING'
+  }
+  frame.addEventListener('load', () => {
+    const s = inside('start'), m = inside('mute')
+    if (!s || !m) return
+    const watch = new MutationObserver(sound)
+    watch.observe(s, { attributes: true }); watch.observe(m, { attributes: true })
+    fm1.classList.add('ready')
+    pose()
+    build()
+    if (wanted) { wanted = false; switchOn() }
+  })
+  mute.addEventListener('click', () => { const m = inside('mute'); if (m) m.click() })
+  const load = () => { frame.src = 'emu/?stage'; fm1.append(frame) }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load)
+
+  // ---- the model, where there is WebGL: the cover waits for it (but not for long), then shows it in place of the tilted page
+  let model = null, asked = false
+  const gives = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
+  const wait = (on) => hero.classList.toggle('waits', on)
+  const build = async () => {
+    if (asked || !live || !gives || !fm1.classList.contains('ready')) return
+    asked = true
+    try {
+      const { mount } = await import('./home/fm1-3d.js')
+      model = await mount(hero.querySelector('.hero-scene'), frame.contentDocument)
+      hero.classList.add('model')
+      model.lost(() => { model = null; hero.classList.remove('model'); fm1.style.opacity = ''; pose() })
+    } catch (e) { console.warn('the cover without its 3D model:', e) }
+    wait(false)
+    pose()
+    turning()
+  }
+
+  // ---- the pose
+  let live = false, w = 800, p = -1
+  const mix = (a, b, t) => a + (b - a) * t, clamp = (x) => Math.max(0, Math.min(1, x))
+  const pose = () => {
+    const flat = !live || p >= .98
+    frame.inert = !flat
+    frame.style.pointerEvents = flat ? '' : 'none'
+    const s = inside('start')
+    if (s) s.style.visibility = flat ? '' : 'hidden'
+    play.classList.toggle('up', flat)
+    fm1.classList.toggle('flat', flat)
+    if (!live) { fm1.style.opacity = fm1.style.transform = words.style.opacity = words.style.transform = ''; words.classList.remove('gone'); return }
+    const t = p * p * (3 - 2 * p), out = clamp(1 - p * 2.4)
+    if (model) {
+      const u = clamp(p / .9), f = u * u * (3 - 2 * u)         // flat by .9; by .98 the emulator has taken its place
+      fm1.style.transform = 'translate(-50%, -50%) translateY(-2%)'
+      fm1.style.opacity = clamp((p - .9) / .07)
+      hint.style.opacity = clamp(1 - p * 5)
+      model.pose({ t: f, width: w * mix(.8, 1, f), x: w * mix(.32, 0, f), y: w * RATIO * mix(.02, -.02, f) })
+    } else fm1.style.transform = `translate(-50%, -50%) translate(${mix(34, 0, t)}%, ${mix(6, -2, t)}%) scale(${mix(.88, 1, t)}) ` +
+      (p >= 1 ? '' : `rotateX(${mix(48, 0, t)}deg) rotateZ(${mix(-19, 0, t)}deg)`)
+    words.style.opacity = out
+    words.style.transform = `translateY(${(1 - out) * -40}px)`
+    words.classList.toggle('gone', out === 0)
+  }
+  const strip = hero.querySelector('.hero-news'), hint = $('hero-hint')
+  let shown = null
+  const turning = () => {                            // only while it can be seen; and as it comes back, as the emulator now looks
+    if (!model) return
+    const on = live && p < .98 && hero.getBoundingClientRect().bottom > 0
+    if (on && shown === false) model.look().catch(() => {})
+    shown = on
+    model.run(on)
+  }
+  const scrolled = () => {
+    up.hidden = hero.getBoundingClientRect().bottom > 60
+    dock.classList.toggle('over', live && strip.getBoundingClientRect().bottom > innerHeight - 70)   // clear of the strip
+    if (!live) { turning(); return }
+    const run = hero.offsetHeight - stage.offsetHeight
+    // flat a little before the cover lets go, so there is room to play it without the page moving on
+    const next = clamp((stage.getBoundingClientRect().top - hero.getBoundingClientRect().top) / (run * .8))
+    if (next !== p) { p = next; pose() }
+    turning()
+  }
+  const fit = () => {
+    live = wide.matches && !still.matches
+    hero.classList.toggle('live', live)
+    if (live) {
+      w = Math.min(1040, floor.clientWidth - 64, (floor.clientHeight - 84) / RATIO)
+      hero.style.setProperty('--fm1-w', `${Math.floor(w)}px`)
+    }
+    hero.style.setProperty('--strip', `${strip.offsetHeight}px`)
+    p = -1
+    scrolled()
+    if (!live) pose()
+    sew()
+    if (live && gives && !asked) { wait(true); setTimeout(wait, 6000, false); build() }
+  }
+  let due = 0
+  addEventListener('scroll', () => { if (!due) due = requestAnimationFrame(() => { due = 0; scrolled() }) }, { passive: true })
+
+  // "Play it here": brings the FM-1 up and switches it on, inside the click, so the browser allows the sound
+  $('hero-go').addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    if (live) scrollTo({ top: hero.offsetTop + (hero.offsetHeight - stage.offsetHeight) * .9 - barHeight(), behavior: 'smooth' })
+    else fm1.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' })
+    switchOn()
+  })
+  const barHeight = () => parseFloat(getComputedStyle(stage).top) || 0
+
+  // ---- the quilt: patches of green, gold and rust on the dark, thickest behind the FM-1, one pieced again now and then
+  const N = 28, INKS = ['#14361f', '#14361f', '#17472b', '#17472b', '#1b5a36', '#3a2a17', '#4a2413']
+  let cols = 0, rows = 0
+  const g = quilt.getContext('2d')
+  const patch = (cx, cy) => {
+    const d = Math.hypot((cx + .5) / cols - .74, ((cy + .5) / rows - .45) * .7)
+    g.fillStyle = '#1c1610'
+    g.fillRect(cx * 4, cy * 4, 4, 4)
+    if (Math.random() > .95 - d * 1.6) return
+    g.fillStyle = INKS[Math.random() * INKS.length | 0]
+    const kind = Math.random() * 5 | 0
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      const ring = x % 3 === 0 || y % 3 === 0
+      if ([x + y < 4, ring, (x + y) % 2 === 0, x >= y, !ring || (x + y) % 3 === 0][kind]) g.fillRect(cx * 4 + x, cy * 4 + y, 1, 1)
+    }
+  }
+  const sew = () => {
+    const c = Math.ceil(stage.clientWidth / N), r = Math.ceil(stage.clientHeight / N)
+    if (c === cols && r === rows) return
+    cols = c; rows = r
+    quilt.width = cols * 4; quilt.height = rows * 4
+    quilt.style.width = `${cols * N}px`; quilt.style.height = `${rows * N}px`
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) patch(x, y)
+  }
+  setInterval(() => {
+    if (!still.matches && !document.hidden && hero.getBoundingClientRect().bottom > 0) patch(Math.random() * cols | 0, Math.random() * rows | 0)
+  }, 450)
+
+  wide.addEventListener('change', fit)
+  still.addEventListener('change', fit)
+  new ResizeObserver(fit).observe(stage)
+  fit()
+}
+</script>
+</body>
+</html>
